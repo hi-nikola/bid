@@ -488,106 +488,148 @@ section[id]{scroll-margin-top:84px}
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
 }
 .bento-tile{
-  position:relative;overflow:hidden;border-radius:18px;background:#f8fafc;
-  border:1px solid var(--line);
+  position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#ffffff 0%,#f7fafe 100%);
+  border:1px solid rgba(15,35,54,.08);
   padding:28px 26px 24px;display:flex;flex-direction:column;cursor:pointer;
-  transition:border-color .22s ease,box-shadow .28s ease;
+  box-shadow:0 2px 10px rgba(12,26,40,.025),0 18px 40px -30px rgba(12,26,40,.14);
+  transition:transform .34s var(--ease),border-color .24s ease,box-shadow .34s ease;
+}
+.bento-tile::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(360px 260px at var(--bx,50%) var(--by,0%),rgba(30,107,230,.09),transparent 72%);
 }
 .bento-tile:hover{
-  border-color:#cbd5e1;
-  box-shadow:0 16px 36px -28px rgba(12,26,40,.2);
+  transform:translateY(-4px);border-color:rgba(30,107,230,.28);
+  box-shadow:0 6px 18px -10px rgba(30,107,230,.14),0 26px 52px -30px rgba(12,26,40,.22);
 }
+.bento-tile:hover::before{opacity:1}
+.bento-tile > *{position:relative;z-index:1}
 .bento-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.bento-top .b-tag{font-family:var(--mono);font-size:11px;color:var(--faint);font-weight:500;letter-spacing:.06em}
+.bento-top .b-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11px;color:var(--blue);font-weight:600;letter-spacing:.06em;
+}
 .bento-top h3{margin-top:6px;font-size:clamp(20px,1.8vw,22px);font-weight:700;letter-spacing:-.022em;color:var(--ink)}
 .bento-top p{margin-top:6px;font-size:13.5px;line-height:1.62;color:var(--muted);max-width:42ch}
 .bento-open{
-  flex:none;width:28px;height:28px;border-radius:6px;background:transparent;color:var(--faint);
-  display:grid;place-items:center;border:1px solid transparent;
-  transition:color .2s,border-color .2s,background .2s;
+  flex:none;width:30px;height:30px;border-radius:8px;background:#fff;color:var(--muted);
+  display:grid;place-items:center;border:1px solid var(--line);
+  transition:all .24s var(--ease);
 }
-.bento-tile:hover .bento-open{background:#fff;border-color:var(--line);color:var(--navy)}
+.bento-tile:hover .bento-open{background:var(--navy);border-color:var(--navy);color:#fff;transform:translate(1px,-1px)}
 
 /* 微交互组件舞台 */
 .micro-stage{
-  margin-top:22px;flex:1;min-height:220px;border-radius:12px;background:#fff;
-  border:1px solid var(--line);padding:16px;
+  position:relative;margin-top:22px;flex:1;min-height:224px;border-radius:14px;background:#fff;
+  border:1px solid rgba(15,35,54,.07);padding:16px;
+  box-shadow:0 2px 8px rgba(12,26,40,.03) inset,0 10px 28px -22px rgba(12,26,40,.14);
   display:flex;flex-direction:column;justify-content:center;gap:10px;
+  transition:border-color .28s ease;
 }
+.bento-tile:hover .micro-stage{border-color:rgba(30,107,230,.18)}
 
-/* Bento 1: 红线预警列表 */
+/* Bento 1: 红线巡检动态高亮 */
 .m-red-row{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 12px;border-radius:12px;background:var(--surface);
-  border:1px solid var(--line-2);font-size:12.5px;transition:transform .28s var(--ease),border-color .2s;
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:10px;background:#f8fafc;
+  border:1px solid var(--line-2);font-size:12.5px;
+  transition:transform .34s var(--ease),border-color .28s ease,background .28s ease,box-shadow .34s ease;
 }
-.bento-tile:hover .m-red-row:nth-child(2){transform:translateX(5px);border-color:rgba(201,59,59,.28)}
+.m-red-row.is-scan{
+  transform:translateX(6px);background:#fff7f7;border-color:rgba(201,59,59,.38);
+  box-shadow:0 8px 20px -14px rgba(201,59,59,.35);
+}
 .m-red-left{display:flex;align-items:center;gap:8px;min-width:0}
-.m-red-code{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--navy)}
+.m-red-code{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--navy);transition:color .25s}
+.m-red-row.is-scan .m-red-code{color:var(--red)}
 .m-red-txt{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m-red-pill{
-  flex:none;padding:2px 8px;border-radius:var(--r-pill);background:var(--red-soft);color:var(--red);
-  font-size:11px;font-weight:600;
+  flex:none;padding:2px 8px;border-radius:6px;background:var(--red-soft);color:var(--red);
+  font-size:11px;font-weight:600;transition:background .25s,color .25s;
 }
+.m-red-row.is-scan .m-red-pill{background:var(--red);color:#fff}
 .m-src-bar{
-  display:flex;align-items:center;justify-content:space-between;padding-top:4px;
+  display:flex;align-items:center;justify-content:space-between;padding-top:6px;
   font-family:var(--mono);font-size:11px;color:var(--muted);
 }
-.m-src-bar b{color:var(--blue)}
+.m-src-bar b{color:var(--blue);transition:opacity .2s}
 
-/* Bento 2: 100分环图 + 目录映射 */
-.m-score-grid{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center}
-.m-donut{position:relative;width:112px;height:112px;display:grid;place-items:center}
-.m-donut svg{width:112px;height:112px;transform:rotate(-90deg)}
-.m-donut circle{fill:none;stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .8s var(--ease)}
-.m-donut-val{position:absolute;text-align:center}
-.m-donut-val b{display:block;font-family:var(--mono);font-size:24px;font-weight:700;line-height:1;color:var(--navy)}
-.m-donut-val span{font-size:10.5px;color:var(--faint)}
+/* Bento 2: 100分互动环图 + 章节映射 */
+.m-score-grid{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;align-items:center}
+.m-donut{position:relative;width:116px;height:116px;display:grid;place-items:center}
+.m-donut svg{width:116px;height:116px;transform:rotate(-90deg)}
+.m-donut circle{fill:none;stroke-width:11;stroke-linecap:round;transition:stroke-width .28s var(--ease),opacity .28s ease,filter .28s ease}
+.m-donut circle.seg-dim{opacity:.26}
+.m-donut circle.seg-hi{stroke-width:14;filter:drop-shadow(0 2px 6px rgba(30,107,230,.32))}
+.m-donut-val{position:absolute;text-align:center;transition:transform .24s var(--ease)}
+.m-donut-val b{display:block;font-family:var(--mono);font-size:25px;font-weight:700;line-height:1;color:var(--navy)}
+.m-donut-val span{display:block;margin-top:3px;font-size:10.5px;color:var(--muted)}
 .m-score-rows{display:flex;flex-direction:column;gap:8px}
 .m-sc-item{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:8px 11px;border-radius:10px;background:var(--surface);font-size:12.5px;
+  padding:8px 11px;border-radius:9px;background:#f8fafc;border:1px solid transparent;font-size:12.5px;
+  cursor:pointer;transition:transform .24s var(--ease),background .2s,border-color .2s,box-shadow .24s;
 }
-.m-sc-item .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.m-sc-item:hover,.m-sc-item.is-hi{
+  background:#fff;border-color:rgba(30,107,230,.28);transform:translateX(4px);
+  box-shadow:0 6px 16px -12px rgba(30,107,230,.35);
+}
+.m-sc-item .dot{width:8px;height:8px;border-radius:3px;flex:none}
 .m-sc-item .name{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-weight:500}
 .m-sc-item b{font-family:var(--mono);font-size:12px;color:var(--navy)}
 
-/* Bento 3: 多公司隔离资信库 */
+/* Bento 3: 多公司可切换隔离资信库 */
 .m-vault-tabs{display:flex;gap:8px}
 .m-vault-co{
-  flex:1;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);
-  font-size:12.5px;display:flex;align-items:center;justify-content:space-between;
+  flex:1;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);
+  font-size:12.5px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+  transition:all .24s var(--ease);
 }
-.m-vault-co.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.m-vault-co span.s{font-family:var(--mono);font-size:10px;opacity:.72;white-space:nowrap}
-.m-vault-tags{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:2px}
+.m-vault-co:hover{border-color:rgba(23,54,79,.32)}
+.m-vault-co.active{
+  background:linear-gradient(135deg,#17364f,#0f2336);color:#fff;border-color:#17364f;
+  box-shadow:0 8px 18px -12px rgba(15,35,54,.65);
+}
+.m-vault-co span.s{font-family:var(--mono);font-size:10px;opacity:.75;white-space:nowrap}
+.m-vault-tags{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:2px;transition:opacity .2s ease,transform .24s var(--ease)}
+.m-vault-tags.swapping{opacity:.35;transform:translateY(3px)}
 .m-vtag{
-  padding:9px 11px;border-radius:10px;background:var(--surface);font-size:12px;color:var(--ink-2);
+  padding:9px 11px;border-radius:9px;background:#f8fafc;border:1px solid var(--line-2);font-size:12px;color:var(--ink-2);
   display:flex;align-items:center;justify-content:space-between;gap:8px;
+  transition:border-color .2s,background .2s;
 }
-.m-vtag em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--blue);font-weight:600;white-space:nowrap}
+.m-vtag em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--blue);font-weight:600;white-space:nowrap}
+.m-vtag.warn{background:#fffaf2;border-color:rgba(168,101,26,.18)}
 .m-vtag.warn em{color:var(--amber)}
 
 /* Bento 4: 格式锁与目录树 */
 .m-tree{display:flex;flex-direction:column;gap:8px}
 .m-node{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 12px;border-radius:11px;background:var(--surface);font-size:12.5px;color:var(--ink-2);
+  padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--line-2);font-size:12.5px;color:var(--ink-2);
+  transition:transform .28s var(--ease),border-color .24s,box-shadow .28s;
 }
 .m-node.locked{background:#f7f9fc;border:1px dashed #cbd5e1}
-.m-node.sub{margin-left:18px;background:var(--blue-soft);color:var(--navy);font-weight:550}
+.m-node.sub{margin-left:18px;background:var(--blue-soft);border-color:rgba(30,107,230,.22);color:var(--navy);font-weight:550}
+.bento-tile:hover .m-node.sub{transform:translateX(5px);box-shadow:0 8px 18px -14px rgba(30,107,230,.45)}
+.bento-tile:hover .m-node.locked{border-color:#94a3b8}
 .m-lock-badge{
-  font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:var(--r-pill);
+  font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:6px;
   background:#fff;color:var(--muted);border:1px solid var(--line);white-space:nowrap;
 }
 .m-node.sub .m-lock-badge{background:var(--blue);color:#fff;border-color:var(--blue)}
 
-/* Bento 5: 交标前核查 Diff（去圆角粗左竖线，改为清爽细边框状态条） */
+/* Bento 5: 交标前核查 Diff（干净细边框 + 悬停一键修正预览动效） */
 .m-audit-card{
   padding:12px 14px;border-radius:10px;background:#fafbfc;border:1px solid var(--line);
-  font-size:12.5px;display:flex;flex-direction:column;gap:5px;
+  font-size:12.5px;display:flex;flex-direction:column;gap:6px;
+  transition:border-color .26s ease,background .26s ease,box-shadow .28s ease;
 }
-.m-audit-card.ok{background:#fff;border-color:var(--line)}
+.bento-tile:hover .m-audit-card:first-child{
+  background:#fffdf9;border-color:rgba(168,101,26,.32);
+  box-shadow:0 8px 20px -14px rgba(168,101,26,.28);
+}
+.m-audit-card.ok{background:#f7fcf9;border-color:rgba(31,157,104,.22)}
 .m-audit-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;color:var(--ink)}
 .m-audit-title{display:inline-flex;align-items:center;gap:7px}
 .m-audit-tag{
@@ -597,71 +639,169 @@ section[id]{scroll-margin-top:84px}
 .m-audit-card.ok .m-audit-tag{background:#e8f6ef;color:#18794e}
 .m-audit-head > span:last-child{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:500}
 .m-audit-sub{font-size:12px;color:var(--muted);line-height:1.55}
+.m-diff-line{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;
+  font-family:var(--mono);font-size:11.5px;
+}
+.m-diff-old{padding:1px 6px;border-radius:4px;background:#fdeeee;color:#b91c1c;text-decoration:line-through}
+.m-diff-arrow{color:var(--faint)}
+.m-diff-new{
+  padding:1px 6px;border-radius:4px;background:#e7f7ef;color:#15803d;font-weight:600;
+  transition:transform .26s var(--spring),box-shadow .26s;
+}
+.bento-tile:hover .m-diff-new{transform:scale(1.04);box-shadow:0 4px 12px -6px rgba(31,157,104,.45)}
 
-/* Bento 6: 述标时长节奏条 + 双版式样卡（同色系克制深浅阶） */
+/* Bento 6: 述标时长弹性节奏条 + 立体双版式样卡 */
 .m-time-bar{
-  display:flex;height:28px;border-radius:6px;overflow:hidden;gap:2px;
+  display:flex;height:30px;border-radius:8px;overflow:hidden;gap:3px;
 }
 .m-time-seg{
-  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fff;
-  white-space:nowrap;padding:0 6px;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;
+  white-space:nowrap;padding:0 6px;cursor:pointer;
+  transition:flex-grow .36s var(--spring),filter .22s ease;
 }
-.m-slides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.m-time-seg:hover{flex-grow:6 !important;filter:brightness(1.12)}
+.m-slides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .m-slide{
-  border-radius:10px;padding:13px 14px;border:1px solid var(--line);background:#fafbfc;
+  border-radius:12px;padding:13px 14px;border:1px solid var(--line);background:#f8fafc;
   display:flex;flex-direction:column;gap:5px;
+  transition:transform .34s var(--ease),box-shadow .34s ease,border-color .24s;
 }
-.m-slide.navy-th{background:var(--navy-2);color:#fff;border-color:var(--navy-2)}
-.m-slide-bar{height:1px;width:100%;background:var(--line);margin:2px 0 4px}
-.m-slide.navy-th .m-slide-bar{background:rgba(255,255,255,.16)}
-.m-slide b{font-size:12.5px;font-weight:600}
+.bento-tile:hover .m-slide:first-child{transform:translateY(-4px);box-shadow:0 14px 26px -18px rgba(13,31,48,.55)}
+.bento-tile:hover .m-slide:last-child{transform:translateY(-2px);border-color:rgba(30,107,230,.32);box-shadow:0 12px 24px -18px rgba(30,107,230,.28)}
+.m-slide.navy-th{background:linear-gradient(145deg,#1d4261,#0d1f30);color:#fff;border-color:#17364f}
+.m-slide-bar{height:2px;width:36px;border-radius:2px;background:var(--blue);margin:2px 0 4px;transition:width .34s var(--ease)}
+.m-slide.navy-th .m-slide-bar{background:#7cb3ff}
+.bento-tile:hover .m-slide-bar{width:64px}
+.m-slide b{font-size:12.5px;font-weight:650}
 .m-slide span{font-size:11.5px;color:var(--muted)}
-.m-slide.navy-th span{color:rgba(255,255,255,.68)}
+.m-slide.navy-th span{color:rgba(255,255,255,.7)}
 
-/* ---------- SECTION 03：柔雾灰画带 · 为什么 + 五条产品原则 ---------- */
+/* ---------- SECTION 03：交互式「过去 vs 现在」动效对比 + 优先级阶梯原则 ---------- */
+.cmp-switch-wrap{
+  margin-top:28px;display:flex;justify-content:center;
+}
+.cmp-switch{
+  position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;
+  border-radius:9999px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 6px 20px -14px rgba(12,26,40,.18);
+}
+.cmp-switch-thumb{
+  position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9999px;
+  background:linear-gradient(135deg,#1c4263,#0f2336);
+  box-shadow:0 6px 14px -8px rgba(15,35,54,.65);
+  transition:transform .38s var(--spring);
+}
+.cmp-switch[data-view="old"] .cmp-switch-thumb{transform:translateX(100%)}
+.cmp-switch button{
+  position:relative;z-index:1;height:34px;padding:0 20px;border-radius:9999px;
+  font-size:13px;font-weight:600;color:var(--muted);transition:color .24s;white-space:nowrap;
+}
+.cmp-switch button[aria-pressed="true"]{color:#fff}
+
 .compare-grid{
-  margin-top:clamp(38px,4.5vw,52px);
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
-  background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  margin-top:28px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
 }
 .cmp-card{
-  background:#fff;padding:24px 24px 22px;
-  display:flex;flex-direction:column;gap:12px;
+  position:relative;overflow:hidden;
+  background:#fff;border-radius:20px;padding:24px 24px 22px;
+  border:1px solid rgba(15,35,54,.07);
+  box-shadow:0 2px 8px rgba(12,26,40,.025),0 14px 32px -26px rgba(12,26,40,.14);
+  display:flex;flex-direction:column;gap:14px;
+  transition:transform .34s var(--ease),border-color .24s ease,box-shadow .34s ease,background .28s ease;
 }
-.cmp-card-top{display:flex;align-items:baseline;justify-content:space-between}
-.cmp-card-top b{font-size:15.5px;font-weight:700;color:var(--ink)}
-.cmp-card-top span{
-  font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--faint);
+.cmp-card::after{
+  content:"";position:absolute;left:24px;right:24px;top:0;height:2px;border-radius:0 0 2px 2px;
+  background:linear-gradient(90deg,var(--navy),var(--blue));
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .36s var(--ease);
 }
-.cmp-old{font-size:13px;line-height:1.62;color:var(--muted)}
-.cmp-old::before{
-  content:"过去";display:inline-block;margin-right:7px;padding:0 5px;border-radius:3px;
-  background:var(--surface);color:var(--faint);font-size:10.5px;font-weight:500;
+.cmp-card:hover{
+  transform:translateY(-4px);border-color:rgba(30,107,230,.28);
+  box-shadow:0 22px 44px -28px rgba(15,35,54,.24);
 }
+.cmp-card:hover::after{transform:scaleX(1)}
+.cmp-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cmp-card-top b{font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.cmp-metric{
+  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--blue);
+  background:linear-gradient(135deg,#edf4ff,#e3eeff);padding:4px 10px;border-radius:8px;
+  transition:background .24s,color .24s,transform .28s var(--spring);
+}
+.cmp-card:hover .cmp-metric{background:var(--navy);color:#fff;transform:scale(1.04)}
+.cmp-body{position:relative;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .cmp-new{
-  margin-top:auto;padding-top:12px;border-top:1px solid var(--line-2);
-  font-size:14px;line-height:1.65;color:var(--ink);font-weight:500;
-  display:flex;gap:8px;align-items:flex-start;
+  font-size:14.5px;line-height:1.68;color:var(--ink);font-weight:500;
+  transition:opacity .28s ease,transform .32s var(--ease);
 }
-.cmp-new i{
-  flex:none;margin-top:3px;font-style:normal;font-size:10.5px;font-weight:600;
-  padding:1px 5px;border-radius:3px;background:#eef3f8;color:var(--navy);
+.cmp-old{
+  font-size:12.5px;line-height:1.6;color:var(--muted);
+  padding:9px 11px;border-radius:10px;background:#f8fafc;border:1px dashed var(--line);
+  transition:opacity .28s ease,transform .32s var(--ease),background .28s,color .28s,border-color .28s;
 }
+.cmp-old strong{
+  display:inline-block;margin-right:6px;font-size:10.5px;font-weight:600;color:var(--faint);
+}
+/* 切换到「过去手工做标」视角时的视觉反差 */
+.compare-grid.mode-old .cmp-card{background:#fbfcfd;border-color:rgba(15,35,54,.08)}
+.compare-grid.mode-old .cmp-card::after{background:linear-gradient(90deg,#94a3b8,#cbd5e1);transform:scaleX(1)}
+.compare-grid.mode-old .cmp-metric{background:#f1f5f9;color:var(--muted)}
+.compare-grid.mode-old .cmp-new{opacity:.38;font-size:12.5px;order:2}
+.compare-grid.mode-old .cmp-old{
+  order:1;background:#fff7f7;border-color:rgba(201,59,59,.22);color:var(--ink);font-size:14.5px;font-weight:500;
+}
+.compare-grid.mode-old .cmp-old strong{color:var(--red)}
 
+/* 五条产品原则：交互式优先级阶梯 P1 > P2 > P3 > P4 > P5 */
 .principles-wrap{
-  margin-top:20px;background:#fff;border-radius:14px;padding:clamp(24px,3.2vw,36px);
-  border:1px solid var(--line);
+  margin-top:26px;background:#fff;border-radius:22px;padding:clamp(26px,3.4vw,38px);
+  border:1px solid rgba(15,35,54,.07);
+  box-shadow:0 2px 10px rgba(12,26,40,.025),0 18px 42px -30px rgba(12,26,40,.14);
 }
 .principles-head{
   display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  padding-bottom:18px;border-bottom:1px solid var(--line-2);
+  padding-bottom:20px;border-bottom:1px solid var(--line-2);
 }
-.principles-head h3{font-size:19px;font-weight:700;letter-spacing:-.02em}
-.principles-head span{font-size:13px;color:var(--muted)}
-.principles-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:22px}
-.pr-item .pr-no{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--faint)}
-.pr-item h4{margin-top:8px;font-size:14.5px;font-weight:650;color:var(--ink)}
-.pr-item p{margin-top:8px;font-size:13px;line-height:1.68;color:var(--muted)}
+.principles-head h3{font-size:21px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.principles-head span{
+  font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600;
+  background:var(--blue-soft);padding:4px 11px;border-radius:9999px;
+}
+.principles-list{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px;
+}
+.pr-item{
+  position:relative;overflow:hidden;
+  padding:18px 16px 18px;border-radius:16px;background:#f8fafc;border:1px solid var(--line-2);
+  cursor:pointer;display:flex;flex-direction:column;
+  transition:transform .34s var(--ease),background .28s ease,border-color .28s ease,box-shadow .34s ease,color .28s ease;
+}
+.pr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pr-item .pr-no{
+  font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--blue);letter-spacing:.04em;
+  transition:color .24s;
+}
+.pr-weight{
+  height:4px;width:44px;border-radius:4px;background:rgba(30,107,230,.14);overflow:hidden;
+}
+.pr-weight i{
+  display:block;height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--navy),var(--blue));
+  transition:background .24s;
+}
+.pr-item h4{margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);transition:color .24s}
+.pr-item p{margin-top:8px;font-size:13px;line-height:1.68;color:var(--muted);transition:color .24s}
+.pr-item:hover,.pr-item.is-active{
+  transform:translateY(-5px);
+  background:linear-gradient(155deg,#1b3e5d 0%,#0f2336 100%);
+  border-color:#17364f;
+  box-shadow:0 20px 38px -22px rgba(15,35,54,.6);
+}
+.pr-item:hover .pr-no,.pr-item.is-active .pr-no{color:#8cc0ff}
+.pr-item:hover .pr-weight,.pr-item.is-active .pr-weight{background:rgba(255,255,255,.16)}
+.pr-item:hover .pr-weight i,.pr-item.is-active .pr-weight i{background:linear-gradient(90deg,#7cb3ff,#ffffff)}
+.pr-item:hover h4,.pr-item.is-active h4{color:#fff}
+.pr-item:hover p,.pr-item.is-active p{color:rgba(255,255,255,.78)}
 
 .quote-plaque{
   position:relative;margin-top:18px;border-radius:14px;padding:clamp(24px,3vw,34px);
@@ -1418,20 +1558,20 @@ section[id]{scroll-margin-top:84px}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
-          <div class="micro-stage">
-            <div class="m-red-row">
+          <div class="micro-stage" id="bentoRedlines">
+            <div class="m-red-row is-scan" data-src="第四部分 4.2.2 · 原文 P18">
               <span class="m-red-left"><span class="m-red-code">4.2.2</span><span class="m-red-txt">未按招标文件签署、盖章</span></span>
               <span class="m-red-pill">投标无效</span>
             </div>
-            <div class="m-red-row">
+            <div class="m-red-row" data-src="第四部分 4.2.5 · 原文 P19">
               <span class="m-red-left"><span class="m-red-code">4.2.5</span><span class="m-red-txt">承诺投标有效期少于 90 天</span></span>
               <span class="m-red-pill">投标无效</span>
             </div>
-            <div class="m-red-row">
+            <div class="m-red-row" data-src="第四部分 4.2.7 · 原文 P20">
               <span class="m-red-left"><span class="m-red-code">4.2.7</span><span class="m-red-txt">报价超过 400,000 元预算限价</span></span>
               <span class="m-red-pill">投标无效</span>
             </div>
-            <div class="m-src-bar"><span>已关联原文位置</span><b>第四部分 4.2 · 15 条全覆盖</b></div>
+            <div class="m-src-bar"><span>已关联原文位置</span><b id="redlineSrc">第四部分 4.2.2 · 原文 P18</b></div>
           </div>
         </div>
 
@@ -1447,21 +1587,21 @@ section[id]{scroll-margin-top:84px}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
-          <div class="micro-stage">
+          <div class="micro-stage" id="bentoScore">
             <div class="m-score-grid">
               <div class="m-donut">
                 <svg viewBox="0 0 112 112">
                   <circle cx="56" cy="56" r="45" stroke="#e7edf5"/>
-                  <circle cx="56" cy="56" r="45" stroke="#17364f" stroke-dasharray="282.7" stroke-dashoffset="197.9"/>
-                  <circle cx="56" cy="56" r="45" stroke="#1e6be6" stroke-dasharray="282.7" stroke-dashoffset="175.3" transform="rotate(108 56 56)"/>
-                  <circle cx="56" cy="56" r="45" stroke="#a8651a" stroke-dasharray="282.7" stroke-dashoffset="192.2" transform="rotate(245 56 56)"/>
+                  <circle data-seg="0" cx="56" cy="56" r="45" stroke="#17364f" stroke-dasharray="282.7" stroke-dashoffset="197.9"/>
+                  <circle data-seg="1" cx="56" cy="56" r="45" stroke="#1e6be6" stroke-dasharray="282.7" stroke-dashoffset="175.3" transform="rotate(108 56 56)"/>
+                  <circle data-seg="2" cx="56" cy="56" r="45" stroke="#a8651a" stroke-dasharray="282.7" stroke-dashoffset="192.2" transform="rotate(245 56 56)"/>
                 </svg>
-                <div class="m-donut-val"><b>100</b><span>已列分值</span></div>
+                <div class="m-donut-val"><b id="donutNum">100</b><span id="donutLbl">已列分值</span></div>
               </div>
               <div class="m-score-rows">
-                <div class="m-sc-item"><span class="name"><span class="dot" style="background:#17364f"></span>商务得分</span><b>30 分 · 6 项</b></div>
-                <div class="m-sc-item"><span class="name"><span class="dot" style="background:#1e6be6"></span>技术方案</span><b>38 分 · 5 项</b></div>
-                <div class="m-sc-item"><span class="name"><span class="dot" style="background:#a8651a"></span>价格得分</span><b>32 分 · 1 项</b></div>
+                <div class="m-sc-item" data-seg="0" data-val="30" data-lbl="商务得分"><span class="name"><span class="dot" style="background:#17364f"></span>商务得分</span><b>30 分 · 6 项</b></div>
+                <div class="m-sc-item" data-seg="1" data-val="38" data-lbl="技术方案"><span class="name"><span class="dot" style="background:#1e6be6"></span>技术方案</span><b>38 分 · 5 项</b></div>
+                <div class="m-sc-item" data-seg="2" data-val="32" data-lbl="价格得分"><span class="name"><span class="dot" style="background:#a8651a"></span>价格得分</span><b>32 分 · 1 项</b></div>
               </div>
             </div>
           </div>
@@ -1479,16 +1619,16 @@ section[id]{scroll-margin-top:84px}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </span>
           </div>
-          <div class="micro-stage">
+          <div class="micro-stage" id="bentoVault">
             <div class="m-vault-tabs">
-              <div class="m-vault-co active"><span>数智科技（本公司）</span><span class="s">本机隔离</span></div>
-              <div class="m-vault-co"><span>联合体伙伴 B</span><span class="s">独立库</span></div>
+              <div class="m-vault-co active" data-co="0" role="button" tabindex="0"><span>数智科技（本公司）</span><span class="s">本机隔离</span></div>
+              <div class="m-vault-co" data-co="1" role="button" tabindex="0"><span>联合体伙伴 B</span><span class="s">独立库</span></div>
             </div>
-            <div class="m-vault-tags">
-              <div class="m-vtag"><span>营业执照 & 资质</span><em>12 份</em></div>
-              <div class="m-vtag"><span>人员证书 & 社保</span><em>28 份</em></div>
-              <div class="m-vtag"><span>历史中标合同业绩</span><em>19 份</em></div>
-              <div class="m-vtag warn"><span>证书有效期预警</span><em>2 项临期</em></div>
+            <div class="m-vault-tags" id="vaultTags">
+              <div class="m-vtag"><span>营业执照 & 资质</span><em data-vk="0">12 份</em></div>
+              <div class="m-vtag"><span>人员证书 & 社保</span><em data-vk="1">28 份</em></div>
+              <div class="m-vtag"><span>历史中标合同业绩</span><em data-vk="2">19 份</em></div>
+              <div class="m-vtag warn"><span>证书有效期预警</span><em data-vk="3">2 项临期</em></div>
             </div>
           </div>
         </div>
@@ -1533,7 +1673,11 @@ section[id]{scroll-margin-top:84px}
                 <span class="m-audit-title"><em class="m-audit-tag" style="font-style:normal">需修正</em>检测到旧项目采购人名称残留</span>
                 <span>第 3.2 章 · P41</span>
               </div>
-              <div class="m-audit-sub">自动比对公告采购人字段，已高亮位置并生成一键修正预览。</div>
+              <div class="m-diff-line">
+                <span class="m-diff-old">XX市交通局</span>
+                <span class="m-diff-arrow">→</span>
+                <span class="m-diff-new">宁波市大数据发展管理局</span>
+              </div>
             </div>
             <div class="m-audit-card ok">
               <div class="m-audit-head">
@@ -1559,10 +1703,10 @@ section[id]{scroll-margin-top:84px}
           </div>
           <div class="micro-stage">
             <div class="m-time-bar">
-              <span class="m-time-seg" style="flex:2;background:#0d1f30">痛点 2m</span>
-              <span class="m-time-seg" style="flex:5;background:#1c3d5a">技术方案 6m</span>
-              <span class="m-time-seg" style="flex:3;background:#3b6284">业绩 4m</span>
-              <span class="m-time-seg" style="flex:2.5;background:#6889a6">保障 3m</span>
+              <span class="m-time-seg" style="flex:2;background:#17364f">痛点 2m</span>
+              <span class="m-time-seg" style="flex:5;background:#1e6be6">技术方案 6m</span>
+              <span class="m-time-seg" style="flex:3;background:#2f6396">业绩 4m</span>
+              <span class="m-time-seg" style="flex:2.5;background:#1f9d68">保障 3m</span>
             </div>
             <div class="m-slides">
               <div class="m-slide navy-th">
@@ -1591,50 +1735,70 @@ section[id]{scroll-margin-top:84px}
         <p>「会用 AI」不难，难的是知道每一步凭什么这么写。下面六件事，就是工作台调了三十多版反复打磨的核心落差。</p>
       </div>
 
-      <div class="compare-grid">
+      <div class="cmp-switch-wrap rv">
+        <div class="cmp-switch" id="cmpSwitch" data-view="new" role="group" aria-label="对比视角切换">
+          <span class="cmp-switch-thumb" aria-hidden="true"></span>
+          <button type="button" data-cmp-view="new" aria-pressed="true">现在 · 工作台流程</button>
+          <button type="button" data-cmp-view="old" aria-pressed="false">过去 · 手工做标</button>
+        </div>
+      </div>
+
+      <div class="compare-grid" id="compareGrid">
         <div class="cmp-card rv">
-          <div class="cmp-card-top"><b>读标</b><span>01</span></div>
-          <div class="cmp-old">通读一遍，荧光笔加便利贴，重点还是记不全</div>
-          <div class="cmp-new"><i>现在</i><span>三分钟出报告，每条评分项与废标项都带原文位置</span></div>
+          <div class="cmp-card-top"><b>读标</b><span class="cmp-metric">3 分钟出报告</span></div>
+          <div class="cmp-body">
+            <div class="cmp-new">三分钟出报告，每条评分项与废标项都带原文位置</div>
+            <div class="cmp-old"><strong>过去</strong>通读一遍，荧光笔加便利贴，重点还是记不全</div>
+          </div>
         </div>
         <div class="cmp-card rv">
-          <div class="cmp-card-top"><b>找资料</b><span>02</span></div>
-          <div class="cmp-old">群里问一圈、翻聊天记录、翻旧电脑，一下午没了</div>
-          <div class="cmp-new"><i>现在</i><span>一次导入自动归档，按公司、项目各一个空间，到期提醒</span></div>
+          <div class="cmp-card-top"><b>找资料</b><span class="cmp-metric">0 串台隔离</span></div>
+          <div class="cmp-body">
+            <div class="cmp-new">一次导入自动归档，按公司、项目各一个空间，到期提醒</div>
+            <div class="cmp-old"><strong>过去</strong>群里问一圈、翻聊天记录、翻旧电脑，一下午没了</div>
+          </div>
         </div>
         <div class="cmp-card rv">
-          <div class="cmp-card-top"><b>定目录</b><span>03</span></div>
-          <div class="cmp-old">凭经验拼目录，写着写着发现漏了评分点</div>
-          <div class="cmp-new"><i>现在</i><span>按评分表生成，章节旁直接标注对应分值与评分项</span></div>
+          <div class="cmp-card-top"><b>定目录</b><span class="cmp-metric">100% 评分映射</span></div>
+          <div class="cmp-body">
+            <div class="cmp-new">按评分表生成，章节旁直接标注对应分值与评分项</div>
+            <div class="cmp-old"><strong>过去</strong>凭经验拼目录，写着写着发现漏了评分点</div>
+          </div>
         </div>
         <div class="cmp-card rv">
-          <div class="cmp-card-top"><b>配图</b><span>04</span></div>
-          <div class="cmp-old">在 PPT 里拖一上午方框箭头，字体还调不齐</div>
-          <div class="cmp-new"><i>现在</i><span>按方案内容生成架构图，或从知识库自动嵌入</span></div>
+          <div class="cmp-card-top"><b>配图</b><span class="cmp-metric">自动生成嵌入</span></div>
+          <div class="cmp-body">
+            <div class="cmp-new">按方案内容生成架构图，或从知识库自动嵌入</div>
+            <div class="cmp-old"><strong>过去</strong>在 PPT 里拖一上午方框箭头，字体还调不齐</div>
+          </div>
         </div>
         <div class="cmp-card rv">
-          <div class="cmp-card-top"><b>核查</b><span>05</span></div>
-          <div class="cmp-old">熬夜一条条翻，漏项、错名、少盖章照样出</div>
-          <div class="cmp-new"><i>现在</i><span>对着招标文件逐条比对，清单精确到第几章哪一句</span></div>
+          <div class="cmp-card-top"><b>核查</b><span class="cmp-metric">精确到章句</span></div>
+          <div class="cmp-body">
+            <div class="cmp-new">对着招标文件逐条比对，清单精确到第几章哪一句</div>
+            <div class="cmp-old"><strong>过去</strong>熬夜一条条翻，漏项、错名、少盖章照样出</div>
+          </div>
         </div>
         <div class="cmp-card rv">
-          <div class="cmp-card-top"><b>述标</b><span>06</span></div>
-          <div class="cmp-old">几百页标书重新捋一遍，十几分钟讲不清楚</div>
-          <div class="cmp-new"><i>现在</i><span>复用写标素材按时长生成大纲，改完套公司模板导出</span></div>
+          <div class="cmp-card-top"><b>述标</b><span class="cmp-metric">15 分钟节奏</span></div>
+          <div class="cmp-body">
+            <div class="cmp-new">复用写标素材按时长生成大纲，改完套公司模板导出</div>
+            <div class="cmp-old"><strong>过去</strong>几百页标书重新捋一遍，十几分钟讲不清楚</div>
+          </div>
         </div>
       </div>
 
       <div class="principles-wrap rv">
         <div class="principles-head">
           <h3>五条产品原则，决定了每个功能做不做。</h3>
-          <span>冲突的时候，严格按以下顺序排序</span>
+          <span>冲突优先级：P1 &gt; P2 &gt; P3 &gt; P4 &gt; P5</span>
         </div>
-        <div class="principles-list">
-          <div class="pr-item"><span class="pr-no">01</span><h4>业务流程驱动</h4><p>把招投标规范融进产品流程，不靠一句提示词碰运气，输出才稳定。</p></div>
-          <div class="pr-item"><span class="pr-no">02</span><h4>人机协同</h4><p>AI 干重复繁琐的活；人负责判断、拍板和把关，随时可干预重来。</p></div>
-          <div class="pr-item"><span class="pr-no">03</span><h4>知识沉淀复用</h4><p>资质、案例与历史方案沉淀为可复用资产，越用越顺手。</p></div>
-          <div class="pr-item"><span class="pr-no">04</span><h4>过程可控可追溯</h4><p>招标要求、企业资料与正文建立对应关系，每句话都有据可查。</p></div>
-          <div class="pr-item"><span class="pr-no">05</span><h4>低门槛本地安全</h4><p>选公司、传文件、点界面即用，敏感资料留在自己电脑。</p></div>
+        <div class="principles-list" id="principlesList">
+          <div class="pr-item is-active"><div class="pr-top"><span class="pr-no">P1 · 最高</span><span class="pr-weight"><i style="width:100%"></i></span></div><h4>业务流程驱动</h4><p>把招投标规范融进产品流程，不靠一句提示词碰运气，输出才稳定。</p></div>
+          <div class="pr-item"><div class="pr-top"><span class="pr-no">P2</span><span class="pr-weight"><i style="width:82%"></i></span></div><h4>人机协同</h4><p>AI 干重复繁琐的活；人负责判断、拍板和把关，随时可干预重来。</p></div>
+          <div class="pr-item"><div class="pr-top"><span class="pr-no">P3</span><span class="pr-weight"><i style="width:66%"></i></span></div><h4>知识沉淀复用</h4><p>资质、案例与历史方案沉淀为可复用资产，越用越顺手。</p></div>
+          <div class="pr-item"><div class="pr-top"><span class="pr-no">P4</span><span class="pr-weight"><i style="width:50%"></i></span></div><h4>过程可控可追溯</h4><p>招标要求、企业资料与正文建立对应关系，每句话都有据可查。</p></div>
+          <div class="pr-item"><div class="pr-top"><span class="pr-no">P5</span><span class="pr-weight"><i style="width:34%"></i></span></div><h4>低门槛本地安全</h4><p>选公司、传文件、点界面即用，敏感资料留在自己电脑。</p></div>
         </div>
       </div>
 
@@ -2347,6 +2511,123 @@ section[id]{scroll-margin-top:84px}
       if (el.getBoundingClientRect().top <= vh + 90) el.classList.add('in');
     });
   }
+  /* 9. Bento 活态微交互 + Section 03 对比开关与优先级阶梯 */
+  if (hoverCapable){
+    document.querySelectorAll('.bento-tile').forEach(function(tile){
+      tile.addEventListener('mousemove', function(e){
+        var r = tile.getBoundingClientRect();
+        tile.style.setProperty('--bx', (e.clientX - r.left) + 'px');
+        tile.style.setProperty('--by', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* Bento 01: 红线巡检自动扫描高亮 */
+  var bentoRed = document.getElementById('bentoRedlines');
+  var redSrc = document.getElementById('redlineSrc');
+  if (bentoRed && !reduce){
+    var redRows = Array.prototype.slice.call(bentoRed.querySelectorAll('.m-red-row'));
+    var redIdx = 0, redPaused = false;
+    function setRedScan(i){
+      redRows.forEach(function(r, k){ r.classList.toggle('is-scan', k === i); });
+      if (redSrc && redRows[i]) redSrc.textContent = redRows[i].getAttribute('data-src') || '';
+    }
+    redRows.forEach(function(r, k){
+      r.addEventListener('mouseenter', function(){ redPaused = true; redIdx = k; setRedScan(k); });
+    });
+    bentoRed.addEventListener('mouseleave', function(){ redPaused = false; });
+    setInterval(function(){
+      if (redPaused) return;
+      redIdx = (redIdx + 1) % redRows.length;
+      setRedScan(redIdx);
+    }, 2400);
+  }
+
+  /* Bento 02: 100分环图交互联动 */
+  var bentoScore = document.getElementById('bentoScore');
+  if (bentoScore){
+    var segs = Array.prototype.slice.call(bentoScore.querySelectorAll('circle[data-seg]'));
+    var scItems = Array.prototype.slice.call(bentoScore.querySelectorAll('.m-sc-item'));
+    var dNum = document.getElementById('donutNum');
+    var dLbl = document.getElementById('donutLbl');
+    function hiSeg(idx){
+      if (idx === null){
+        segs.forEach(function(c){ c.classList.remove('seg-hi','seg-dim'); });
+        scItems.forEach(function(el){ el.classList.remove('is-hi'); });
+        if (dNum) dNum.textContent = '100';
+        if (dLbl) dLbl.textContent = '已列分值';
+        return;
+      }
+      segs.forEach(function(c, k){
+        c.classList.toggle('seg-hi', k === idx);
+        c.classList.toggle('seg-dim', k !== idx);
+      });
+      scItems.forEach(function(el, k){ el.classList.toggle('is-hi', k === idx); });
+      if (dNum) dNum.textContent = scItems[idx].getAttribute('data-val');
+      if (dLbl) dLbl.textContent = scItems[idx].getAttribute('data-lbl');
+    }
+    scItems.forEach(function(el, k){
+      el.addEventListener('mouseenter', function(){ hiSeg(k); });
+      el.addEventListener('click', function(e){ e.stopPropagation(); hiSeg(k); });
+    });
+    bentoScore.addEventListener('mouseleave', function(){ hiSeg(null); });
+  }
+
+  /* Bento 03: 多公司隔离空间真实可切换 */
+  var bentoVault = document.getElementById('bentoVault');
+  if (bentoVault){
+    var vTabs = Array.prototype.slice.call(bentoVault.querySelectorAll('.m-vault-co'));
+    var vWrap = document.getElementById('vaultTags');
+    var vData = [
+      ['12 份','28 份','19 份','2 项临期'],
+      ['8 份','15 份','11 份','0 项临期']
+    ];
+    vTabs.forEach(function(tab, idx){
+      tab.addEventListener('click', function(e){
+        e.stopPropagation();
+        vTabs.forEach(function(t, k){ t.classList.toggle('active', k === idx); });
+        if (!vWrap) return;
+        vWrap.classList.add('swapping');
+        setTimeout(function(){
+          vData[idx].forEach(function(txt, k){
+            var em = vWrap.querySelector('em[data-vk="' + k + '"]');
+            if (em) em.textContent = txt;
+          });
+          vWrap.classList.remove('swapping');
+        }, 140);
+      });
+    });
+  }
+
+  /* Section 03: 「现在 / 过去」对比视角切换 */
+  var cmpSwitch = document.getElementById('cmpSwitch');
+  var cmpGrid = document.getElementById('compareGrid');
+  if (cmpSwitch && cmpGrid){
+    var cmpBtns = Array.prototype.slice.call(cmpSwitch.querySelectorAll('button[data-cmp-view]'));
+    cmpBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var v = btn.getAttribute('data-cmp-view');
+        cmpSwitch.setAttribute('data-view', v);
+        cmpBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        cmpGrid.classList.toggle('mode-old', v === 'old');
+      });
+    });
+  }
+
+  /* Section 03: 五条产品原则琴键高亮 */
+  var prList = document.getElementById('principlesList');
+  if (prList){
+    var prItems = Array.prototype.slice.call(prList.querySelectorAll('.pr-item'));
+    prItems.forEach(function(item){
+      item.addEventListener('mouseenter', function(){
+        prItems.forEach(function(p){ p.classList.toggle('is-active', p === item); });
+      });
+      item.addEventListener('click', function(){
+        prItems.forEach(function(p){ p.classList.toggle('is-active', p === item); });
+      });
+    });
+  }
+
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
