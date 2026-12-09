@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用教程 · 智能标书工作台 / 招投标 Skill</title>
+<meta name="description" content="智能标书工作台与招投标 Skill 的使用教程：月付 ¥29/月（SkillPay / WorkBuddy）怎么开通，Skill 买断 ¥89 怎么安装，工作台 ¥419 怎么装 DSH，以及怎么跑通第一个标、常见故障处理。">
+<link rel="canonical" href="https://bid.hi-nikola.cn/guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="智能标书工作台">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://bid.hi-nikola.cn/guide.html">
+<meta property="og:title" content="使用教程 · 智能标书工作台">
+<meta property="og:description" content="从选方式到跑通第一个标：月付开通、Skill 安装、工作台安装、故障处理。">
+<meta property="og:image" content="https://bid.hi-nikola.cn/img/share-cover.png">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap">
+<style>
+:root{
+  /* 主色调不变：极净纸白 + 柔雾灰 + 深海蓝 + 精度蓝 */
+  --bg:#ffffff;
+  --surface:#f4f6f9;
+  --surface-2:#eaf0f6;
+  --line:#e4eaf1;
+  --line-2:#edf1f6;
+  --ink:#0c1a28;
+  --ink-2:#2c3a49;
+  --muted:#627080;
+  --faint:#94a1b0;
+  --navy:#17364f;
+  --navy-2:#0d1f30;
+  --blue:#1e6be6;
+  --blue-soft:#eaf1fe;
+  --amber:#a8651a;
+  --amber-soft:#fbf1dd;
+  --green:#1f9d68;
+  --green-soft:#e7f7ef;
+  --red:#c93b3b;
+  --red-soft:#fdeeee;
+  --sans:"Geist","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"Geist Mono","SFMono-Regular",ui-monospace,monospace;
+  --max:1220px;
+  --pad:32px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --spring:cubic-bezier(.34,1.38,.64,1);
+  --r-pill:9999px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 16px/1.68 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4,p,ul,figure,dl,dd,dt{margin:0;padding:0}
+ul{list-style:none}
+::selection{background:#d7e5ff;color:#0b1a29}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+section[id]{scroll-margin-top:84px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- 胶囊按钮体系 ---------- */
+.pill-btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  height:50px;padding:0 26px;border-radius:var(--r-pill);
+  font-size:15px;font-weight:550;letter-spacing:-.005em;white-space:nowrap;
+  transition:transform .24s var(--ease),background .22s ease,box-shadow .24s ease,color .2s ease;
+}
+.pill-btn svg{flex:none;transition:transform .28s var(--ease)}
+.pill-btn:hover svg{transform:translateX(3px)}
+.pill-btn:active{transform:scale(.975)}
+
+.pill-navy{
+  background:linear-gradient(180deg,#1d4261 0%,var(--navy) 60%,#122b40 100%);color:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 12px 26px -12px rgba(23,54,79,.7);
+}
+.pill-navy::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.14) 50%,transparent 75%);
+  transform:translateX(-115%);transition:transform .72s var(--ease);
+}
+.pill-navy:hover{
+  background:linear-gradient(180deg,#204a6d 0%,var(--navy-2) 100%);transform:translateY(-1.5px);
+  box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 18px 34px -12px rgba(13,31,48,.78);
+}
+.pill-navy:hover::after{transform:translateX(115%)}
+
+.pill-soft{background:var(--surface);color:var(--ink)}
+.pill-soft:hover{background:var(--surface-2);transform:translateY(-1.5px)}
+
+.pill-white{
+  background:#fff;color:var(--navy);font-weight:600;
+  box-shadow:0 8px 24px -14px rgba(0,0,0,.45);
+}
+.pill-white:hover{background:var(--blue-soft);color:var(--navy-2);transform:translateY(-1.5px)}
+.pill-sm{height:38px;padding:0 18px;font-size:13.5px}
+
+/* ---------- 顶部吸顶导航 ---------- */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:80;height:68px;
+  display:flex;align-items:center;
+  background:rgba(255,255,255,.84);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease,background .3s ease,height .3s var(--ease);
+}
+.nav.stuck{border-bottom-color:var(--line);height:62px;background:rgba(255,255,255,.94)}
+.nav-progress{
+  position:absolute;left:0;bottom:-1px;height:2px;width:0;
+  background:linear-gradient(90deg,var(--navy),var(--blue));
+  opacity:0;transition:opacity .3s ease;
+}
+.nav.stuck .nav-progress{opacity:1}
+.nav-in{
+  width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);
+  display:flex;align-items:center;gap:28px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:650;letter-spacing:-.015em}
+.brand .mark{
+  width:28px;height:28px;border-radius:8px;
+  background:linear-gradient(155deg,#1e4464,var(--navy-2));color:#fff;
+  display:grid;place-items:center;font-size:13.5px;font-weight:700;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset;
+  transition:transform .28s var(--spring);
+}
+.brand:hover .mark{transform:scale(1.08) rotate(-4deg)}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{
+  padding:7px 13px;border-radius:var(--r-pill);font-size:14px;font-weight:500;color:var(--muted);
+  transition:color .2s ease,background .2s ease;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface)}
+.nav-links a.on{color:var(--ink);background:var(--surface-2)}
+
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-contact{font-size:14px;font-weight:500;color:var(--ink-2);transition:color .2s}
+.nav-contact:hover{color:var(--blue)}
+.nav-cta-wrap{
+  display:inline-flex;align-items:center;gap:14px;overflow:hidden;
+  max-width:0;opacity:0;transform:translateX(8px);pointer-events:none;
+  transition:max-width .38s var(--ease),opacity .28s ease,transform .34s var(--ease);
+}
+.nav.past-hero .nav-cta-wrap{max-width:160px;opacity:1;transform:none;pointer-events:auto}
+.nav-div{width:1px;height:16px;background:var(--line);flex:none}
+
+.menu-btn{
+  display:none;width:38px;height:38px;border-radius:var(--r-pill);
+  background:var(--surface);color:var(--ink);align-items:center;justify-content:center;
+}
+.mobile-drawer{
+  position:fixed;left:16px;right:16px;top:72px;z-index:78;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--line);border-radius:22px;padding:12px;
+  box-shadow:0 24px 60px -22px rgba(12,26,40,.28);
+  display:grid;gap:4px;
+  opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;
+  transition:opacity .22s ease,transform .28s var(--ease);
+}
+.mobile-drawer.open{opacity:1;transform:none;pointer-events:auto}
+.mobile-drawer a{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;border-radius:14px;font-size:15px;font-weight:500;color:var(--ink-2);
+}
+.mobile-drawer a:hover{background:var(--surface);color:var(--ink)}
+.mobile-drawer a span.mono{font-size:11px;color:var(--faint)}
+
+/* ---------- 首屏 HERO（纯粹、高级、零廉价贴纸图标的雕塑级中文大排版） ---------- */
+.hero{
+  position:relative;padding:clamp(108px,11vh,138px) 0 0;text-align:center;overflow:hidden;
+  background:
+    radial-gradient(960px 440px at 50% -6%,rgba(30,107,230,.065),transparent 70%),
+    radial-gradient(640px 320px at 85% 18%,rgba(23,54,79,.04),transparent 72%),
+    var(--bg);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(23,54,79,.03) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(23,54,79,.03) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 76% 64% at 50% 18%,#000 10%,transparent 78%);
+  mask-image:radial-gradient(ellipse 76% 64% at 50% 18%,#000 10%,transparent 78%);
+}
+.hero > .wrap{position:relative;z-index:1}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:9px;height:33px;padding:0 15px 0 10px;
+  border-radius:var(--r-pill);background:rgba(255,255,255,.92);border:1px solid var(--line);
+  box-shadow:0 2px 10px -4px rgba(12,26,40,.08);
+  font-size:12.5px;font-weight:500;color:var(--ink-2);
+  opacity:0;transform:translateY(12px);animation:fadeUp .75s var(--ease) .04s forwards;
+}
+.hero-badge .eb-tag{
+  display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 9px;border-radius:var(--r-pill);
+  background:var(--amber-soft);color:var(--amber);font-size:11px;font-weight:650;
+}
+.hero-badge .eb-tag i{width:5px;height:5px;border-radius:50%;background:var(--amber)}
+.hero-badge .dot-sep{opacity:.35}
+
+/* 纯净大排版主标题 + 精准笔触强调 */
+.hero h1{
+  margin:28px auto 0;max-width:960px;
+  font-size:clamp(38px,5.7vw,74px);font-weight:700;line-height:1.14;letter-spacing:-.04em;color:var(--ink);
+}
+.h1-line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.h1-line > span{
+  display:inline-block;opacity:0;transform:translateY(104%);
+  animation:lineUp .9s var(--ease) forwards;
+}
+.h1-line:nth-child(1) > span{animation-delay:.08s}
+.h1-line:nth-child(2) > span{animation-delay:.18s}
+@keyframes lineUp{to{opacity:1;transform:none}}
+
+.h1-hl{
+  font-style:normal;position:relative;display:inline-block;
+  background:linear-gradient(125deg,var(--navy) 0%,var(--blue) 58%,#3b82f6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.h1-hl::after{
+  content:"";position:absolute;left:2%;right:2%;bottom:.02em;height:3.5px;border-radius:3px;
+  background:linear-gradient(90deg,rgba(30,107,230,.22),var(--blue) 60%,#5b95f0);
+  transform:scaleX(0);transform-origin:0 50%;
+  animation:drawLine .85s var(--ease) .56s forwards;
+}
+@keyframes drawLine{to{transform:scaleX(1)}}
+
+.hero-sub{
+  margin:22px auto 0;max-width:650px;text-wrap:balance;
+  font-size:clamp(15.5px,1.4vw,18px);line-height:1.74;color:var(--muted);letter-spacing:-.005em;
+  opacity:0;transform:translateY(16px);animation:fadeUp .85s var(--ease) .24s forwards;
+}
+.hero-sub strong{color:var(--ink);font-weight:600}
+
+.hero-ctas{
+  margin-top:30px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+  opacity:0;transform:translateY(16px);animation:fadeUp .85s var(--ease) .32s forwards;
+}
+@keyframes fadeUp{to{opacity:1;transform:none}}
+
+/* 首屏活态交互工作台（自动平滑巡航 + 悬停即停 + 双模式切换） */
+.stage-outer{
+  margin-top:clamp(38px,4.5vw,56px);
+  padding:clamp(12px,1.8vw,22px);
+  border-radius:30px;background:var(--surface);border:1px solid rgba(12,26,40,.06);
+  text-align:left;
+  opacity:0;transform:translateY(28px);animation:fadeUp 1s var(--ease) .38s forwards;
+}
+.stage-app{
+  background:#fff;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(12,26,40,.08);
+  box-shadow:0 2px 10px rgba(12,26,40,.04),0 30px 66px -34px rgba(12,26,40,.24);
+}
+.app-topbar{
+  display:flex;align-items:center;gap:14px;padding:12px 18px;
+  border-bottom:1px solid var(--line-2);background:#fff;flex-wrap:wrap;
+}
+.mode-pills{
+  position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;
+  border-radius:var(--r-pill);background:var(--surface);height:36px;align-items:center;
+}
+.mode-pills-bg{
+  position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);
+  border-radius:var(--r-pill);background:#fff;box-shadow:0 1px 3px rgba(12,26,40,.1);
+  transition:transform .34s var(--spring);
+}
+.mode-pills[data-mode="skill"] .mode-pills-bg{transform:translateX(100%)}
+.mode-pills button{
+  position:relative;z-index:1;height:30px;padding:0 14px;border-radius:var(--r-pill);
+  font-size:12.5px;font-weight:550;color:var(--muted);white-space:nowrap;
+}
+.mode-pills button[aria-pressed="true"]{color:var(--ink)}
+
+.app-search-pill{
+  flex:1;min-width:220px;max-width:480px;margin:0 auto;
+  height:36px;padding:0 14px;border-radius:var(--r-pill);background:var(--surface);
+  display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+.app-search-pill svg{flex:none;color:var(--faint)}
+.app-search-pill b{color:var(--ink-2);font-weight:550}
+
+.app-zoom-pill{
+  display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:var(--r-pill);
+  background:var(--surface);color:var(--ink-2);font-size:12px;font-weight:550;
+  transition:background .2s,color .2s;white-space:nowrap;
+}
+.app-zoom-pill:hover{background:var(--navy);color:#fff}
+
+.app-tabs-wrap{
+  position:relative;display:flex;align-items:center;gap:4px;padding:0 18px;
+  border-bottom:1px solid var(--line-2);background:#fff;overflow-x:auto;scrollbar-width:none;
+}
+.app-tabs-wrap::-webkit-scrollbar{display:none}
+.app-tab-line{
+  position:absolute;bottom:0;left:0;height:2px;width:0;border-radius:2px;background:var(--blue);
+  transition:left .42s var(--spring),width .42s var(--spring);
+}
+.app-tab{
+  position:relative;padding:12px 12px;font-size:13px;font-weight:500;color:var(--muted);
+  white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:color .2s;
+}
+.app-tab .num{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.app-tab:hover{color:var(--ink)}
+.app-tab[aria-selected="true"]{color:var(--ink);font-weight:600}
+.app-tab[aria-selected="true"] .num{color:var(--blue)}
+
+.app-viewport{
+  position:relative;width:100%;aspect-ratio:16/9.2;background:#f8fafc;overflow:hidden;
+}
+.app-pane{
+  position:absolute;inset:0;opacity:0;transform:scale(1.012);pointer-events:none;
+  transition:opacity .48s var(--ease),transform .55s var(--ease);cursor:zoom-in;
+}
+.app-pane.on{opacity:1;transform:none;pointer-events:auto;z-index:2}
+.app-pane img{width:100%;height:100%;object-fit:cover;object-position:top left}
+
+.skill-sim{
+  display:none;padding:clamp(20px,3vw,34px);background:linear-gradient(160deg,#112639,#0b1926);color:#e8f0f9;
+  min-height:460px;
+}
+.skill-sim.on{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;animation:fadeUp .35s var(--ease) both}
+.skill-cmds{display:flex;flex-direction:column;gap:6px}
+.skill-cmd-btn{
+  text-align:left;padding:11px 14px;border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);transition:all .2s ease;
+}
+.skill-cmd-btn:hover{background:rgba(255,255,255,.07)}
+.skill-cmd-btn.on{background:rgba(30,107,230,.22);border-color:rgba(92,154,255,.45)}
+.skill-cmd-btn .c-tag{display:block;font-family:var(--mono);font-size:12px;color:#8cc0ff;font-weight:500}
+.skill-cmd-btn .c-desc{display:block;margin-top:3px;font-size:12px;color:rgba(255,255,255,.64)}
+.skill-out{
+  border-radius:16px;padding:22px 24px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);
+  display:flex;flex-direction:column;gap:14px;
+}
+.skill-out-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1);
+  font-family:var(--mono);font-size:12px;color:#93c5fd;
+}
+.skill-out-pill{padding:3px 10px;border-radius:var(--r-pill);background:rgba(31,157,104,.2);color:#7fe0b2;font-size:11px}
+.skill-out-title{font-size:17px;font-weight:600;color:#fff}
+.skill-out-body{font-family:var(--mono);font-size:13px;line-height:1.85;color:rgba(232,240,249,.86);white-space:pre-line}
+.skill-out-foot{
+  margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.55);
+}
+
+.app-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:12px 18px;border-top:1px solid var(--line-2);background:#fafbfd;font-size:12.5px;color:var(--muted);
+}
+.app-foot-l{display:flex;align-items:center;gap:8px}
+.app-foot-l i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.app-foot-l b{color:var(--ink);font-weight:600}
+.app-foot-r{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--faint)}
+.tour-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:var(--r-pill);
+  background:#fff;border:1px solid var(--line);font-family:var(--sans);font-size:11px;color:var(--muted);
+}
+.tour-pill i{width:5px;height:5px;border-radius:50%;background:var(--blue);animation:pulseDot 2s infinite}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ---------- 精简核心指标条 ---------- */
+.metrics-band{padding:clamp(42px,4.8vw,64px) 0;text-align:center}
+.metrics-cap{font-size:13px;font-weight:500;color:var(--faint);letter-spacing:.02em}
+.metrics-row{margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.metric-pill{
+  padding:18px 16px;border-radius:18px;background:var(--surface);
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  transition:transform .28s var(--ease),background .22s ease;
+}
+.metric-pill:hover{transform:translateY(-2px);background:var(--surface-2)}
+.metric-pill b{font-family:var(--mono);font-size:24px;font-weight:700;letter-spacing:-.03em;color:var(--navy)}
+.metric-pill span{font-size:12.5px;color:var(--muted)}
+
+/* ---------- SECTION 01：丝滑自动流动真机长廊（彻底告别静态与遮挡图标） ---------- */
+.gallery-sec{padding:clamp(74px,8.5vw,118px) 0}
+.ed-block{max-width:780px}
+.ed-block h2{
+  font-size:clamp(30px,4.3vw,52px);font-weight:700;line-height:1.15;letter-spacing:-.035em;color:var(--ink);
+}
+.ed-block .ed-muted{
+  margin-top:22px;
+  font-size:clamp(21px,2.7vw,32px);font-weight:600;line-height:1.36;letter-spacing:-.025em;color:var(--muted);
+}
+
+.typewriter-row{
+  margin-top:38px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.tw-box{display:inline-flex;align-items:center;gap:14px;min-height:46px}
+.tw-icon{
+  width:3px;height:22px;border-radius:2px;background:var(--navy);
+  display:block;flex:none;
+}
+.tw-icon svg{display:none}
+.tw-text{font-size:clamp(19px,2.3vw,26px);font-weight:650;letter-spacing:-.024em;color:var(--ink)}
+.tw-caret{
+  display:inline-block;width:2px;height:1em;background:var(--navy);vertical-align:-.14em;margin-left:3px;
+  animation:blink 1s step-end infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
+.marquee-ctrl{
+  display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:8px;
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);font-size:12.5px;font-weight:500;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.marquee-ctrl:hover{border-color:var(--navy);color:var(--navy);background:#f8fafc}
+.marquee-ctrl i{display:none}
+.marquee-ctrl.paused{background:var(--surface);color:var(--muted)}
+
+/* 电影胶片式无缝双轨自动流动长廊 */
+.marquee-viewport{
+  position:relative;margin-top:28px;overflow:hidden;padding:12px 0 22px;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);
+}
+.marquee-track{
+  display:flex;gap:22px;width:max-content;
+  animation:galGlide 52s linear infinite;
+  will-change:transform;
+}
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport.is-paused .marquee-track{
+  animation-play-state:paused;
+}
+@keyframes galGlide{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+
+.gal-card{
+  flex:0 0 min(460px,82vw);
+  background:#fff;border-radius:16px;padding:12px 12px 16px;
+  border:1px solid var(--line);cursor:pointer;
+  transition:border-color .24s ease,box-shadow .28s ease;
+}
+.gal-card:hover{
+  border-color:#cbd5e1;
+  box-shadow:0 14px 32px -24px rgba(12,26,40,.22);
+}
+.gal-frame{
+  position:relative;border-radius:10px;overflow:hidden;background:#f8fafc;
+  aspect-ratio:16/10.2;
+  border:1px solid var(--line-2);
+}
+.gal-frame img{
+  width:100%;height:100%;object-fit:cover;object-position:top left;
+  transition:transform .45s var(--ease);
+}
+.gal-card:hover .gal-frame img{transform:scale(1.018)}
+.gal-zoom-pill{
+  position:absolute;right:10px;bottom:10px;z-index:2;
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:6px;
+  background:rgba(13,31,48,.86);color:#fff;font-size:11.5px;font-weight:500;
+  opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .22s var(--ease);
+}
+.gal-card:hover .gal-zoom-pill{opacity:1;transform:none}
+
+.gal-meta{
+  margin-top:13px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 4px;
+}
+.gal-meta h3{font-size:15.5px;font-weight:650;letter-spacing:-.015em;color:var(--ink)}
+.gal-meta span{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--faint)}
+.gal-desc{margin-top:4px;padding:0 4px;font-size:13.5px;color:var(--muted);line-height:1.58}
+
+/* ---------- SECTION 02：六大原创动态微界面 Bento（不重复贴图，展示确定性机制） ---------- */
+.sec-center{padding:clamp(74px,8.5vw,118px) 0}
+.sec-center.band{background:var(--surface)}
+.center-head{text-align:center;max-width:720px;margin:0 auto}
+.eyebrow-pill{
+  display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:var(--r-pill);
+  background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+}
+.band .eyebrow-pill{background:#fff}
+.center-head h2{
+  margin-top:16px;font-size:clamp(30px,4.2vw,50px);font-weight:700;line-height:1.15;letter-spacing:-.035em;
+  text-wrap:balance;
+}
+.center-head h2 .dim{color:var(--muted)}
+.center-head p{margin-top:16px;font-size:clamp(15px,1.3vw,17px);line-height:1.72;color:var(--muted);text-wrap:balance}
+
+.bento-grid{
+  margin-top:clamp(40px,5vw,56px);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;
+}
+.bento-tile{
+  position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#ffffff 0%,#f7fafe 100%);
+  border:1px solid rgba(15,35,54,.08);
+  padding:28px 26px 24px;display:flex;flex-direction:column;cursor:pointer;
+  box-shadow:0 2px 10px rgba(12,26,40,.025),0 18px 40px -30px rgba(12,26,40,.14);
+  transition:transform .34s var(--ease),border-color .24s ease,box-shadow .34s ease;
+}
+.bento-tile::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(360px 260px at var(--bx,50%) var(--by,0%),rgba(30,107,230,.09),transparent 72%);
+}
+.bento-tile:hover{
+  transform:translateY(-4px);border-color:rgba(30,107,230,.28);
+  box-shadow:0 6px 18px -10px rgba(30,107,230,.14),0 26px 52px -30px rgba(12,26,40,.22);
+}
+.bento-tile:hover::before{opacity:1}
+.bento-tile > *{position:relative;z-index:1}
+.bento-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.bento-top .b-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11px;color:var(--blue);font-weight:600;letter-spacing:.06em;
+}
+.bento-top h3{margin-top:6px;font-size:clamp(20px,1.8vw,22px);font-weight:700;letter-spacing:-.022em;color:var(--ink)}
+.bento-top p{margin-top:6px;font-size:13.5px;line-height:1.62;color:var(--muted);max-width:42ch}
+.bento-open{
+  flex:none;width:30px;height:30px;border-radius:8px;background:#fff;color:var(--muted);
+  display:grid;place-items:center;border:1px solid var(--line);
+  transition:all .24s var(--ease);
+}
+.bento-tile:hover .bento-open{background:var(--navy);border-color:var(--navy);color:#fff;transform:translate(1px,-1px)}
+
+/* 微交互组件舞台 */
+.micro-stage{
+  position:relative;margin-top:22px;flex:1;min-height:224px;border-radius:14px;background:#fff;
+  border:1px solid rgba(15,35,54,.07);padding:16px;
+  box-shadow:0 2px 8px rgba(12,26,40,.03) inset,0 10px 28px -22px rgba(12,26,40,.14);
+  display:flex;flex-direction:column;justify-content:center;gap:10px;
+  transition:border-color .28s ease;
+}
+.bento-tile:hover .micro-stage{border-color:rgba(30,107,230,.18)}
+
+/* Bento 1: 红线巡检动态高亮 */
+.m-red-row{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:10px;background:#f8fafc;
+  border:1px solid var(--line-2);font-size:12.5px;
+  transition:transform .34s var(--ease),border-color .28s ease,background .28s ease,box-shadow .34s ease;
+}
+.m-red-row.is-scan{
+  transform:translateX(6px);background:#fff7f7;border-color:rgba(201,59,59,.38);
+  box-shadow:0 8px 20px -14px rgba(201,59,59,.35);
+}
+.m-red-left{display:flex;align-items:center;gap:8px;min-width:0}
+.m-red-code{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--navy);transition:color .25s}
+.m-red-row.is-scan .m-red-code{color:var(--red)}
+.m-red-txt{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-red-pill{
+  flex:none;padding:2px 8px;border-radius:6px;background:var(--red-soft);color:var(--red);
+  font-size:11px;font-weight:600;transition:background .25s,color .25s;
+}
+.m-red-row.is-scan .m-red-pill{background:var(--red);color:#fff}
+.m-src-bar{
+  display:flex;align-items:center;justify-content:space-between;padding-top:6px;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+}
+.m-src-bar b{color:var(--blue);transition:opacity .2s}
+
+/* Bento 2: 100分互动环图 + 章节映射 */
+.m-score-grid{display:grid;grid-template-columns:116px minmax(0,1fr);gap:18px;align-items:center}
+.m-donut{position:relative;width:116px;height:116px;display:grid;place-items:center}
+.m-donut svg{width:116px;height:116px;transform:rotate(-90deg)}
+.m-donut circle{fill:none;stroke-width:11;stroke-linecap:round;transition:stroke-width .28s var(--ease),opacity .28s ease,filter .28s ease}
+.m-donut circle.seg-dim{opacity:.26}
+.m-donut circle.seg-hi{stroke-width:14;filter:drop-shadow(0 2px 6px rgba(30,107,230,.32))}
+.m-donut-val{position:absolute;text-align:center;transition:transform .24s var(--ease)}
+.m-donut-val b{display:block;font-family:var(--mono);font-size:25px;font-weight:700;line-height:1;color:var(--navy)}
+.m-donut-val span{display:block;margin-top:3px;font-size:10.5px;color:var(--muted)}
+.m-score-rows{display:flex;flex-direction:column;gap:8px}
+.m-sc-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 11px;border-radius:9px;background:#f8fafc;border:1px solid transparent;font-size:12.5px;
+  cursor:pointer;transition:transform .24s var(--ease),background .2s,border-color .2s,box-shadow .24s;
+}
+.m-sc-item:hover,.m-sc-item.is-hi{
+  background:#fff;border-color:rgba(30,107,230,.28);transform:translateX(4px);
+  box-shadow:0 6px 16px -12px rgba(30,107,230,.35);
+}
+.m-sc-item .dot{width:8px;height:8px;border-radius:3px;flex:none}
+.m-sc-item .name{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-weight:500}
+.m-sc-item b{font-family:var(--mono);font-size:12px;color:var(--navy)}
+
+/* Bento 3: 多公司可切换隔离资信库 */
+.m-vault-tabs{display:flex;gap:8px}
+.m-vault-co{
+  flex:1;padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--line);
+  font-size:12.5px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;
+  transition:all .24s var(--ease);
+}
+.m-vault-co:hover{border-color:rgba(23,54,79,.32)}
+.m-vault-co.active{
+  background:linear-gradient(135deg,#17364f,#0f2336);color:#fff;border-color:#17364f;
+  box-shadow:0 8px 18px -12px rgba(15,35,54,.65);
+}
+.m-vault-co span.s{font-family:var(--mono);font-size:10px;opacity:.75;white-space:nowrap}
+.m-vault-tags{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:2px;transition:opacity .2s ease,transform .24s var(--ease)}
+.m-vault-tags.swapping{opacity:.35;transform:translateY(3px)}
+.m-vtag{
+  padding:9px 11px;border-radius:9px;background:#f8fafc;border:1px solid var(--line-2);font-size:12px;color:var(--ink-2);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  transition:border-color .2s,background .2s;
+}
+.m-vtag em{font-style:normal;font-family:var(--mono);font-size:11.5px;color:var(--blue);font-weight:600;white-space:nowrap}
+.m-vtag.warn{background:#fffaf2;border-color:rgba(168,101,26,.18)}
+.m-vtag.warn em{color:var(--amber)}
+
+/* Bento 4: 格式锁与目录树 */
+.m-tree{display:flex;flex-direction:column;gap:8px}
+.m-node{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:10px;background:#f8fafc;border:1px solid var(--line-2);font-size:12.5px;color:var(--ink-2);
+  transition:transform .28s var(--ease),border-color .24s,box-shadow .28s;
+}
+.m-node.locked{background:#f7f9fc;border:1px dashed #cbd5e1}
+.m-node.sub{margin-left:18px;background:var(--blue-soft);border-color:rgba(30,107,230,.22);color:var(--navy);font-weight:550}
+.bento-tile:hover .m-node.sub{transform:translateX(5px);box-shadow:0 8px 18px -14px rgba(30,107,230,.45)}
+.bento-tile:hover .m-node.locked{border-color:#94a3b8}
+.m-lock-badge{
+  font-size:10.5px;font-weight:600;padding:2px 8px;border-radius:6px;
+  background:#fff;color:var(--muted);border:1px solid var(--line);white-space:nowrap;
+}
+.m-node.sub .m-lock-badge{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* Bento 5: 交标前核查 Diff（干净细边框 + 悬停一键修正预览动效） */
+.m-audit-card{
+  padding:12px 14px;border-radius:10px;background:#fafbfc;border:1px solid var(--line);
+  font-size:12.5px;display:flex;flex-direction:column;gap:6px;
+  transition:border-color .26s ease,background .26s ease,box-shadow .28s ease;
+}
+.bento-tile:hover .m-audit-card:first-child{
+  background:#fffdf9;border-color:rgba(168,101,26,.32);
+  box-shadow:0 8px 20px -14px rgba(168,101,26,.28);
+}
+.m-audit-card.ok{background:#f7fcf9;border-color:rgba(31,157,104,.22)}
+.m-audit-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;color:var(--ink)}
+.m-audit-title{display:inline-flex;align-items:center;gap:7px}
+.m-audit-tag{
+  display:inline-flex;align-items:center;padding:1px 6px;border-radius:4px;
+  font-size:10.5px;font-weight:600;background:#fef3e2;color:#9a5b13;
+}
+.m-audit-card.ok .m-audit-tag{background:#e8f6ef;color:#18794e}
+.m-audit-head > span:last-child{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:500}
+.m-audit-sub{font-size:12px;color:var(--muted);line-height:1.55}
+.m-diff-line{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px;
+  font-family:var(--mono);font-size:11.5px;
+}
+.m-diff-old{padding:1px 6px;border-radius:4px;background:#fdeeee;color:#b91c1c;text-decoration:line-through}
+.m-diff-arrow{color:var(--faint)}
+.m-diff-new{
+  padding:1px 6px;border-radius:4px;background:#e7f7ef;color:#15803d;font-weight:600;
+  transition:transform .26s var(--spring),box-shadow .26s;
+}
+.bento-tile:hover .m-diff-new{transform:scale(1.04);box-shadow:0 4px 12px -6px rgba(31,157,104,.45)}
+
+/* Bento 6: 述标时长弹性节奏条 + 立体双版式样卡 */
+.m-time-bar{
+  display:flex;height:30px;border-radius:8px;overflow:hidden;gap:3px;
+}
+.m-time-seg{
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;
+  white-space:nowrap;padding:0 6px;cursor:pointer;
+  transition:flex-grow .36s var(--spring),filter .22s ease;
+}
+.m-time-seg:hover{flex-grow:6 !important;filter:brightness(1.12)}
+.m-slides{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.m-slide{
+  border-radius:12px;padding:13px 14px;border:1px solid var(--line);background:#f8fafc;
+  display:flex;flex-direction:column;gap:5px;
+  transition:transform .34s var(--ease),box-shadow .34s ease,border-color .24s;
+}
+.bento-tile:hover .m-slide:first-child{transform:translateY(-4px);box-shadow:0 14px 26px -18px rgba(13,31,48,.55)}
+.bento-tile:hover .m-slide:last-child{transform:translateY(-2px);border-color:rgba(30,107,230,.32);box-shadow:0 12px 24px -18px rgba(30,107,230,.28)}
+.m-slide.navy-th{background:linear-gradient(145deg,#1d4261,#0d1f30);color:#fff;border-color:#17364f}
+.m-slide-bar{height:2px;width:36px;border-radius:2px;background:var(--blue);margin:2px 0 4px;transition:width .34s var(--ease)}
+.m-slide.navy-th .m-slide-bar{background:#7cb3ff}
+.bento-tile:hover .m-slide-bar{width:64px}
+.m-slide b{font-size:12.5px;font-weight:650}
+.m-slide span{font-size:11.5px;color:var(--muted)}
+.m-slide.navy-th span{color:rgba(255,255,255,.7)}
+
+/* ---------- SECTION 03：交互式「过去 vs 现在」动效对比 + 优先级阶梯原则 ---------- */
+.cmp-switch-wrap{
+  margin-top:28px;display:flex;justify-content:center;
+}
+.cmp-switch{
+  position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;
+  border-radius:9999px;background:#fff;border:1px solid var(--line);
+  box-shadow:0 6px 20px -14px rgba(12,26,40,.18);
+}
+.cmp-switch-thumb{
+  position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9999px;
+  background:linear-gradient(135deg,#1c4263,#0f2336);
+  box-shadow:0 6px 14px -8px rgba(15,35,54,.65);
+  transition:transform .38s var(--spring);
+}
+.cmp-switch[data-view="old"] .cmp-switch-thumb{transform:translateX(100%)}
+.cmp-switch button{
+  position:relative;z-index:1;height:34px;padding:0 20px;border-radius:9999px;
+  font-size:13px;font-weight:600;color:var(--muted);transition:color .24s;white-space:nowrap;
+}
+.cmp-switch button[aria-pressed="true"]{color:#fff}
+
+.compare-grid{
+  margin-top:28px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
+}
+.cmp-card{
+  position:relative;overflow:hidden;
+  background:#fff;border-radius:20px;padding:24px 24px 22px;
+  border:1px solid rgba(15,35,54,.07);
+  box-shadow:0 2px 8px rgba(12,26,40,.025),0 14px 32px -26px rgba(12,26,40,.14);
+  display:flex;flex-direction:column;gap:14px;
+  transition:transform .34s var(--ease),border-color .24s ease,box-shadow .34s ease,background .28s ease;
+}
+.cmp-card::after{
+  content:"";position:absolute;left:24px;right:24px;top:0;height:2px;border-radius:0 0 2px 2px;
+  background:linear-gradient(90deg,var(--navy),var(--blue));
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .36s var(--ease);
+}
+.cmp-card:hover{
+  transform:translateY(-4px);border-color:rgba(30,107,230,.28);
+  box-shadow:0 22px 44px -28px rgba(15,35,54,.24);
+}
+.cmp-card:hover::after{transform:scaleX(1)}
+.cmp-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cmp-card-top b{font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.cmp-metric{
+  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--blue);
+  background:linear-gradient(135deg,#edf4ff,#e3eeff);padding:4px 10px;border-radius:8px;
+  transition:background .24s,color .24s,transform .28s var(--spring);
+}
+.cmp-card:hover .cmp-metric{background:var(--navy);color:#fff;transform:scale(1.04)}
+.cmp-body{position:relative;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.cmp-new{
+  font-size:14.5px;line-height:1.68;color:var(--ink);font-weight:500;
+  transition:opacity .28s ease,transform .32s var(--ease);
+}
+.cmp-old{
+  font-size:12.5px;line-height:1.6;color:var(--muted);
+  padding:9px 11px;border-radius:10px;background:#f8fafc;border:1px dashed var(--line);
+  transition:opacity .28s ease,transform .32s var(--ease),background .28s,color .28s,border-color .28s;
+}
+.cmp-old strong{
+  display:inline-block;margin-right:6px;font-size:10.5px;font-weight:600;color:var(--faint);
+}
+/* 切换到「过去手工做标」视角时的视觉反差 */
+.compare-grid.mode-old .cmp-card{background:#fbfcfd;border-color:rgba(15,35,54,.08)}
+.compare-grid.mode-old .cmp-card::after{background:linear-gradient(90deg,#94a3b8,#cbd5e1);transform:scaleX(1)}
+.compare-grid.mode-old .cmp-metric{background:#f1f5f9;color:var(--muted)}
+.compare-grid.mode-old .cmp-new{opacity:.38;font-size:12.5px;order:2}
+.compare-grid.mode-old .cmp-old{
+  order:1;background:#fff7f7;border-color:rgba(201,59,59,.22);color:var(--ink);font-size:14.5px;font-weight:500;
+}
+.compare-grid.mode-old .cmp-old strong{color:var(--red)}
+
+/* 五条产品原则：交互式优先级阶梯 P1 > P2 > P3 > P4 > P5 */
+.principles-wrap{
+  margin-top:26px;background:#fff;border-radius:22px;padding:clamp(26px,3.4vw,38px);
+  border:1px solid rgba(15,35,54,.07);
+  box-shadow:0 2px 10px rgba(12,26,40,.025),0 18px 42px -30px rgba(12,26,40,.14);
+}
+.principles-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-bottom:20px;border-bottom:1px solid var(--line-2);
+}
+.principles-head h3{font-size:21px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+.principles-head span{
+  font-family:var(--mono);font-size:12px;color:var(--blue);font-weight:600;
+  background:var(--blue-soft);padding:4px 11px;border-radius:9999px;
+}
+.principles-list{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px;
+}
+.pr-item{
+  position:relative;overflow:hidden;
+  padding:18px 16px 18px;border-radius:16px;background:#f8fafc;border:1px solid var(--line-2);
+  cursor:pointer;display:flex;flex-direction:column;
+  transition:transform .34s var(--ease),background .28s ease,border-color .28s ease,box-shadow .34s ease,color .28s ease;
+}
+.pr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pr-item .pr-no{
+  font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--blue);letter-spacing:.04em;
+  transition:color .24s;
+}
+.pr-weight{
+  height:4px;width:44px;border-radius:4px;background:rgba(30,107,230,.14);overflow:hidden;
+}
+.pr-weight i{
+  display:block;height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--navy),var(--blue));
+  transition:background .24s;
+}
+.pr-item h4{margin-top:14px;font-size:15px;font-weight:700;color:var(--ink);transition:color .24s}
+.pr-item p{margin-top:8px;font-size:13px;line-height:1.68;color:var(--muted);transition:color .24s}
+.pr-item:hover,.pr-item.is-active{
+  transform:translateY(-5px);
+  background:linear-gradient(155deg,#1b3e5d 0%,#0f2336 100%);
+  border-color:#17364f;
+  box-shadow:0 20px 38px -22px rgba(15,35,54,.6);
+}
+.pr-item:hover .pr-no,.pr-item.is-active .pr-no{color:#8cc0ff}
+.pr-item:hover .pr-weight,.pr-item.is-active .pr-weight{background:rgba(255,255,255,.16)}
+.pr-item:hover .pr-weight i,.pr-item.is-active .pr-weight i{background:linear-gradient(90deg,#7cb3ff,#ffffff)}
+.pr-item:hover h4,.pr-item.is-active h4{color:#fff}
+.pr-item:hover p,.pr-item.is-active p{color:rgba(255,255,255,.78)}
+
+.quote-plaque{
+  position:relative;margin-top:18px;border-radius:14px;padding:clamp(24px,3vw,34px);
+  background:#fff;border:1px solid var(--line);
+  color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:32px;align-items:center;
+}
+.quote-plaque p{
+  position:relative;padding-left:20px;border-left:2px solid var(--navy);
+  font-size:clamp(16px,1.65vw,18.5px);line-height:1.8;color:var(--ink-2);
+}
+.quote-plaque p strong{color:var(--ink);font-weight:650}
+.quote-plaque .q-from{
+  padding-left:20px;border-left:1px solid var(--line-2);
+  font-size:12.5px;color:var(--muted);line-height:1.8;
+}
+.quote-plaque .q-from b{display:block;font-family:var(--sans);font-size:13.5px;color:var(--ink);font-weight:650}
+
+/* ---------- SECTION 04：早鸟双形态价格（清爽实色卡片，去掉高耗模糊发光球） ---------- */
+@property --rim{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+.price-sec{
+  position:relative;overflow:hidden;
+  background:#f8fafc;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);
+}
+.price-ambient{display:none}
+
+.price-sec > .wrap{position:relative;z-index:1}
+
+.eb-deadline-bar{
+  margin:24px auto 0;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  padding:8px 18px;border-radius:var(--r-pill);
+  background:rgba(255,255,255,.78);border:1px solid rgba(168,101,26,.22);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 8px 24px -16px rgba(168,101,26,.28);
+  font-size:13px;font-weight:550;color:var(--ink-2);
+}
+.eb-deadline-bar .eb-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 0 3px rgba(168,101,26,.16);animation:pulseDot 2.2s infinite;
+}
+.eb-deadline-bar strong{color:var(--amber);font-weight:700}
+.eb-deadline-bar .eb-days{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;
+  padding:2px 9px;border-radius:var(--r-pill);background:var(--amber-soft);color:var(--amber);
+}
+
+.prices{
+  position:relative;margin-top:clamp(34px,4.4vw,48px);
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;
+}
+.p-card{
+  position:relative;overflow:hidden;border-radius:28px;padding:34px 34px 32px;
+  background:rgba(255,255,255,.68);
+  backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.96) inset,
+    0 -1px 0 rgba(255,255,255,.55) inset,
+    0 4px 12px rgba(12,26,40,.04),
+    0 30px 64px -34px rgba(12,26,40,.24);
+  display:flex;flex-direction:column;
+  transition:transform .38s var(--ease),box-shadow .38s ease,border-color .3s ease;
+}
+.p-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(460px 340px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.92),rgba(234,241,254,.24) 44%,transparent 72%);
+  opacity:0;transition:opacity .5s ease;
+}
+.p-card::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;z-index:0;
+  background:conic-gradient(from var(--rim),
+    rgba(255,255,255,0) 0deg,rgba(30,107,230,.38) 32deg,rgba(255,255,255,.95) 68deg,
+    rgba(255,255,255,0) 150deg,rgba(255,255,255,0) 240deg,rgba(30,107,230,.24) 300deg,
+    rgba(255,255,255,0) 355deg);
+  -webkit-mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+  mask:linear-gradient(#000,#000) content-box,linear-gradient(#000,#000);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:rimSpin 14s linear infinite;
+}
+@keyframes rimSpin{to{--rim:360deg}}
+.p-card:hover::before{opacity:1}
+.p-card > *{position:relative;z-index:1}
+.p-card:hover{
+  transform:translateY(-4px);border-color:#fff;
+  box-shadow:0 1px 0 #fff inset,0 8px 20px rgba(12,26,40,.06),0 38px 76px -32px rgba(12,26,40,.3);
+}
+
+.p-card.dark{
+  background:linear-gradient(158deg,rgba(29,63,92,.93) 0%,rgba(20,46,68,.95) 54%,rgba(12,30,46,.97) 100%);
+  color:#fff;border-color:rgba(255,255,255,.18);
+  backdrop-filter:blur(28px) saturate(135%);-webkit-backdrop-filter:blur(28px) saturate(135%);
+  box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 30px 66px -26px rgba(13,31,48,.62);
+}
+.p-card.dark::before{
+  background:radial-gradient(480px 360px at var(--mx,50%) var(--my,0%),rgba(176,214,255,.24),rgba(120,175,245,.07) 44%,transparent 72%);
+}
+.p-card.dark::after{
+  background:conic-gradient(from var(--rim),
+    rgba(255,255,255,0) 0deg,rgba(255,255,255,.68) 30deg,rgba(147,197,253,.3) 72deg,
+    rgba(255,255,255,0) 150deg,rgba(255,255,255,0) 240deg,rgba(255,255,255,.35) 300deg,
+    rgba(255,255,255,0) 355deg);
+}
+.p-card.dark:hover{
+  border-color:rgba(255,255,255,.28);
+  box-shadow:0 1px 0 rgba(255,255,255,.26) inset,0 38px 78px -24px rgba(13,31,48,.76);
+}
+
+.p-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.p-kind{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+.p-card.dark .p-kind{color:rgba(255,255,255,.54)}
+.p-badges{display:flex;gap:6px;flex-wrap:wrap}
+.p-badge{
+  display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:var(--r-pill);
+  font-size:11px;font-weight:600;background:rgba(255,255,255,.88);color:var(--muted);border:1px solid var(--line);
+}
+.p-badge.eb{background:var(--amber-soft);color:var(--amber);border-color:rgba(168,101,26,.18)}
+.p-card.dark .p-badge{background:rgba(255,255,255,.12);color:#dbeafe;border-color:rgba(255,255,255,.16)}
+.p-card.dark .p-badge.eb{background:rgba(251,241,221,.16);color:#f9d89c;border-color:rgba(249,216,156,.24)}
+
+.p-card h3{margin-top:20px;font-size:24px;font-weight:700;letter-spacing:-.02em}
+
+.plan-edition{
+  display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;margin-top:16px;
+  border-radius:var(--r-pill);width:fit-content;
+  background:rgba(30,107,230,.07);border:1px solid rgba(30,107,230,.14);
+  font-size:12.5px;font-weight:550;color:var(--navy);
+}
+.plan-edition i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.p-card.dark .plan-edition{
+  background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:rgba(255,255,255,.92);
+}
+.p-card.dark .plan-edition i{background:#63d49b}
+
+.p-price-row{margin-top:20px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.p-price-main{display:inline-flex;align-items:flex-start;gap:5px}
+.p-price-row .cur{font-family:var(--mono);font-size:18px;margin-top:9px;color:var(--muted)}
+.p-price-row b{
+  font-size:clamp(46px,4.8vw,58px);font-weight:700;line-height:1;letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;
+}
+.p-price-row .unit{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.p-price-row .orig{
+  font-family:var(--mono);font-size:14px;color:var(--faint);
+  text-decoration:line-through;text-decoration-thickness:1.5px;margin-left:2px;
+}
+.p-card.dark .p-price-row .cur{color:rgba(255,255,255,.68)}
+.p-card.dark .p-price-row .unit{color:rgba(255,255,255,.58)}
+.p-card.dark .p-price-row .orig{color:rgba(255,255,255,.42)}
+
+/* 月付副价格条（无早鸟价） */
+.p-price-alt{
+  margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:9px 14px;border-radius:12px;width:fit-content;
+  background:rgba(30,107,230,.06);border:1px dashed rgba(30,107,230,.24);
+}
+.p-price-alt .alt-tag{
+  font-size:11px;font-weight:650;color:var(--blue);background:rgba(30,107,230,.1);
+  padding:2px 8px;border-radius:var(--r-pill);
+}
+.p-price-alt .alt-cur{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.p-price-alt b{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1;color:var(--navy);letter-spacing:-.02em}
+.p-price-alt .alt-txt{font-size:12.5px;font-weight:500;color:var(--muted)}
+
+.p-note{
+  margin-top:12px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:10px;
+  background:rgba(255,255,255,.84);border:1px solid var(--line-2);font-size:12px;font-weight:500;color:var(--navy);width:fit-content;
+}
+.p-note svg{color:var(--blue);flex:none}
+.p-card.dark .p-note{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.12);color:#e4f0ff}
+.p-card.dark .p-note svg{color:#9cc4ff}
+
+.p-desc{margin-top:14px;font-size:14px;line-height:1.72;color:var(--muted)}
+.p-card.dark .p-desc{color:rgba(255,255,255,.72)}
+
+.p-list{margin-top:20px;padding-top:6px;border-top:1px solid rgba(12,26,40,.08);flex:1}
+.p-card.dark .p-list{border-top-color:rgba(255,255,255,.14)}
+.p-list li{
+  position:relative;padding:10.5px 0 10.5px 24px;font-size:14px;line-height:1.58;
+  color:var(--ink-2);border-bottom:1px solid rgba(12,26,40,.05);
+}
+.p-list li:last-child{border-bottom:0}
+.p-list li::before{
+  content:"";position:absolute;left:3px;top:17px;width:9px;height:5px;
+  border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg);
+}
+.p-card.dark .p-list li{color:rgba(255,255,255,.88);border-bottom-color:rgba(255,255,255,.09)}
+.p-card.dark .p-list li::before{border-color:#9fc2f0}
+
+.p-actions{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.p-guide-link{
+  margin-top:14px;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  font-size:13px;font-weight:550;color:var(--blue);padding:4px 2px;border-bottom:1px dashed rgba(30,107,230,.3);
+  transition:color .2s ease,border-color .2s ease;
+}
+.p-guide-link:hover{color:var(--navy);border-color:var(--navy)}
+.p-guide-link svg{transition:transform .28s var(--ease)}
+.p-guide-link:hover svg{transform:translateX(3px)}
+.p-card.dark .p-guide-link{color:#9cc4ff;border-bottom-color:rgba(156,196,255,.36)}
+.p-card.dark .p-guide-link:hover{color:#fff;border-color:#fff}
+.p-actions .pill-btn{width:100%;margin-top:0;justify-content:space-between}
+.pill-frosted{
+  background:rgba(255,255,255,.76);color:var(--navy);border:1px solid rgba(23,54,79,.14);
+  height:44px;font-size:14px;
+}
+.pill-frosted:hover{background:#fff;border-color:var(--navy);transform:translateY(-1px)}
+.pill-dark-ghost{
+  background:rgba(255,255,255,.08);color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.2);
+  height:44px;font-size:14px;
+}
+.pill-dark-ghost:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.38);transform:translateY(-1px)}
+
+/* 桌面客户端安装包预留下载条（实色清爽边框，去毛玻璃浮夸阴影） */
+.dl-bar{
+  margin-top:20px;border-radius:14px;padding:18px 22px;
+  background:#fff;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+.dl-info{display:flex;align-items:center;gap:14px;min-width:0}
+.dl-icon{
+  width:40px;height:40px;border-radius:10px;flex:none;
+  background:#f1f5f9;color:var(--navy);border:1px solid var(--line);
+  display:grid;place-items:center;
+}
+.dl-txt b{display:block;font-size:14.5px;font-weight:650;color:var(--ink)}
+.dl-txt span{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.dl-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dl-ver{
+  font-family:var(--mono);font-size:11.5px;color:var(--muted);
+  padding:4px 10px;border-radius:6px;background:#f8fafc;border:1px solid var(--line);
+}
+.dl-btn{height:40px;padding:0 18px;font-size:13.5px;border-radius:10px}
+
+.trust-row{
+  margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+}
+.trust-tile{
+  background:#fff;padding:20px 22px;
+}
+.trust-tile dt{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:var(--ink)}
+.trust-tile dt i{display:none}
+.trust-tile dd{margin-top:6px;font-size:13px;line-height:1.65;color:var(--muted)}
+
+.closing-links{
+  margin:24px auto 0;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
+}
+
+/* ---------- SECTION 05：收尾 CTA + 微信直连卡 ---------- */
+.closing{padding:clamp(80px,9.5vw,132px) 0 clamp(74px,8.5vw,112px);text-align:center}
+.closing h2{
+  font-size:clamp(30px,5vw,60px);font-weight:700;line-height:1.14;letter-spacing:-.04em;color:var(--ink);
+  text-wrap:balance;
+}
+.closing h2 .dim{color:var(--muted)}
+.closing .cl-lead{margin:20px auto 0;max-width:540px;font-size:16px;line-height:1.78;color:var(--muted)}
+
+.wx-card{
+  margin:36px auto 0;max-width:540px;text-align:left;
+  border-radius:26px;padding:26px 28px;background:var(--surface);border:1px solid var(--line);
+  box-shadow:0 20px 48px -32px rgba(12,26,40,.18);
+}
+.wx-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wx-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;white-space:nowrap}
+.wx-status{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:550;color:var(--green);
+  background:var(--green-soft);padding:3px 10px;border-radius:var(--r-pill);white-space:nowrap;
+}
+.wx-status i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.wx-row{
+  margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 18px;
+}
+.wx-id{font-family:var(--mono);font-size:clamp(18px,2.2vw,23px);font-weight:600;color:var(--ink);cursor:pointer;transition:color .2s}
+.wx-id:hover{color:var(--blue)}
+.wx-copy{
+  display:inline-flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;
+  height:40px;padding:0 18px;border-radius:var(--r-pill);flex:none;
+  background:var(--navy);color:#fff;font-size:13.5px;font-weight:550;transition:all .22s var(--ease);
+}
+.wx-copy:hover{background:var(--navy-2);transform:translateY(-1px)}
+.wx-copy.done{background:var(--green)}
+.wx-hint{margin-top:14px;font-size:13px;line-height:1.72;color:var(--muted)}
+.wx-hint strong{color:var(--ink);font-weight:600}
+
+/* ---------- 深海蓝页脚：互动字标置顶 + 底部信息栏 ---------- */
+.foot{position:relative;overflow:hidden;background:var(--navy-2);color:#fff;padding:28px 0 0}
+.foot-top{display:grid;grid-template-columns:1.2fr repeat(3,minmax(0,1fr));gap:40px;padding-top:44px;border-top:1px solid rgba(255,255,255,.1)}
+.foot-brand-col .brand{color:#fff;font-size:16px}
+.foot-brand-col .brand .mark{background:#fff;color:var(--navy-2)}
+.foot-brand-col p{margin-top:14px;max-width:290px;font-size:13.5px;line-height:1.72;color:rgba(255,255,255,.58)}
+.foot-col h4{font-size:12.5px;font-weight:500;color:rgba(255,255,255,.45);margin-bottom:14px}
+.foot-col li{margin-bottom:10px;font-size:14px}
+.foot-col a{display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,.86);transition:color .2s}
+.foot-col a:hover{color:#fff}
+.foot-new{
+  display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;
+  background:rgba(255,255,255,.12);color:#cbe0ff;font-size:10.5px;font-weight:600;
+}
+.foot-bar{
+  margin-top:44px;padding:20px 0 28px;border-top:1px solid rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12.5px;color:rgba(255,255,255,.46);
+}
+.foot-easter-hint{
+  text-align:center;margin-bottom:20px;
+  font-size:12px;color:rgba(255,255,255,.42);letter-spacing:.02em;
+}
+
+.mega-word-wrap{
+  position:relative;margin-top:0;user-select:none;overflow:hidden;
+  height:clamp(108px,14.5vw,196px);display:flex;align-items:center;justify-content:center;
+}
+.mega-word{
+  display:flex;align-items:baseline;justify-content:center;gap:clamp(2px,.4vw,8px);
+  font-family:var(--sans);font-size:clamp(56px,12.8vw,176px);font-weight:800;line-height:1;
+  letter-spacing:-.05em;color:rgba(255,255,255,.11);transform:none;
+}
+.mega-letter{display:inline-block;padding:0 2px;color:inherit;transition:color .2s ease,transform .26s var(--spring)}
+.mega-letter:hover{color:rgba(155,198,255,.34);transform:translateY(-6px)}
+.mega-letter:active{transform:translateY(2px) scale(.96)}
+
+.drop-chip{
+  position:absolute;z-index:20;pointer-events:none;
+  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:14px;
+  font-size:12.5px;font-weight:600;color:#fff;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);
+  will-change:transform,opacity;
+}
+
+/* ---------- Lightbox + Toast ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+  padding:clamp(14px,3vw,34px);
+  background:rgba(12,26,40,.84);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  opacity:0;pointer-events:none;transition:opacity .26s ease;
+}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lb-shell{
+  width:min(1280px,100%);max-height:100%;display:flex;flex-direction:column;
+  background:#fff;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 36px 90px -20px rgba(0,0,0,.65);
+  transform:scale(.965) translateY(10px);transition:transform .32s var(--ease);
+}
+.lightbox.open .lb-shell{transform:none}
+.lb-bar{
+  display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;
+  background:var(--surface);border-bottom:1px solid var(--line);
+}
+.lb-title{font-size:14px;font-weight:650;color:var(--ink)}
+.lb-sub{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.lb-acts{margin-left:auto;display:flex;align-items:center;gap:6px}
+.lb-btn{
+  display:inline-flex;align-items:center;justify-content:center;height:32px;padding:0 12px;
+  border-radius:var(--r-pill);background:#fff;border:1px solid var(--line);
+  font-size:12px;font-weight:550;color:var(--ink-2);transition:all .18s;
+}
+.lb-btn:hover{border-color:var(--navy);color:var(--navy)}
+.lb-close{width:32px;padding:0;background:var(--navy);border-color:var(--navy);color:#fff}
+.lb-close:hover{background:var(--navy-2);color:#fff}
+.lb-stage{overflow:auto;background:#edf1f6;max-height:calc(100vh - 130px);display:grid;place-items:center;padding:14px}
+.lb-stage img{width:100%;height:auto;border-radius:12px;background:#fff}
+
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:130;
+  transform:translate(-50%,16px);opacity:0;pointer-events:none;
+  display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:var(--r-pill);
+  background:rgba(13,31,48,.94);color:#fff;border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(14px);box-shadow:0 18px 40px -12px rgba(12,26,40,.55);
+  font-size:13.5px;font-weight:500;white-space:nowrap;
+  transition:opacity .25s ease,transform .32s var(--ease);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .rv,.hero-badge,.h1-line > span,.hero-sub,.hero-ctas,.stage-outer{opacity:1;transform:none;animation:none}
+  .h1-hl::after{transform:scaleX(1);animation:none}
+  .marquee-track,.tw-caret,.tour-pill i{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* ---------- 响应式适配 ---------- */
+@media (max-width:1040px){
+  .nav-links,.nav-contact,.nav-div{display:none}
+  .menu-btn{display:inline-flex}
+  .nav-cta-wrap{max-width:160px;opacity:1;transform:none;pointer-events:auto}
+  .metrics-row{grid-template-columns:repeat(2,1fr)}
+  .compare-grid{grid-template-columns:repeat(2,1fr)}
+  .principles-list{grid-template-columns:repeat(2,1fr)}
+  .quote-plaque{grid-template-columns:1fr;gap:20px}
+  .foot-top{grid-template-columns:1fr 1fr;gap:32px}
+  .skill-sim.on{grid-template-columns:1fr}
+  .skill-cmds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:820px){
+  :root{--pad:20px}
+  .bento-grid,.prices,.trust-row,.compare-grid{grid-template-columns:1fr}
+  .principles-list{grid-template-columns:1fr}
+  .quote-plaque .q-from{padding-left:0;border-left:0;padding-top:14px;border-top:1px solid var(--line-2)}
+  .app-search-pill{display:none}
+  .app-viewport{aspect-ratio:16/10.6}
+  .skill-cmds{grid-template-columns:1fr 1fr}
+  /* 移动端改为原生横滑，避免超宽 GPU 图层被裁成空白 */
+  .marquee-viewport{
+    overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scroll-snap-type:x mandatory;-webkit-mask-image:none;mask-image:none;
+    padding:12px 20px 20px;scrollbar-width:none;
+  }
+  .marquee-viewport::-webkit-scrollbar{display:none}
+  .marquee-track{animation:none !important;will-change:auto;transform:none !important;gap:14px}
+  .gal-card[aria-hidden="true"]{display:none}
+  .gal-card{scroll-snap-align:start}
+  .marquee-ctrl{display:none}
+}
+.m-br{display:none}
+@media (max-width:560px){
+  .m-br{display:inline}
+  .hero{padding-top:92px}
+  .hero h1{font-size:32px;line-height:1.22}
+  .hero-badge{font-size:11px;padding:0 10px 0 8px}
+  .hero-badge .badge-extra{display:none}
+  .hero-ctas{width:100%}
+  .hero-ctas .pill-btn{width:100%;height:48px}
+  .stage-outer{padding:10px;border-radius:20px}
+  .stage-app{border-radius:14px}
+  .app-topbar{padding:10px 12px;gap:8px}
+  .mode-pills button{padding:0 11px;font-size:12px}
+  .app-zoom-pill span,.app-foot-r{display:none}
+  .gal-card{flex:0 0 min(320px,84vw);padding:12px 12px 15px;border-radius:20px}
+  .marquee-viewport{-webkit-mask-image:none;mask-image:none}
+  .bento-tile{padding:22px 16px 18px;border-radius:22px}
+  .bento-top h3{font-size:18px}
+  .micro-stage{padding:14px;min-height:auto}
+  .m-vault-tabs{flex-direction:column}
+  .m-vault-tags{grid-template-columns:1fr}
+  .m-score-grid{grid-template-columns:1fr;justify-items:center}
+  .m-score-rows{width:100%}
+  .m-time-seg{font-size:10px;padding:0 4px}
+  .m-slides{grid-template-columns:1fr}
+  .eb-deadline-bar{font-size:12px;padding:12px 14px;border-radius:18px;flex-direction:column;gap:8px;text-align:center}
+  .eb-deadline-bar .eb-dot{display:none}
+  .p-card{padding:24px 20px;border-radius:24px}
+  .p-actions .pill-btn{height:46px;font-size:14px;padding:0 18px}
+  .dl-bar{padding:18px 16px;border-radius:20px}
+  .dl-right,.dl-btn{width:100%}
+  .closing-links{width:100%}
+  .closing-links .pill-btn{width:100%;height:46px}
+  .wx-card{padding:20px 18px;border-radius:22px}
+  .wx-row{padding:10px 10px 10px 14px;flex-wrap:wrap}
+  .wx-copy{width:100%}
+  .closing h2{font-size:28px}
+  .foot-top{grid-template-columns:1fr}
+  .mega-word-wrap{height:clamp(68px,16vw,120px)}
+  .lb-sub{display:none}
+  .skill-cmds{grid-template-columns:1fr}
+}
+
+/* ---------- 使用教程页 ---------- */
+.guide{padding-top:68px}
+.g-hero{padding:clamp(52px,6.5vw,92px) 0 clamp(36px,4.5vw,56px);background:linear-gradient(180deg,#f8fafc 0%,#fff 100%);border-bottom:1px solid var(--line-2)}
+.g-hero h1{margin-top:18px;font-size:clamp(30px,4.6vw,52px);font-weight:700;line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+.g-hero h1 .dim{color:var(--muted)}
+.g-lead{margin-top:18px;max-width:780px;font-size:16px;line-height:1.78;color:var(--muted)}
+.g-roadmap{margin-top:30px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.g-roadmap li{background:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.g-roadmap b{font-family:var(--mono);font-size:11.5px;color:var(--blue)}
+.g-roadmap span{font-size:15px;font-weight:650}
+.g-roadmap i{font-style:normal;font-size:12.5px;color:var(--muted)}
+.g-entry{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g-card{border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 44px -34px rgba(12,26,40,.3)}
+.g-tag{align-self:flex-start;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);background:var(--blue-soft);color:var(--blue)}
+.g-tag.amber{background:var(--amber-soft);color:var(--amber)}
+.g-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.g-price .cur{font-family:var(--mono);font-size:16px;color:var(--muted)}
+.g-price b{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.g-price .unit{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.g-price .orig{font-family:var(--mono);font-size:13px;color:var(--faint);text-decoration:line-through}
+.g-card p{font-size:13.5px;line-height:1.7;color:var(--muted);flex:1}
+.g-btns{display:flex;flex-direction:column;gap:8px}
+.g-btns .pill-btn{width:100%;justify-content:space-between}
+.g-fine{margin-top:20px;font-size:12.5px;line-height:1.7;color:var(--faint)}
+
+.g-body{padding:clamp(40px,5vw,64px) 0 clamp(60px,7vw,96px)}
+.g-grid{display:grid;grid-template-columns:236px minmax(0,1fr);gap:48px;align-items:start}
+.g-toc{position:sticky;top:86px}
+.g-toc-in{display:grid;gap:2px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.g-toc-h{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase;margin-bottom:6px}
+.g-toc a{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-radius:8px;font-size:13.5px;color:var(--ink-2);transition:background .2s,color .2s}
+.g-toc a span{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.g-toc a:hover{background:#fff;color:var(--blue)}
+.g-toc a.on{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 1px 2px rgba(12,26,40,.06)}
+
+.g-sec{padding:34px 0 38px;border-top:1px solid var(--line-2);scroll-margin-top:84px}
+.g-sec:first-child{border-top:0;padding-top:0}
+.g-num{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--blue);letter-spacing:.08em}
+.g-sec h2{margin-top:8px;font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.24}
+.g-sum{margin-top:12px;font-size:15.5px;line-height:1.75;color:var(--ink-2);padding-left:14px;border-left:3px solid var(--blue)}
+.g-sec h3{margin-top:28px;font-size:17px;font-weight:650;letter-spacing:-.01em}
+.g-sec p{margin-top:10px;font-size:15px;line-height:1.8;color:var(--ink-2)}
+.g-sec p.g-small{font-size:13px;color:var(--muted)}
+.g-list{margin-top:12px;display:grid;gap:8px}
+.g-list li{position:relative;padding-left:22px;font-size:15px;line-height:1.75;color:var(--ink-2)}
+.g-list li::before{content:"";position:absolute;left:3px;top:11px;width:9px;height:5px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.g-list.num{counter-reset:g;padding:0;list-style:none}
+.g-list.num li{counter-increment:g;padding-left:26px}
+.g-list.num li::before{content:counter(g);width:auto;height:auto;border:0;transform:none;left:0;top:2px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--blue)}
+.g-table{margin-top:14px;width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+.g-table th{background:var(--surface);text-align:left;font-weight:650;color:var(--ink);padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.g-table td{padding:12px 14px;border-bottom:1px solid var(--line-2);color:var(--ink-2);line-height:1.65;vertical-align:top}
+.g-table tr:last-child td{border-bottom:0}
+.g-table td:first-child{white-space:nowrap}
+.g-note{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--blue-soft);border:1px solid rgba(30,107,230,.14);font-size:14px;line-height:1.75;color:var(--navy)}
+.g-steps{margin-top:14px;display:grid;gap:10px}
+.g-step{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}
+.g-step b{font-family:var(--mono);font-size:11.5px;color:var(--blue);letter-spacing:.06em}
+.g-step h4{margin-top:4px;font-size:15.5px;font-weight:650}
+.g-step p{margin-top:6px;font-size:14px;line-height:1.72;color:var(--ink-2)}
+.g-step em{font-style:normal;font-weight:650;color:var(--navy)}
+.g-step p.warn{color:var(--amber)}
+.g-code{margin-top:12px;padding:14px 16px;border-radius:12px;background:var(--navy-2);color:#e4f0ff;font-size:14px;line-height:1.6}
+.g-dl{margin-top:14px;display:grid;gap:10px}
+.g-dl dt{font-weight:650;font-size:15px}
+.g-dl dd{font-size:14.5px;line-height:1.72;color:var(--muted);padding-left:14px;border-left:2px solid var(--line)}
+.g-contact{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 22px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.g-contact b{display:block;font-size:16px}
+.g-contact span{display:block;margin-top:4px;font-size:13.5px;color:var(--muted)}
+.g-back{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .g-grid{grid-template-columns:1fr;gap:24px}
+  .g-toc{position:static}
+  .g-toc-in{grid-template-columns:1fr 1fr}
+  .g-entry{grid-template-columns:1fr}
+  .g-roadmap{grid-template-columns:1fr 1fr}
+  .g-table{font-size:13px}
+  .g-table td:first-child{white-space:normal}
+  .g-contact .pill-btn{width:100%}
+}
+
+</style>
+</head>
+<body>
+
+<header class="nav past-hero" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="mark">标</span>
+      <span>智能标书工作台</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html#gallery">真实界面</a>
+      <a href="index.html#bento">核心机制</a>
+      <a href="index.html#why">为什么</a>
+      <a href="index.html#price">价格</a>
+      <a href="guide.html" class="on">使用教程</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-contact" href="index.html#contact">购买与售后</a>
+      <span class="nav-cta-wrap">
+        <span class="nav-div" aria-hidden="true"></span>
+        <a class="pill-btn pill-navy pill-sm" href="index.html#price">
+          早鸟获取
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </a>
+      </span>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <span class="nav-progress" id="navProgress" aria-hidden="true"></span>
+</header>
+
+<nav class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+  <a href="guide.html"><span>使用教程</span><span class="mono">GUIDE</span></a>
+  <a href="index.html#gallery"><span>真实界面长廊</span><span class="mono">01</span></a>
+  <a href="index.html#bento"><span>六大核心机制</span><span class="mono">02</span></a>
+  <a href="index.html#why"><span>为什么 &amp; 五条原则</span><span class="mono">03</span></a>
+  <a href="index.html#price"><span>早鸟价格与下载</span><span class="mono">04</span></a>
+  <a href="index.html#contact"><span>微信购买与售后</span><span class="mono">05</span></a>
+</nav>
+
+<main id="top" class="guide">
+
+  <!-- ===== 顶部：路线图 + 三个购买入口 ===== -->
+  <section class="g-hero">
+    <div class="wrap">
+      <span class="eyebrow-pill">USER GUIDE · 使用教程</span>
+      <h1>从选方式到跑通第一个标，<br><span class="dim">照着做就行。</span></h1>
+      <p class="g-lead">这份教程覆盖三件事：买哪种、怎么装、怎么把第一个标跑通。Skill 部分约半小时，工作台部分约二十分钟安装加一小时实跑。卡住了直接翻到最后一节加微信。</p>
+
+      <ol class="g-roadmap">
+        <li><b>01</b><span>选方式</span><i>月付 / 买断 / 桌面端</i></li>
+        <li><b>02</b><span>开通</span><i>在线订阅或加微信</i></li>
+        <li><b>03</b><span>安装</span><i>Skill 传包，工作台装 DSH</i></li>
+        <li><b>04</b><span>验证</span><i>发一句话确认装好</i></li>
+        <li><b>05</b><span>跑一个标</span><i>读标 → 大纲 → 正文 → 核查</i></li>
+      </ol>
+
+      <div class="g-entry">
+        <div class="g-card">
+          <span class="g-tag">月付 · 无早鸟价</span>
+          <div class="g-price"><span class="cur">¥</span><b>29</b><span class="unit">/月</span></div>
+          <p>SkillPay 与 WorkBuddy 两种方式任选，在线开通即用，不装到本机也能先跑起来。</p>
+          <div class="g-btns">
+            <a class="pill-btn pill-navy pill-sm" href="https://skillpay.alipay.com/shelf/product?productId=P0806000216851643&merchantCode=nikola" target="_blank" rel="noopener noreferrer">前往 SkillPay 月付<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            <a class="pill-btn pill-frosted pill-sm" href="https://www.workbuddy.cn/share/asset?shareCode=HSPLdhJRukYLk9P3CiwPNW&sig=QFywr0BIHSs15iRY" target="_blank" rel="noopener noreferrer">前往 WorkBuddy 月付<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+          </div>
+        </div>
+        <div class="g-card">
+          <span class="g-tag amber">买断 · 早鸟价</span>
+          <div class="g-price"><span class="cur">¥</span><b>89</b><span class="unit">一次买断</span><del class="orig">原价 ¥119</del></div>
+          <p>技能包加这份教程，装进你自己在用的 AI 客户端。2026.12.31 后恢复原价 ¥119。</p>
+          <div class="g-btns">
+            <a class="pill-btn pill-navy pill-sm" href="index.html#contact">加微信买断<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+        <div class="g-card">
+          <span class="g-tag amber">桌面端 · 早鸟价</span>
+          <div class="g-price"><span class="cur">¥</span><b>419</b><span class="unit">一次买断</span><del class="orig">原价 ¥499</del></div>
+          <p>独立可视化工作台，含同款招投标 Skill、3 台设备激活码、安装指导与这份教程。</p>
+          <div class="g-btns">
+            <a class="pill-btn pill-navy pill-sm" href="index.html#contact">加微信购买激活码<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <p class="g-fine">三种方式用的是同一套规则：读标规则、评分对照、写作要求一致。模型调用费自付，一个标几块到十几块，不按标书份数收费。虚拟产品，无法退款，购买前请确认清楚。</p>
+    </div>
+  </section>
+
+  <!-- ===== 正文：左侧目录 + 右侧内容 ===== -->
+  <section class="g-body">
+    <div class="wrap g-grid">
+
+      <aside class="g-toc" aria-label="教程目录">
+        <div class="g-toc-in">
+          <span class="g-toc-h">目录</span>
+          <a href="#start"><span>00</span>先选一种方式</a>
+          <a href="#diff"><span>01</span>Skill 与工作台怎么选</a>
+          <a href="#monthly"><span>02</span>月付怎么开通使用</a>
+          <a href="#skill"><span>03</span>Skill 安装与使用</a>
+          <a href="#skill-run"><span>04</span>Skill 跑第一个标</a>
+          <a href="#desk"><span>05</span>工作台安装</a>
+          <a href="#desk-run"><span>06</span>工作台跑第一个标</a>
+          <a href="#glossary"><span>07</span>名词解释</a>
+          <a href="#trouble"><span>08</span>故障处理</a>
+          <a href="#boundary"><span>09</span>范围、边界与联系</a>
+        </div>
+      </aside>
+
+      <div class="g-content">
+
+        <!-- 00 -->
+        <article class="g-sec" id="start">
+          <span class="g-num">00</span>
+          <h2>先选一种方式</h2>
+          <p class="g-sum">一句话结论：想先试试就月付，长期自己用就买断 Skill，团队或不碰 AI 就上桌面端工作台。</p>
+          <table class="g-table">
+            <thead><tr><th>方式</th><th>价格</th><th>怎么开通</th><th>装在哪</th></tr></thead>
+            <tbody>
+              <tr><td><b>月付</b></td><td>¥29/月，无早鸟价</td><td>SkillPay 或 WorkBuddy 在线订阅</td><td>SkillPay 走平台内使用，WorkBuddy 直接在线用</td></tr>
+              <tr><td><b>Skill 买断</b></td><td>¥89 早鸟（原价 ¥119）</td><td>加微信 shushuoweilai</td><td>装进你在用的 AI 客户端</td></tr>
+              <tr><td><b>桌面端工作台</b></td><td>¥419 买断（原价 ¥499）</td><td>加微信 shushuoweilai</td><td>装在 Windows 电脑上，含同款 Skill</td></tr>
+            </tbody>
+          </table>
+          <div class="g-note"><b>早鸟截止 2026.12.31。</b>到期后买断恢复原价 ¥119 / ¥499；月付 ¥29/月 是长期价，不参与早鸟。</div>
+          <h3>三样不包含</h3>
+          <ul class="g-list">
+            <li><b>模型调用费。</b>付给模型服务商，用多少扣多少，不代收不加价。一个标一般几块到几十块。</li>
+            <li><b>定制开发、上门陪跑、企业内训。</b>另外算。</li>
+            <li><b>盖章、签字、递交、开标。</b>是人的活，不在产品范围里。</li>
+          </ul>
+        </article>
+
+        <!-- 01 -->
+        <article class="g-sec" id="diff">
+          <span class="g-num">01</span>
+          <h2>Skill 与工作台怎么选</h2>
+          <p class="g-sum">两者能力一致，差的是你下命令的方式：Skill 用说的，工作台用点的。</p>
+          <table class="g-table">
+            <thead><tr><th>对比项</th><th>招投标 Skill</th><th>智能标书工作台</th></tr></thead>
+            <tbody>
+              <tr><td>装在哪</td><td>寄生在你用的 AI 客户端里</td><td>独立程序，装在系统里</td></tr>
+              <tr><td>怎么开口</td><td>拖文件 + 一句话</td><td>选公司、点上传、点读标</td></tr>
+              <tr><td>怎么改稿</td><td>对话里描述清楚要改什么</td><td>页面上逐章点着改，原文出处就在旁边</td></tr>
+              <tr><td>资料复用</td><td>每次要告诉它资料在哪</td><td>资信库、知识库、格式库按公司存，第二个标直接调</td></tr>
+              <tr><td>交付物</td><td>HTML 读标报告 + Markdown 正文</td><td>直接导 Word / PDF，导出前扫残留</td></tr>
+              <tr><td>第一次跑通</td><td>约 5 分钟</td><td>约 20 分钟安装 + 1 小时实跑</td></tr>
+              <tr><td>依赖</td><td>你的客户端版本</td><td>DSH 底座，大版本升级前要等适配</td></tr>
+            </tbody>
+          </table>
+          <h3>拿不准就答这三个问题</h3>
+          <ol class="g-list num">
+            <li>这个标是你一个人写，还是团队分工？<b>多人协作 → 工作台。</b></li>
+            <li>你能不能把“哪儿不对、要改成什么样”说清楚？<b>说不清 → 工作台。</b></li>
+            <li>公司资料是不是每次都重新翻？<b>是 → 工作台。</b></li>
+          </ol>
+          <div class="g-note">三个都答“否”，买 Skill 或先月付。有一个答“是”，上工作台。装了工作台不用再买 Skill，它内置同款；先用 Skill 后来发现团队有人不会用 AI 的，整理好的资料可以搬过去，不用重来。</div>
+        </article>
+
+        <!-- 02 -->
+        <article class="g-sec" id="monthly">
+          <span class="g-num">02</span>
+          <h2>月付怎么开通使用</h2>
+          <p class="g-sum">月付 ¥29/月，两个入口任选，都没有早鸟价，适合先跑一两个标验证合不合手。</p>
+
+          <h3>方式一：SkillPay</h3>
+          <div class="g-steps">
+            <div class="g-step"><b>第 1 步</b><h4>打开商品页</h4><p><em>做什么：</em>点本页或首页价格卡上的「前往 SkillPay 月付」，用支付宝账号登录。</p><p><em>会看到：</em>商品页，标价 ¥29/月。</p></div>
+            <div class="g-step"><b>第 2 步</b><h4>按页面提示完成订阅</h4><p><em>做什么：</em>确认是月付 ¥29 后下单，付款走支付宝。</p><p><em>会看到：</em>订单完成页，以及平台给出的使用入口。</p><p class="warn"><em>注意：</em>月付是长期价，不参与 12.31 早鸟；续订与取消以平台页面规则为准。</p></div>
+            <div class="g-step"><b>第 3 步</b><h4>进入使用</h4><p><em>做什么：</em>按平台指引打开招投标 Skill，把招标文件拖进去，说一句“按这个技能把标读了”。</p><p><em>会看到：</em>它开始读标，几百页要几分钟，别催。</p></div>
+          </div>
+
+          <h3>方式二：WorkBuddy</h3>
+          <div class="g-steps">
+            <div class="g-step"><b>第 1 步</b><h4>打开分享页</h4><p><em>做什么：</em>点「前往 WorkBuddy 月付」，打开技能分享链接。</p><p><em>会看到：</em>技能详情页，无需安装，直接在线使用。</p></div>
+            <div class="g-step"><b>第 2 步</b><h4>订阅后开跑</h4><p><em>做什么：</em>按页面提示完成 ¥29/月 订阅，然后上传招标文件并说明你要做哪一步。</p><p><em>会看到：</em>和 Skill 一样的读标、目录、正文、核查流程。</p></div>
+          </div>
+
+          <div class="g-note">月付与买断的区别：买断一次付费永久可用，含后续更新，需要加微信开通；月付随时可续可停，适合先验证读得准不准。模型调用费两种方式都要另付。</div>
+        </article>
+
+        <!-- 03 -->
+        <article class="g-sec" id="skill">
+          <span class="g-num">03</span>
+          <h2>Skill 安装与使用</h2>
+          <p class="g-sum">这一章按顺序走完约半小时。走完你手上有一个能用的技能，和一份整理好的公司资料清单。</p>
+
+          <h3>装之前确认三件事</h3>
+          <ul class="g-list">
+            <li><b>你用的是哪个客户端。</b>有技能入口的（豆包工作、WorkBuddy）上传就行；Claude Code 放目录；Codex、Cursor 放项目目录。</li>
+            <li><b>电脑上有解压工具。</b>Windows 自带解压有时会多套一层文件夹。7-Zip、Bandizip 都行。</li>
+            <li><b>手边有一份招标文件。</b>PDF、Word 都行，扫描件也能试，读不出来的页它会明说。</li>
+          </ul>
+          <div class="g-note">解压后先看第一层：能看到 SKILL.md、references、assets、scripts 四样并排，就是对的那层。只看到一个同名文件夹，点进去，里面那层才是要装的。</div>
+
+          <h3>装进豆包工作</h3>
+          <div class="g-steps">
+            <div class="g-step"><b>第 1 步</b><h4>解压安装包</h4><p><em>做什么：</em>右键安装包，选「解压到当前文件夹」。</p><p><em>会看到：</em>多出一个 bid-workbench 文件夹，里面是 SKILL.md、references、assets、scripts。</p></div>
+            <div class="g-step"><b>第 2 步</b><h4>打开技能页</h4><p><em>做什么：</em>打开客户端，左侧点「插件 · 技能 · 伙伴」，再点顶部的「技能」。</p><p><em>会看到：</em>一列已装技能，右上角有「+ 添加」。这个页签里通常还有「插件」「伙伴」，别点错。</p></div>
+            <div class="g-step"><b>第 3 步</b><h4>上传</h4><p><em>做什么：</em>点「+ 添加」，选「上传技能」，把刚才那个文件夹拖进去。</p><p><em>会看到：</em>拖拽区、进度条。选文件夹时要选 SKILL.md 所在的那一层，不是它的上一层。</p></div>
+            <div class="g-step"><b>第 4 步</b><h4>等导入</h4><p><em>做什么：</em>什么都别点，等提示。</p><p><em>会看到：</em>进度走完，提示导入成功，列表里多出这个技能。文件夹大的话十几秒，别中途关窗口。</p></div>
+            <div class="g-step"><b>第 5 步</b><h4>核对状态</h4><p><em>做什么：</em>点右上「管理」，在列表里找到它，确认是启用状态。</p><p><em>会看到：</em>技能名、简介、开关。开关是灰的，点一下打开。</p><p class="warn"><em>注意：</em>这一步很多人跳过，结果后面测试一直失败。没启用的技能，AI 是看不见的。</p></div>
+          </div>
+
+          <h3>装进 Claude Code</h3>
+          <div class="g-steps">
+            <div class="g-step"><b>第 1 步</b><h4>放目录</h4><p><em>做什么：</em>把整个 bid-workbench 文件夹复制到 ~/.claude/skills/ 下面，目录不存在就自己建。</p><p><em>会看到：</em>路径最后是 .claude/skills/bid-workbench/SKILL.md，中间不要再套一层 bid-workbench。</p></div>
+            <div class="g-step"><b>第 2 步</b><h4>重启会话</h4><p><em>做什么：</em>退出当前会话，重新开一个，问它「你能用哪些技能」。</p><p><em>会看到：</em>回答里应该有这个技能。</p></div>
+          </div>
+
+          <h3>装进 Codex、Cursor</h3>
+          <ul class="g-list">
+            <li><b>装法一。</b>把文件夹放进项目的技能目录，Codex 一般是 .agents/skills/，Cursor 用它文档里写的位置。放完重开项目。</li>
+            <li><b>装法二。</b>不装也行，在对话里给出 SKILL.md 的完整路径，说一句「按这个技能处理我上传的招标文件」。每次多说一句，效果一样。</li>
+          </ul>
+
+          <h3>怎么确认装好了</h3>
+          <p>新建一个对话，把这句话发过去：</p>
+          <div class="g-code">用 bid-workbench 帮我处理一份招标文件，先告诉我你会怎么做。</div>
+          <table class="g-table">
+            <thead><tr><th>它的反应</th><th>说明</th><th>怎么办</th></tr></thead>
+            <tbody>
+              <tr><td>按「读标 → 要求、评分、废标项 → 材料清单」的顺序回答</td><td>装好了</td><td>往下走</td></tr>
+              <tr><td>反问「bid-workbench 是什么」</td><td>它没读到技能</td><td>九成是目录层级错了，把里层文件夹挪到外层再试</td></tr>
+              <tr><td>说知道有这个技能，但讲不出流程</td><td>只放了 SKILL.md</td><td>references 没跟上去，整个文件夹一起放，别拆</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- 04 -->
+        <article class="g-sec" id="skill-run">
+          <span class="g-num">04</span>
+          <h2>Skill 跑第一个标</h2>
+          <p class="g-sum">包里带了一个离线页面叫「快速开始」，双击用浏览器打开，这就是 Skill 的操作台：左边选任务，右边是现成的提示词，点「复制提示词」。</p>
+
+          <h3>第一次读一份真标</h3>
+          <div class="g-steps">
+            <div class="g-step"><b>第 1 步</b><h4>选任务</h4><p><em>做什么：</em>左边六个任务里点「解析标书」。另外五个是编写标书、核查标书、制作述标 PPT、构建企业知识库、补遗影响分析。</p><p><em>会看到：</em>右边出现一段提示词，下面一个「复制提示词」按钮。</p></div>
+            <div class="g-step"><b>第 2 步</b><h4>发出去</h4><p><em>做什么：</em>回对话，把招标文件拖进去，粘贴提示词，发送。</p><p><em>会看到：</em>它开始读，可能先问你几个问题，比如「要不要连补遗一起读」。几百页要几分钟。</p></div>
+            <div class="g-step"><b>第 3 步</b><h4>看报告</h4><p><em>会看到：</em>一份 HTML 读标报告，四块内容：时间节点与递交要求；资格条件与否决红线；评分项对照，每条带原文页码；材料清单。</p><p class="warn"><em>注意：</em>页码用来回原文核对，关键条款和否决项自己看一遍。</p></div>
+            <div class="g-step"><b>第 4 步</b><h4>做个判断</h4><p>看完先回答自己一个问题：材料齐不齐。缺资质、缺业绩的标，写到一半才发现，前面全白干。这一步花十分钟，能省一天。</p></div>
+          </div>
+
+          <h3>把公司资料整理一遍</h3>
+          <p>这一步做完，后面每个标都省事。打开「资料整理」页面操作。</p>
+          <div class="g-steps">
+            <div class="g-step"><b>第 1 步</b><h4>选文件夹</h4><p><em>做什么：</em>点「选择资料文件夹」，选中存公司资料的那个文件夹。</p><p><em>会看到：</em>文件被扫出来，按类别自动分组。</p></div>
+            <div class="g-step"><b>第 2 步</b><h4>核对分类</h4><p><em>做什么：</em>八类逐个看一遍——企业基本信息、资格与资质、财务与信用、业绩与案例、人员与证书、技术与管理、商务与报价、格式模板。分错的拖到对的组。</p><p><em>会看到：</em>每类下面的文件数。某类是 0，说明这块资料你没存，或者存的名字它认不出来。</p></div>
+            <div class="g-step"><b>第 3 步</b><h4>导出清单</h4><p><em>做什么：</em>点导出，得到一个「企业资料清单.json」。</p><p><em>会看到：</em>按类别排好的清单，带文件名和路径。</p></div>
+            <div class="g-step"><b>第 4 步</b><h4>交给 AI</h4><p><em>做什么：</em>把清单和资料文件夹路径一起发过去，让它逐份提取、核对有效期和主体名称。</p><p><em>会看到：</em>一份带有效期的资料台账，过期的、主体名对不上的会被标出来。</p></div>
+          </div>
+          <div class="g-note"><b>关于隐私：</b>这个页面只读文件名和路径，不打开文件内容，也不上传任何东西。真正上传是你把文件发给模型的时候，发什么由你决定。<br><b>关于命名：</b>文件名带上日期和主体，比如「营业执照-2025换证.png」「安全生产许可证-2026到期.pdf」。AI 靠文件名判断内容，名字乱它就得一份份打开看，慢，也容易认错。</div>
+
+          <h3>Skill 不管的四件事</h3>
+          <ul class="g-list">
+            <li><b>不套版。</b>它出的是 Markdown 和 HTML，公司 Word 模板要你自己套，或者用工作台。</li>
+            <li><b>不盖章、不签字、不递交。</b>这三件事只能人做。</li>
+            <li><b>不替你定报价。</b>报价涉及成本和策略，它给建议，不拍板。</li>
+            <li><b>不做投不投的判断。</b>它把风险摆出来，投不投是你的事。</li>
+          </ul>
+        </article>
+
+        <!-- 05 -->
+        <article class="g-sec" id="desk">
+          <span class="g-num">05</span>
+          <h2>工作台安装</h2>
+          <p class="g-sum">工作台比 Skill 多一个前提：它得先有个底座，叫 DSH。安装约二十分钟，装完在下一章跑一个标，再花一小时。</p>
+
+          <h3>要准备的东西</h3>
+          <ul class="g-list">
+            <li><b>一台 Windows 电脑。</b>Windows 10 或 11，64 位。内存 8G 起步，16G 更顺。显卡没要求，模型不在本地跑。</li>
+            <li><b>能上网。</b>装的时候要下安装包、连模型服务，用的时候也得联网。</li>
+            <li><b>一个 DeepSeek 账号。</b>手机号注册，要过实名，开 API Key 用。</li>
+            <li><b>几十块余额。</b>一个标一般几块到几十块，先充 50 够跑两三个。</li>
+            <li><b>安装包放好找的地方。</b>建议建一个 D:\标书工作台，把安装包、教程、你以后的标都放附近。别留在「下载」文件夹，路径里别带一堆空格和怪符号。</li>
+          </ul>
+
+          <h3>第一步：装 DSH</h3>
+          <p>DSH 全称 DeepSeek Harness，是深度求索开源的 Agent 运行环境，MIT 协议。它本身不含模型，作用是连接模型、装载插件、管理对话和文件。界面跑在你自己电脑上，别人访问不到。DSH 的功能都做成插件，装一个多一块能力，标书工作台就是其中一块。</p>
+          <div class="g-steps">
+            <div class="g-step"><b>第 1 步</b><h4>下载</h4><p><em>做什么：</em>浏览器打开 deepseek.com/harness，点「下载 Windows 版」。交付包里通常也附了一份安装包，两个来源一样。</p><p><em>会看到：</em>开始下载一个 exe，几十兆。</p></div>
+            <div class="g-step"><b>第 2 步</b><h4>安装</h4><p><em>做什么：</em>双击安装包，一路「下一步」。默认装 C 盘，想换盘点「选择安装位置」。</p><p><em>会看到：</em>中途可能跳蓝色 SmartScreen 窗口，写着「Windows 已保护你的电脑」。点「更多信息」，再点「仍要运行」。</p><p class="warn"><em>注意：</em>这不是病毒，是没买微软签名的软件都会遇到的提示。真不放心，核对一下官网下载来源。</p></div>
+            <div class="g-step"><b>第 3 步</b><h4>打开看一眼</h4><p><em>做什么：</em>装完打开 DSH。第一次会让你填 API Key，先跳过或关掉，看界面。</p><p><em>会看到：</em>左侧一列菜单，第一项「新会话」，下面有「插件」。看到「插件」就对了，下一步装工作台要从这儿进。</p></div>
+          </div>
+
+          <h3>第二步：开通 API Key，填进 DSH</h3>
+          <div class="g-steps">
+            <div class="g-step"><b>第 1 步</b><h4>注册并实名</h4><p><em>做什么：</em>打开 platform.deepseek.com，手机号注册，把实名认证走完。</p><p><em>会看到：</em>控制台，左边一列「用量」「API Keys」「充值」。</p></div>
+            <div class="g-step"><b>第 2 步</b><h4>创建 Key</h4><p><em>做什么：</em>点「API Keys」，再点「创建 API key」，起个名字，比如 dsh。</p><p><em>会看到：</em>一串 sk- 开头的字符，只显示这一次，先复制到记事本。</p><p class="warn"><em>注意：</em>关掉窗口就再也看不到了。真丢了不用慌，删掉重建一个，旧的在 DSH 里替换掉就行。</p></div>
+            <div class="g-step"><b>第 3 步</b><h4>充点钱</h4><p><em>做什么：</em>点「充值」，充 50 或 100。</p><p><em>会看到：</em>余额。跑标的时候每批都在扣，明细在「用量」里。</p></div>
+            <div class="g-step"><b>第 4 步</b><h4>填进 DSH</h4><p><em>做什么：</em>回 DSH，把 Key 粘进输入框，点「保存并继续」。</p><p><em>会看到：</em>进到主界面。发一句「你好」，它回话，说明通了。</p></div>
+          </div>
+          <div class="g-note"><b>为什么非得自己配 Key：</b>模型按用量计费，Key 就是你的账号凭证。工作台不存这个 Key，也不代付，所以这笔钱你能在平台上一条条看到。反过来，别把 Key 写进文档、发给别人、贴到群里，那等于把钱包递出去。</div>
+
+          <h3>第三步：装工作台插件</h3>
+          <div class="g-steps">
+            <div class="g-step"><b>第 1 步</b><h4>复制安装包路径</h4><p><em>做什么：</em>找到交付包里那个 .tgz 结尾的文件，按住 Shift 右键，选「复制文件地址」。</p><p><em>会看到：</em>剪贴板里一串带盘符和文件名的完整路径。</p></div>
+            <div class="g-step"><b>第 2 步</b><h4>进插件页</h4><p><em>做什么：</em>打开 DSH，点左侧「插件」。</p><p><em>会看到：</em>页面标题「插件」，右上角有「＋ 添加插件」和一个下拉箭头。</p></div>
+            <div class="g-step"><b>第 3 步</b><h4>走安装入口</h4><p><em>做什么：</em>点「＋ 添加插件」，在下拉里选「安装第三方插件」。</p><p><em>会看到：</em>弹出「添加插件」窗口，一个写着「包名或地址」的输入框，底部是「安装」。</p></div>
+            <div class="g-step"><b>第 4 步</b><h4>粘贴路径，装</h4><p><em>做什么：</em>把路径粘进输入框，点「安装」。</p><p><em>会看到：</em>进度条，然后提示安装成功。</p></div>
+            <div class="g-step"><b>第 5 步</b><h4>完整重启</h4><p><em>做什么：</em>不是关窗口。托盘图标右键退出，或者任务管理器里结束 DSH 进程，再重新打开。</p><p><em>会看到：</em>左侧边栏多出「标书工作台」，点进去就是工作台。</p></div>
+          </div>
+          <div class="g-note"><b>两个最容易走错的地方：</b>别去插件市场里搜，那里是社区商店，搜不到我们的包；输入框填的是路径不是插件名，填「bid-workbench」它找不到，得是 D:\标书工作台\dsh-bid-workbench.tgz 这种完整路径。<br>习惯命令行的，这条等价：<span class="mono">dsh plugin --profile &lt;你的profile&gt; add "安装包完整路径.tgz"</span>。桌面版 profile 由应用自己管，命令行改不动就用界面里的插件管理。升级 DSH 大版本之前先问一句，工作台只在交付包标注的那条发行线上验证过。</div>
+        </article>
+
+        <!-- 06 -->
+        <article class="g-sec" id="desk-run">
+          <span class="g-num">06</span>
+          <h2>工作台跑第一个标</h2>
+          <p class="g-sum">装完先做四件事确认都通，再用一个已经中过的老标练手，结果对不对你一眼能看出来。</p>
+
+          <h3>装完先验四件事</h3>
+          <ul class="g-list">
+            <li>点开左侧「标书工作台」，页面能正常出来，不报错、不白屏。</li>
+            <li>左下角新建一家公司，名字随便填，能建成。</li>
+            <li>随便传一份 PDF 进去，点读标，能出结果。哪怕是小文件，能出结果就说明模型连上了。</li>
+            <li>回 DeepSeek 平台看一眼「用量」，刚才那次读标有没有扣费。扣了说明整条链路是通的。</li>
+          </ul>
+
+          <h3>界面上的七个入口</h3>
+          <table class="g-table">
+            <thead><tr><th>入口</th><th>干什么</th></tr></thead>
+            <tbody>
+              <tr><td>我的标书</td><td>所有项目的列表，新建也从这儿</td></tr>
+              <tr><td>标书核查</td><td>稿子写完了来这儿逐条对，漏答、缺附件都在这查</td></tr>
+              <tr><td>述标助手</td><td>出述标 PPT</td></tr>
+              <tr><td>资信库</td><td>营业执照、资质证书、财务报表</td></tr>
+              <tr><td>知识库</td><td>业绩案例、技术方案、人员简历</td></tr>
+              <tr><td>格式库</td><td>公司 Word 模板、页眉页脚、盖章页样式</td></tr>
+              <tr><td>项目回收站</td><td>删错的项目在这儿还能捞回来，在最下面</td></tr>
+            </tbody>
+          </table>
+          <div class="g-note">左下角是「当前工作区」。项目和资料都挂在一家公司下面，没选公司就新建标，标会没地方放。多公司、做代理的，进场第一件事是切公司。</div>
+
+          <h3>一个标完整走一遍</h3>
+          <p>八步，顺序别跳。第一次跑时间大致这么分：选公司传文件 5 分钟；读标 5–10 分钟；<b>对大纲 10–20 分钟，这步别省</b>；写正文 20–40 分钟；核查 20 分钟；述标 PPT 10 分钟；导出 5 分钟。加起来一个多小时，第二个标会快很多。</p>
+          <div class="g-steps">
+            <div class="g-step"><b>第 1 步</b><h4>选公司，或者新建一个</h4><p><em>做什么：</em>左下角选公司。没有就点「＋ 新建公司」，填个公司名。</p><p><em>会看到：</em>左上角项目列表变成这家公司的内容。</p><p class="warn"><em>注意：</em>每家公司一个独立空间，A 公司的业绩不会串进 B 公司的标书。做代理的一定分开，串了要出事。</p></div>
+            <div class="g-step"><b>第 2 步</b><h4>上传招标文件</h4><p><em>做什么：</em>把招标文件拖进工作区。有补遗、澄清、评分表、合同附件的，一起传。</p><p><em>会看到：</em>文件列表，每个带页数和大小。</p><p class="warn"><em>注意：</em>补遗最容易被漏。少传一份，后面核查查不出来，因为核查是对着你给的文件查的。</p></div>
+            <div class="g-step"><b>第 3 步</b><h4>读标</h4><p><em>做什么：</em>点读标，等。界面上有进度：第几批、用的哪个模型、跑了多久。</p><p><em>会看到：</em>六类结果——关键时间节点；资格条件与否决红线；每条评分项的原文位置，点一下跳回去；商务、技术、合同要求；格式与递交要求；材料核查清单。</p><p class="warn"><em>注意：</em>进度卡在某一批超过十分钟，多半是模型额度不够或单批输出被截断，翻故障处理。</p></div>
+            <div class="g-step"><b>第 4 步</b><h4>对大纲</h4><p><em>做什么：</em>看它按评分表拉出来的大纲，哪一章对哪条评分、占多少分。不合适就增、删、调顺序。</p><p><em>会看到：</em>树状目录，每条后面挂着对应的评分项和分值。</p><p class="warn"><em>注意：</em>大纲错了，后面几万字全白写。这步多花十分钟不亏。</p></div>
+            <div class="g-step"><b>第 5 步</b><h4>写正文</h4><p><em>做什么：</em>整标一次生成，或者先挑一章试试。写的时候它会引用知识库里的案例、人员、资质。</p><p><em>会看到：</em>正文按章生成，进度一条条走。引用过的地方有标记，点开能看引的是哪份材料。</p><p class="warn"><em>注意：</em>你没有的材料，它留空并标出来，不会编人名、项目名。编出来的东西到评标现场要出事。哪章不满意，单独重写那一章，不用整篇推倒。</p></div>
+            <div class="g-step"><b>第 6 步</b><h4>核查</h4><p><em>做什么：</em>点「标书核查」，让它拿稿子和招标原文逐条对。</p><p><em>会看到：</em>一份问题清单，四类——评分项有没有漏答、资格证书有没有附、公司名和金额有没有忘改、页码目录签章页有没有缺。每条写清在第几章哪一句。</p><p class="warn"><em>注意：</em>清单要一条条过，别只看条数。有些是提示，有些是真漏。</p></div>
+            <div class="g-step"><b>第 7 步</b><h4>述标 PPT</h4><p><em>做什么：</em>进「述标助手」，选材料、选时长、选风格，先出三页代表页。</p><p><em>会看到：</em>三页样张。顺眼再点出全稿，公司有模板可以套。</p><p class="warn"><em>注意：</em>先看样张再出全稿，能省不少返工。风格不对，全稿出来也是白改。</p></div>
+            <div class="g-step"><b>第 8 步</b><h4>导出</h4><p><em>做什么：</em>点导出，选 Word 或 PDF。</p><p><em>会看到：</em>导出前扫一遍残留，「待补充」「占位符」「XX公司」这类没清干净，它会拦住不让导，并告诉你在哪一页。</p><p class="warn"><em>注意：</em>拦住了就回改，别硬导。带个「XX公司」交上去，评委一眼就看见。</p></div>
+          </div>
+
+          <h3>参数怎么调</h3>
+          <p>出厂参数是按大多数标调的，正常情况下一个都不用改。出现下面这几种情况再对症调：</p>
+          <table class="g-table">
+            <thead><tr><th>症状</th><th>调什么</th></tr></thead>
+            <tbody>
+              <tr><td>结果被截断、某章写到一半断了</td><td>调大 maxTokens，默认 65536，低于 32k 很容易断</td></tr>
+              <tr><td>跑得太慢，机器还扛得住</td><td>调大 parallel，范围 1–8</td></tr>
+              <tr><td>引文老是和原文对不上</td><td>先看 reasoningEffort 是不是被关了，默认 high</td></tr>
+              <tr><td>想固定用某个模型</td><td>填 provider 和 model，两个都填才生效</td></tr>
+              <tr><td>每批字数不合适</td><td>chunkChars 范围 4000–20000，标特别长、章节特别碎可以调小</td></tr>
+            </tbody>
+          </table>
+
+          <h3>数据、备份、换电脑</h3>
+          <ul class="g-list">
+            <li><b>数据默认在 ~/.dsh/bid-workbench。</b>想换盘或统一备份，用配置里的 dataDir 指过去，指完重启。</li>
+            <li><b>备份就是复制这个文件夹。</b>整个拷走，连子目录一起，别只拷一半。</li>
+            <li><b>换电脑：</b>新机器装好 DSH 和工作台，把备份文件夹拷到对应位置，用 dataDir 指过去再打开。</li>
+            <li><b>卸载不删数据。</b>停用、卸载插件，数据都还在。真要清，自己手动删那个文件夹。</li>
+            <li><b>升级前先备份。</b>尤其 DSH 大版本升级，跨版本可能加载失败。</li>
+            <li><b>只在这台机器上跑。</b>服务起在本机 127.0.0.1，端口被占会直接报错。不支持手机，也不支持远程浏览器访问。</li>
+            <li><b>一次只能跑一个实例。</b>同一台电脑装两份会冲突。</li>
+          </ul>
+        </article>
+
+        <!-- 07 -->
+        <article class="g-sec" id="glossary">
+          <span class="g-num">07</span>
+          <h2>名词解释</h2>
+          <dl class="g-dl">
+            <dt>模型</dt><dd>真正会写字的那部分智能，跑在云端，不在你电脑里。调用费主要给它。</dd>
+            <dt>API Key</dt><dd>你和模型服务商之间的凭证，等于账号钥匙。谁拿到谁就能花你的钱。</dd>
+            <dt>Token、额度</dt><dd>模型按字数算钱，Token 是计量单位。用多少扣多少，明细在平台上能看。</dd>
+            <dt>插件</dt><dd>给 DSH 加功能的零件。装上多一块能力，不装就没有，互不影响。</dd>
+            <dt>Skill</dt><dd>给 AI 看的说明书加规则再加几个脚本，装在你平时用的客户端里，靠对话使用。</dd>
+            <dt>DSH</dt><dd>跑插件的底座，界面开在你自己电脑上。它不是模型。</dd>
+            <dt>工作区、公司</dt><dd>工作台里存资料和项目的地方，按公司分开。选错公司，翻半天找不到自己的标。</dd>
+            <dt>读标</dt><dd>把几百页招标文件拆成四样东西：要什么、怎么评分、哪条会废标、要交哪些材料。</dd>
+          </dl>
+        </article>
+
+        <!-- 08 -->
+        <article class="g-sec" id="trouble">
+          <span class="g-num">08</span>
+          <h2>故障处理</h2>
+          <p class="g-sum">先看症状，再看原因，最后照做。看完还不行，翻到最后一节加微信，把报错截图发过来。</p>
+
+          <h3>装的时候</h3>
+          <table class="g-table">
+            <thead><tr><th>症状</th><th>原因</th><th>怎么办</th></tr></thead>
+            <tbody>
+              <tr><td>上传技能提示找不到 SKILL.md</td><td>选错层了</td><td>选和 SKILL.md 同级的那层文件夹，不是它的上一层</td></tr>
+              <tr><td>技能装上了，AI 却说不知道</td><td>没启用</td><td>去「管理」里把开关打开</td></tr>
+              <tr><td>DSH 打开一片白</td><td>渲染没起来</td><td>完整退出重开；还白，卸载重装到纯英文路径</td></tr>
+              <tr><td>「＋ 添加插件」里搜不到工作台</td><td>进了插件市场</td><td>返回，走「安装第三方插件」，填本地路径</td></tr>
+              <tr><td>填了路径，提示找不到文件</td><td>路径被空格或引号弄坏</td><td>重新「复制文件地址」，把两头的引号去掉</td></tr>
+              <tr><td>重启后左边没有「标书工作台」</td><td>没真退出</td><td>托盘图标右键退出，或任务管理器结束进程再开</td></tr>
+              <tr><td>填了 Key，发消息没反应</td><td>Key 不对或余额为 0</td><td>回平台看「用量」，余额 0 就充值；检查 Key 头尾复制全了没有</td></tr>
+            </tbody>
+          </table>
+
+          <h3>用起来的时候</h3>
+          <table class="g-table">
+            <thead><tr><th>症状</th><th>原因</th><th>怎么办</th></tr></thead>
+            <tbody>
+              <tr><td>读标跑一半停住</td><td>单批输出被截断</td><td>把 maxTokens 调到 65536 以上再跑</td></tr>
+              <tr><td>读标很慢</td><td>模型排队或并发太低</td><td>等一会儿；机器扛得住就把 parallel 调到 3–4</td></tr>
+              <tr><td>某几页读不出字</td><td>扫描件没文字层</td><td>换可读的原件，或自己对一遍那几页。它不会假装读过</td></tr>
+              <tr><td>正文里出现「待补充」</td><td>你没给对应材料</td><td>补材料后单独重写那一章，别整篇重跑</td></tr>
+              <tr><td>引文和原文页码对不上</td><td>原文改过或版本不一致</td><td>确认传的是最终版；补遗没传的补上再读一遍</td></tr>
+              <tr><td>换公司以后看不到原来的标</td><td>还在另一家公司下</td><td>左下角切回去</td></tr>
+            </tbody>
+          </table>
+
+          <h3>导出的时候</h3>
+          <table class="g-table">
+            <thead><tr><th>症状</th><th>原因</th><th>怎么办</th></tr></thead>
+            <tbody>
+              <tr><td>导出被拦住，说还有残留</td><td>占位符没清</td><td>按提示的页码找到「待补充」「XX公司」改掉</td></tr>
+              <tr><td>Word 打不开、字体乱</td><td>Office 太老或装了加密软件</td><td>更新 Office；导出前退出文档加密、管控类软件</td></tr>
+              <tr><td>字体缺失</td><td>这台机器没装宋体、仿宋</td><td>装上再导</td></tr>
+              <tr><td>PDF 里图片糊</td><td>原图分辨率低</td><td>换高清原件重新插入</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <!-- 09 -->
+        <article class="g-sec" id="boundary">
+          <span class="g-num">09</span>
+          <h2>范围、边界与联系</h2>
+          <h3>能保证的</h3>
+          <p>装得上、跑得通、出问题找得到人。安装、配置、第一次跑通，这边都跟。</p>
+          <h3>保证不了的</h3>
+          <p>中标率、评标结果、AI 输出百分之百正确。</p>
+          <div class="g-note">工具的位置很清楚——翻页、找资料、搭框架、逐条对照这些重复活交给它，资格真实性、报价、签章、递交这些判断留给人。机器翻得比人细，但它挑不出所有毛病，最后一遍必须你自己看。谁跟你说 AI 写的标能直接交，那是忽悠。</div>
+          <p class="g-small">工作台是基于 DeepSeek Harness 做的第三方插件，跟深度求索没有隶属、合作、背书关系。DSH 本身开源，我们用的是公开接口。</p>
+
+          <div class="g-contact">
+            <div>
+              <b>卡住了直接找我</b>
+              <span>安装、配置、第一次跑通，微信备注「售后支持」优先对接。</span>
+            </div>
+            <button class="pill-btn pill-navy pill-sm" type="button" data-copy-wx="shushuoweilai">复制微信号 shushuoweilai</button>
+          </div>
+          <div class="g-back">
+            <a class="pill-btn pill-frosted pill-sm" href="index.html#price">回到价格与购买入口<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg></a>
+            <a class="pill-btn pill-frosted pill-sm" href="index.html#contact">购买与售后<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand-col">
+        <a class="brand" href="index.html#top"><span class="mark">标</span><span>智能标书工作台</span></a>
+        <p>给做标书的人用的本地工具。读标、理资料、写方案、查漏项、做述标，都在自己电脑上完成。</p>
+      </div>
+      <div class="foot-col">
+        <h4>获取与下载</h4>
+        <ul>
+          <li><a href="https://skillpay.alipay.com/shelf/product?productId=P0806000216851643&merchantCode=nikola" target="_blank" rel="noopener noreferrer">SkillPay 月付 <span class="foot-new">¥29/月</span></a></li>
+          <li><a href="https://www.workbuddy.cn/share/asset?shareCode=HSPLdhJRukYLk9P3CiwPNW&sig=QFywr0BIHSs15iRY" target="_blank" rel="noopener noreferrer">WorkBuddy 月付 <span class="foot-new">¥29/月</span></a></li>
+          <li><a href="guide.html">使用教程 <span class="foot-new">NEW</span></a></li>
+          <li><a href="index.html#download-exe">桌面客户端下载 <span class="foot-new">.exe</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>核心流程</h4>
+        <ul>
+          <li><a href="index.html#gallery">可视化读标与废标红线</a></li>
+          <li><a href="index.html#bento">多公司隔离资信库</a></li>
+          <li><a href="index.html#bento">目录编制 · 核查 · 述标</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>购买与售后</h4>
+        <ul>
+          <li><a href="index.html#contact">微信：shushuoweilai</a></li>
+          <li><a href="index.html#contact">公众号：Nikola数说未来</a></li>
+          <li><a href="index.html#why">五条产品原则</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bar">
+      <span>© 2026 Nikola · 智能标书工作台</span>
+      <span>本地运行 · 资料不上传</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <i></i><span id="toastTxt">已复制微信号 shushuoweilai</span>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var nav = document.getElementById('nav');
+  var navBar = document.getElementById('navProgress');
+  var menuBtn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('mobileDrawer');
+
+  function onScroll(){
+    if (nav) nav.classList.toggle('stuck', window.scrollY > 12);
+    if (navBar){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      navBar.style.width = (p * 100).toFixed(2) + '%';
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  function closeDrawer(){
+    if (!drawer || !menuBtn) return;
+    drawer.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  if (menuBtn && drawer){
+    menuBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = drawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    drawer.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeDrawer); });
+    document.addEventListener('click', function(e){
+      if (!drawer.contains(e.target) && e.target !== menuBtn) closeDrawer();
+    });
+  }
+
+  /* 目录高亮（按滚动位置判定，避免多节同时命中） */
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.g-toc a'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.g-sec'));
+  function spyToc(){
+    if (!tocLinks.length || !secs.length) return;
+    var cur = secs[0].id;
+    secs.forEach(function(s){ if (s.getBoundingClientRect().top <= 140) cur = s.id; });
+    tocLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', spyToc, {passive:true});
+  spyToc();
+
+  /* 复制微信号 */
+  var toast = document.getElementById('toast');
+  var toastTxt = document.getElementById('toastTxt');
+  var timer = null;
+  document.querySelectorAll('[data-copy-wx]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy-wx');
+      var done = function(){
+        if (!toast) return;
+        toastTxt.textContent = '已复制微信号 ' + text;
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        ta.remove(); done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

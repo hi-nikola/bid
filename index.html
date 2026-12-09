@@ -1002,6 +1002,16 @@ section[id]{scroll-margin-top:84px}
 .p-card.dark .p-list li::before{border-color:#9fc2f0}
 
 .p-actions{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.p-guide-link{
+  margin-top:14px;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+  font-size:13px;font-weight:550;color:var(--blue);padding:4px 2px;border-bottom:1px dashed rgba(30,107,230,.3);
+  transition:color .2s ease,border-color .2s ease;
+}
+.p-guide-link:hover{color:var(--navy);border-color:var(--navy)}
+.p-guide-link svg{transition:transform .28s var(--ease)}
+.p-guide-link:hover svg{transform:translateX(3px)}
+.p-card.dark .p-guide-link{color:#9cc4ff;border-bottom-color:rgba(156,196,255,.36)}
+.p-card.dark .p-guide-link:hover{color:#fff;border-color:#fff}
 .p-actions .pill-btn{width:100%;margin-top:0;justify-content:space-between}
 .pill-frosted{
   background:rgba(255,255,255,.76);color:var(--navy);border:1px solid rgba(23,54,79,.14);
@@ -1276,6 +1286,7 @@ section[id]{scroll-margin-top:84px}
       <a href="#bento">核心机制</a>
       <a href="#why">为什么</a>
       <a href="#price">价格</a>
+      <a href="guide.html">使用教程</a>
     </nav>
     <div class="nav-right">
       <a class="nav-contact" href="#contact">购买与售后</a>
@@ -1295,6 +1306,7 @@ section[id]{scroll-margin-top:84px}
 </header>
 
 <nav class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+  <a href="guide.html"><span>使用教程</span><span class="mono">GUIDE</span></a>
   <a href="#gallery"><span>真实界面长廊</span><span class="mono">01</span></a>
   <a href="#bento"><span>六大核心机制</span><span class="mono">02</span></a>
   <a href="#why"><span>为什么 & 五条原则</span><span class="mono">03</span></a>
@@ -1911,6 +1923,10 @@ section[id]{scroll-margin-top:84px}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
             </a>
           </div>
+          <a class="p-guide-link" href="guide.html">
+            <span>第一次用？查看安装与使用教程</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </a>
         </div>
 
         <!-- Card 2: 智能标书工作台（深海蓝磨砂旗舰卡） -->
@@ -1960,6 +1976,10 @@ section[id]{scroll-margin-top:84px}
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
             </a>
           </div>
+          <a class="p-guide-link" href="guide.html#desk">
+            <span>安装步骤与第一个标怎么跑，看教程</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
 
@@ -2007,6 +2027,10 @@ section[id]{scroll-margin-top:84px}
         <a class="pill-btn pill-soft" href="https://www.workbuddy.cn/share/asset?shareCode=HSPLdhJRukYLk9P3CiwPNW&sig=QFywr0BIHSs15iRY" target="_blank" rel="noopener noreferrer">
           去 WorkBuddy 月付 · ¥29/月
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="pill-btn pill-soft" href="guide.html">
+          查看使用教程
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
         </a>
       </div>
 
@@ -2057,6 +2081,7 @@ section[id]{scroll-margin-top:84px}
         <ul>
           <li><a href="https://skillpay.alipay.com/shelf/product?productId=P0806000216851643&merchantCode=nikola" target="_blank" rel="noopener noreferrer">SkillPay 月付 <span class="foot-new">¥29/月</span></a></li>
           <li><a href="https://www.workbuddy.cn/share/asset?shareCode=HSPLdhJRukYLk9P3CiwPNW&sig=QFywr0BIHSs15iRY" target="_blank" rel="noopener noreferrer">WorkBuddy 月付 <span class="foot-new">¥29/月</span></a></li>
+          <li><a href="guide.html">使用教程 <span class="foot-new">NEW</span></a></li>
           <li><a href="#download-exe">桌面客户端下载 <span class="foot-new">.exe</span></a></li>
         </ul>
       </div>
