@@ -1341,6 +1341,19 @@ section[id]{scroll-margin-top:84px}
 .g-more-txt b{display:block;font-size:15px;font-weight:650}
 .g-more-txt span{display:block;margin-top:4px;font-size:13px;line-height:1.6;color:var(--muted);max-width:520px}
 .g-more .pill-btn{flex:none}
+.g-pick{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.g-pick-card{padding:18px 20px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;border-top:3px solid var(--blue)}
+.g-pick-card.skill{border-top-color:rgba(23,54,79,.28)}
+.g-pick-card .pk-h{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.g-pick-card .pk-h i{font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.14em;color:var(--blue)}
+.g-pick-card.skill .pk-h i{color:var(--muted)}
+.g-pick-card .pk-h b{font-size:15.5px;font-weight:650;letter-spacing:-.01em}
+.g-pick-card .pk-sub{margin-top:5px;font-size:12.5px;color:var(--faint)}
+.g-pick-card ol{margin-top:14px;padding:0;list-style:none;counter-reset:pk;display:grid;gap:11px}
+.g-pick-card ol li{counter-increment:pk;position:relative;padding-left:24px;font-size:13.8px;line-height:1.72;color:var(--ink-2)}
+.g-pick-card ol li::before{content:counter(pk,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:var(--mono);font-size:10.5px;font-weight:600;color:var(--blue);opacity:.85}
+.g-pick-card.skill ol li::before{color:var(--faint)}
+.g-pick-card ol li b{color:var(--navy);font-weight:650}
 
 @media (max-width:980px){
   .g-grid{grid-template-columns:1fr;gap:24px}
@@ -1351,6 +1364,7 @@ section[id]{scroll-margin-top:84px}
   .g-table{font-size:13px}
   .g-table td:first-child{white-space:normal}
   .g-contact .pill-btn{width:100%}
+  .g-pick{grid-template-columns:1fr}
 }
 
 </style>
@@ -1524,6 +1538,29 @@ section[id]{scroll-margin-top:84px}
             <li>公司资料是不是每次都重新翻？<b>是 → 工作台。</b></li>
           </ol>
           <div class="g-note">三个都答“否”，买 Skill 或先月付。有一个答“是”，上工作台。装了工作台不用再买 Skill，它内置同款；先用 Skill 后来发现团队有人不会用 AI 的，整理好的资料可以搬过去，不用重来。</div>
+
+          <h3>对号入座：你更像哪一类</h3>
+          <div class="g-pick">
+            <div class="g-pick-card desk">
+              <div class="pk-h"><i>DESK</i><b>这四种情况，选工作台</b></div>
+              <p class="pk-sub">4 种情况，中一条就够。</p>
+              <ol>
+                <li><b>真正写标的人不会用 AI。</b>部门里写标的可能是四十七岁的老张，让他学提示词，他宁可加班手写。给他一个能点的界面，他上手比谁都快。</li>
+                <li><b>一年投十个标以上。</b>业绩、证书、案例、人员，每个标都要翻一遍硬盘。资料库建一次，后面每个标都在省时间，419 里最值钱的就是这块。</li>
+                <li><b>稿子要改很多轮。</b>评标专家一句话，正文动三章。逐章点着改，比在对话框里反复描述快，也不会聊到第三十章把前面的公司名忘了。</li>
+                <li><b>不想研究 AI 怎么用。</b>装好就是一条流水线，每一步页面上写着现在在哪、下一步点哪儿。</li>
+              </ol>
+            </div>
+            <div class="g-pick-card skill">
+              <div class="pk-h"><i>SKILL</i><b>这三种情况，选 Skill</b></div>
+              <p class="pk-sub">三种情况，符合就买。</p>
+              <ol>
+                <li><b>本来就在用豆包工作、Claude Code、Codex。</b>用着顺手，加一套标书手艺就行，不用再开软件、再配一次 Key。</li>
+                <li><b>一年只投一两个标。</b>89 元，拿一个真标跑一遍，就知道合不合手。</li>
+                <li><b>想先验证读得准不准。</b>读标是两边共同的核心能力，跑的结论一致。验完觉得行，再上工作台，这 89 也不算白花。</li>
+              </ol>
+            </div>
+          </div>
         </article>
 
         <!-- 02 -->
