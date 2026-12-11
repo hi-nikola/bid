@@ -11,7 +11,10 @@
   "mandatory": false,
   "platforms": {
     "windows-x64": {
-      "url": "https://github.com/hi-nikola/bid-suite-releases/releases/download/v0.8.9/BidSuite-Setup-0.8.9.exe",
+      "url": "https://bid.hi-nikola.cn/releases/BidSuite-Setup-0.8.9.exe",
+      "mirrors": [
+        "https://github.com/hi-nikola/bid-suite-releases/releases/download/v0.8.9/BidSuite-Setup-0.8.9.exe"
+      ],
       "sha256": "4e05dae5960a79ec6e749b54bc099374c07bb289ee8b340981c9cc954f51b524",
       "size": 44889208
     }
