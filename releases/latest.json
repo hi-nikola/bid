@@ -1,22 +1,20 @@
 {
-  "version": "0.8.9",
+  "version": "0.8.10",
   "released_at": "2026-12-11",
   "notes": [
-    "资料自动整理后可逐份修改分类和识别字段，资信原件核验后才计入投标资格。",
-    "修复 DOCX 原件预览、待确认回执及项目助手，事实核对只记录实际采纳的内容。",
-    "商务册和述标稿引用招标评分原文，无法核对的分值或服务时限会给出提示。",
-    "暗标技术册单独生成。Word、PDF 支持清理文件属性，目录页码可选。",
-    "支持国内激活和更新入口优先，保留备用线路和离线授权。"
+    "更新下载中断后会保留已下载部分，界面显示保留的大小，可以从更新入口继续下载。",
+    "更新期间会禁用重复下载操作，安装包完整下载并通过校验后才可启动安装。",
+    "激活服务返回截断的错误响应时，客户端会继续尝试备用激活入口。"
   ],
   "mandatory": false,
   "platforms": {
     "windows-x64": {
-      "url": "https://bid.hi-nikola.cn/releases/BidSuite-Setup-0.8.9.exe",
+      "url": "https://bid.hi-nikola.cn/releases/BidSuite-Setup-0.8.10.exe",
       "mirrors": [
-        "https://github.com/hi-nikola/bid-suite-releases/releases/download/v0.8.9/BidSuite-Setup-0.8.9.exe"
+        "https://github.com/hi-nikola/bid-suite-releases/releases/download/v0.8.10/BidSuite-Setup-0.8.10.exe"
       ],
-      "sha256": "4e05dae5960a79ec6e749b54bc099374c07bb289ee8b340981c9cc954f51b524",
-      "size": 44889208
+      "sha256": "351d5e70bf6480ed776de38c1bf333b5c301cd2c7bdfb1182910f3eb941a5aaa",
+      "size": 44914104
     }
   }
 }
