@@ -30,3 +30,11 @@
 
 - 站点是纯静态单文件页面，样式令牌与字体加载方式在各页内联，改动时保持同一套变量。
 - 安装包直链只放在首页下载区，更新日志页不放任何下载入口，发新版时改首页即可。
+
+## 价格卡对齐规则
+
+首页 `.prices` 两张卡片的纵向结构必须一致：`p-top → h3 → plan-edition → p-price-row → p-subprice → p-note → p-desc`（`min-height:48px`）`→ p-list`（`flex:1`）`→ p-actions`（两行）`→ p-guide-link`。
+
+- 不要只给一侧增加第三行按钮；新增权益写在 `p-subprice`，新增购买方式要同时平衡另一侧。
+- `p-actions` 第一行是 50px 主按钮或月付渠道条，第二行是 44px 次按钮；两张卡的行数和行高必须一致。
+- 改完在 1440 / 1080 / 900 / 390 四个宽度检查 `p-note`、`p-list`、`p-actions`、`p-guide-link` 的 top 是否同基线。

@@ -962,19 +962,21 @@ section[id]{scroll-margin-top:84px}
 .p-card.dark .p-price-row .unit{color:rgba(255,255,255,.58)}
 .p-card.dark .p-price-row .orig{color:rgba(255,255,255,.42)}
 
-/* 月付副价格条（无早鸟价） */
-.p-price-alt{
-  margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  padding:9px 14px;border-radius:12px;width:fit-content;
-  background:rgba(30,107,230,.06);border:1px dashed rgba(30,107,230,.24);
+/* 主价格下的权益行：两侧结构一致，保证后续列表与按钮同基线 */
+.p-subprice{
+  margin-top:12px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:24px;
 }
-.p-price-alt .alt-tag{
-  font-size:11px;font-weight:650;color:var(--blue);background:rgba(30,107,230,.1);
-  padding:2px 8px;border-radius:var(--r-pill);
+.p-subprice .sub-tag{
+  display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:5px;
+  font-size:10.5px;font-weight:650;letter-spacing:.02em;
+  background:rgba(30,107,230,.09);color:var(--blue);
 }
-.p-price-alt .alt-cur{font-family:var(--mono);font-size:13px;color:var(--muted)}
-.p-price-alt b{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1;color:var(--navy);letter-spacing:-.02em}
-.p-price-alt .alt-txt{font-size:12.5px;font-weight:500;color:var(--muted)}
+.p-subprice .sub-cur{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted)}
+.p-subprice b{font-family:var(--mono);font-size:17px;font-weight:700;line-height:1;color:var(--navy);letter-spacing:-.02em}
+.p-subprice .sub-txt{font-size:12.5px;font-weight:500;color:var(--muted)}
+.p-card.dark .p-subprice .sub-tag{background:rgba(255,255,255,.1);color:#cfe4ff}
+.p-card.dark .p-subprice .sub-cur,.p-card.dark .p-subprice .sub-txt{color:rgba(255,255,255,.6)}
+.p-card.dark .p-subprice b{color:#fff}
 
 .p-note{
   margin-top:12px;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:10px;
@@ -984,7 +986,7 @@ section[id]{scroll-margin-top:84px}
 .p-card.dark .p-note{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.12);color:#e4f0ff}
 .p-card.dark .p-note svg{color:#9cc4ff}
 
-.p-desc{margin-top:14px;font-size:14px;line-height:1.72;color:var(--muted)}
+.p-desc{margin-top:14px;font-size:14px;line-height:1.72;color:var(--muted);min-height:48px}
 .p-card.dark .p-desc{color:rgba(255,255,255,.72)}
 
 .p-list{margin-top:20px;padding-top:6px;border-top:1px solid rgba(12,26,40,.08);flex:1}
@@ -1002,6 +1004,27 @@ section[id]{scroll-margin-top:84px}
 .p-card.dark .p-list li::before{border-color:#9fc2f0}
 
 .p-actions{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.p-channel{
+  display:grid;grid-template-columns:1fr 1fr;height:50px;overflow:hidden;
+  border-radius:var(--r-pill);
+  background:linear-gradient(180deg,#1d4261 0%,var(--navy) 60%,#122b40 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 12px 26px -12px rgba(23,54,79,.7);
+}
+.p-channel-item{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-width:0;padding:0 18px;color:#fff;
+  transition:background .22s ease;
+}
+.p-channel-item + .p-channel-item::before{
+  content:"";position:absolute;left:0;top:10px;bottom:10px;width:1px;
+  background:rgba(255,255,255,.18);
+}
+.p-channel-item:hover{background:rgba(255,255,255,.075)}
+.p-channel-txt{display:flex;flex-direction:column;gap:2px;min-width:0;line-height:1.1}
+.p-channel-txt b{font-size:13.5px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.p-channel-txt small{font-family:var(--mono);font-size:10.5px;font-weight:500;color:rgba(255,255,255,.62);white-space:nowrap}
+.p-channel-item svg{flex:none;opacity:.78;transition:transform .28s var(--ease),opacity .2s ease}
+.p-channel-item:hover svg{transform:translate(2px,-2px);opacity:1}
 .p-guide-link{
   margin-top:14px;display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
   font-size:13px;font-weight:550;color:var(--blue);padding:4px 2px;border-bottom:1px dashed rgba(30,107,230,.3);
@@ -1258,6 +1281,11 @@ section[id]{scroll-margin-top:84px}
   .eb-deadline-bar .eb-dot{display:none}
   .p-card{padding:24px 20px;border-radius:24px}
   .p-actions .pill-btn{height:46px;font-size:14px;padding:0 18px}
+  .p-channel{height:48px}
+  .p-channel-item{padding:0 11px;gap:4px}
+  .p-channel-item svg{display:none}
+  .p-channel-txt b{font-size:12px}
+  .p-channel-txt small{font-size:9.5px}
   .dl-bar{padding:18px 16px;border-radius:20px}
   .dl-right,.dl-btn{width:100%}
   .closing-links{width:100%}
@@ -1872,7 +1900,7 @@ section[id]{scroll-margin-top:84px}
           <div class="p-top">
             <span class="p-kind">Skill 专业版 · 跨平台</span>
             <div class="p-badges">
-              <span class="p-badge eb">买断早鸟立省 ¥30</span>
+              <span class="p-badge eb">早鸟省 ¥30</span>
               <span class="p-badge">月付 / 买断</span>
             </div>
           </div>
@@ -1891,15 +1919,15 @@ section[id]{scroll-margin-top:84px}
             <span class="orig" style="text-decoration:none">无早鸟价</span>
           </div>
 
-          <div class="p-price-alt">
-            <span class="alt-tag">买断</span>
-            <span class="alt-cur">¥</span><b>89</b>
-            <span class="alt-txt">早鸟价（原价 ¥119）· 加微信购买</span>
+          <div class="p-subprice">
+            <span class="sub-tag">买断</span>
+            <span class="sub-cur">¥</span><b>89</b>
+            <span class="sub-txt">早鸟价 · 原价 ¥119</span>
           </div>
 
           <div class="p-note">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            <span>月付 ¥29/月 长期价 · 买断 2026.12.31 后恢复原价 ¥119</span>
+            <span>月付 ¥29/月 长期价 · 买断早鸟价截至 2026.12.31</span>
           </div>
 
           <p class="p-desc">给已经在用 AI 工具、希望直接上手体验并在对话流里推进标书工作的人。</p>
@@ -1912,14 +1940,16 @@ section[id]{scroll-margin-top:84px}
             <li>买断 ¥89 早鸟价：一次付费永久使用，加微信开通</li>
           </ul>
           <div class="p-actions">
-            <a class="pill-btn pill-navy" href="https://skillpay.alipay.com/shelf/product?productId=P0806000216851643&merchantCode=nikola" target="_blank" rel="noopener noreferrer">
-              <span>前往 SkillPay 月付 · ¥29/月</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-            </a>
-            <a class="pill-btn pill-frosted" href="https://www.workbuddy.cn/share/asset?shareCode=HSPLdhJRukYLk9P3CiwPNW&sig=QFywr0BIHSs15iRY" target="_blank" rel="noopener noreferrer">
-              <span>前往 WorkBuddy 月付 · ¥29/月</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-            </a>
+            <div class="p-channel" role="group" aria-label="月付购买渠道">
+              <a class="p-channel-item" href="https://skillpay.alipay.com/shelf/product?productId=P0806000216851643&merchantCode=nikola" target="_blank" rel="noopener noreferrer">
+                <span class="p-channel-txt"><b>SkillPay</b><small>月付 ¥29/月</small></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+              <a class="p-channel-item" href="https://www.workbuddy.cn/share/asset?shareCode=HSPLdhJRukYLk9P3CiwPNW&sig=QFywr0BIHSs15iRY" target="_blank" rel="noopener noreferrer">
+                <span class="p-channel-txt"><b>WorkBuddy</b><small>月付 ¥29/月</small></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
             <a class="pill-btn pill-frosted" href="#contact">
               <span>加微信买断 · ¥89 早鸟价</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
@@ -1936,14 +1966,14 @@ section[id]{scroll-margin-top:84px}
           <div class="p-top">
             <span class="p-kind">Windows 桌面端</span>
             <div class="p-badges">
-              <span class="p-badge eb">早鸟立省 ¥80</span>
+              <span class="p-badge eb">早鸟省 ¥80</span>
               <span class="p-badge">含 Skill</span>
             </div>
           </div>
           <h3>智能标书工作台</h3>
 
           <div class="plan-edition">
-            <i></i><span>永久授权 · 含 3 台设备激活码</span>
+            <i></i><span>永久授权 · 本地独立运行</span>
           </div>
 
           <div class="p-price-row">
@@ -1955,9 +1985,15 @@ section[id]{scroll-margin-top:84px}
             <del class="orig">原价 ¥499</del>
           </div>
 
+          <div class="p-subprice">
+            <span class="sub-tag">含</span>
+            <b>3 台</b>
+            <span class="sub-txt">设备激活码 · 无月费</span>
+          </div>
+
           <div class="p-note">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-            <span>2026.12.31 后恢复原价 ¥499 · 3 台电脑灵活激活无月费</span>
+            <span>早鸟价截至 2026.12.31 · 到期恢复原价 ¥499</span>
           </div>
 
           <p class="p-desc">想在独立桌面软件里一站式完成读标、建库、写标、核查、述标的人。含安装指导与专属售后。</p>
