@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新日志 · 智能标书工作台</title>
+<meta name="description" content="智能标书工作台对外更新日志：按日期与版本记录读标解析、编写导出、资料库、安装激活与界面体验的每一次真实改动。当前最新 0.8.28，安装包 45.7 MB。">
+<link rel="canonical" href="https://bid.hi-nikola.cn/updates.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="智能标书工作台">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://bid.hi-nikola.cn/updates.html">
+<meta property="og:title" content="更新日志 · 智能标书工作台">
+<meta property="og:description" content="每个版本改了什么、为什么改，按日期排在这里。最新 0.8.28：补遗重解析、任务恢复、原文分页。">
+<meta property="og:image" content="https://bid.hi-nikola.cn/img/share-cover.png">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap"></noscript>
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#f4f6f9;
+  --surface-2:#eaf0f6;
+  --line:#e4eaf1;
+  --line-2:#edf1f6;
+  --ink:#0c1a28;
+  --ink-2:#2c3a49;
+  --muted:#627080;
+  --faint:#94a1b0;
+  --navy:#17364f;
+  --navy-2:#0d1f30;
+  --blue:#1e6be6;
+  --blue-soft:#eaf1fe;
+  --amber:#a8651a;
+  --green:#1f9d68;
+  --red:#c93b3b;
+  --sans:"Geist","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"Geist Mono","SFMono-Regular",ui-monospace,monospace;
+  --max:1160px;
+  --pad:32px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --nav-h:66px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:400 16px/1.68 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none !important}
+h1,h2,h3,h4,p,ul,li,figure{margin:0;padding:0}
+ul{list-style:none}
+::selection{background:#d7e5ff;color:#0b1a29}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- 胶囊按钮 ---------- */
+.pill-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:44px;padding:0 22px;border-radius:999px;
+  font-size:14px;font-weight:550;letter-spacing:-.005em;white-space:nowrap;
+  transition:transform .24s var(--ease),background .22s ease,box-shadow .24s ease,color .2s ease;
+}
+.pill-btn svg{flex:none;transition:transform .28s var(--ease)}
+.pill-btn:hover svg{transform:translateX(3px)}
+.pill-btn:active{transform:scale(.975)}
+.pill-navy{
+  background:linear-gradient(180deg,#1d4261 0%,var(--navy) 60%,#122b40 100%);color:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 12px 26px -12px rgba(23,54,79,.7);
+}
+.pill-navy:hover{transform:translateY(-1.5px);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 18px 34px -12px rgba(13,31,48,.78)}
+.pill-soft{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.pill-soft:hover{background:var(--surface-2);transform:translateY(-1.5px)}
+.pill-sm{height:38px;padding:0 18px;font-size:13.5px}
+
+/* ---------- 吸顶导航 ---------- */
+.nav{
+  position:sticky;top:0;z-index:80;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease,background .3s ease;
+}
+.nav.stuck{border-bottom-color:var(--line);background:rgba(255,255,255,.95)}
+.nav-in{
+  width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad);height:var(--nav-h);
+  display:flex;align-items:center;gap:26px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:650;letter-spacing:-.015em;white-space:nowrap}
+.brand .mark{
+  width:28px;height:28px;border-radius:8px;
+  background:linear-gradient(155deg,#1e4464,var(--navy-2));color:#fff;
+  display:grid;place-items:center;font-size:13.5px;font-weight:700;
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset;
+  transition:transform .28s cubic-bezier(.34,1.38,.64,1);
+}
+.brand:hover .mark{transform:scale(1.08) rotate(-4deg)}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-links a{
+  padding:7px 12px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);
+  transition:color .2s ease,background .2s ease;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface)}
+.nav-links a.on{color:var(--ink);background:var(--surface-2)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-spacer{width:1px;height:16px;background:var(--line)}
+.menu-btn{
+  display:none;width:38px;height:38px;border-radius:999px;
+  background:var(--surface);align-items:center;justify-content:center;
+}
+.mobile-drawer{
+  position:fixed;left:16px;right:16px;top:calc(var(--nav-h) + 10px);z-index:78;
+  background:rgba(255,255,255,.97);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--line);border-radius:22px;padding:12px;
+  box-shadow:0 24px 60px -22px rgba(12,26,40,.28);
+  display:grid;gap:4px;
+  opacity:0;transform:translateY(-8px) scale(.98);pointer-events:none;
+  transition:opacity .22s ease,transform .28s var(--ease);
+}
+.mobile-drawer.open{opacity:1;transform:none;pointer-events:auto}
+.mobile-drawer a{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;border-radius:14px;font-size:15px;font-weight:500;color:var(--ink-2);
+}
+.mobile-drawer a:hover{background:var(--surface);color:var(--ink)}
+.mobile-drawer a span.mono{font-size:11px;color:var(--faint)}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative;overflow:hidden;padding:64px 0 0;
+  background:
+    radial-gradient(820px 420px at 18% -8%,rgba(30,107,230,.06),transparent 70%),
+    radial-gradient(620px 320px at 92% 6%,rgba(23,54,79,.045),transparent 72%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(23,54,79,.032) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(23,54,79,.032) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 72% 78% at 34% 0%,#000 8%,transparent 76%);
+  mask-image:radial-gradient(ellipse 72% 78% at 34% 0%,#000 8%,transparent 76%);
+}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(280px,.58fr);gap:56px;align-items:end}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.2em;color:var(--muted);
+  text-transform:uppercase;
+}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(31,157,104,.12)}
+.hero h1{
+  margin:22px 0 0;max-width:680px;
+  font-size:clamp(40px,5.4vw,68px);font-weight:700;line-height:1.08;letter-spacing:-.045em;
+}
+.hero h1 .dim{color:var(--muted);font-weight:600}
+.hero-lead{
+  margin-top:22px;max-width:600px;font-size:16.5px;line-height:1.85;color:var(--ink-2);
+}
+.hero-lead strong{font-weight:600;color:var(--ink)}
+.hero-acts{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-note{margin-top:14px;font-size:12.5px;color:var(--faint);line-height:1.6}
+
+/* 发布脉搏 */
+.pulse{
+  border:1px solid var(--line);border-radius:20px;padding:20px 20px 16px;
+  background:linear-gradient(180deg,#fff 0%,#f8fafc 100%);
+  box-shadow:0 18px 40px -34px rgba(12,26,40,.5);
+}
+.pulse-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.pulse-head span:first-child{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase}
+.pulse-head b{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink-2)}
+.pulse-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:132px;margin-top:18px;padding-top:8px;border-top:1px solid var(--line-2)}
+.pbar{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:100%}
+.pbar i{
+  display:block;width:100%;border-radius:6px 6px 3px 3px;
+  background:linear-gradient(180deg,#2c5b80,#17364f);
+  transform-origin:bottom;animation:grow .8s var(--ease) both;
+}
+.pbar.hot i{background:linear-gradient(180deg,#2f7bf0,#1e5fc9)}
+.pbar em{font-family:var(--mono);font-size:10.5px;color:var(--faint);font-style:normal;text-align:center}
+.pbar span{font-family:var(--mono);font-size:10.5px;color:var(--faint);text-align:center}
+.pulse-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2);font-size:11.5px;line-height:1.6;color:var(--faint)}
+@keyframes grow{from{transform:scaleY(.04);opacity:.4}to{transform:scaleY(1);opacity:1}}
+
+/* 数字条 */
+.stats{position:relative;z-index:1;margin-top:46px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-in{display:grid;grid-template-columns:repeat(4,1fr);padding-top:20px;padding-bottom:20px}
+.stat{padding:0 24px;border-left:1px solid var(--line-2)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{display:block;font-family:var(--mono);font-size:24px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.stat b small{font-size:12px;font-weight:500;color:var(--muted);margin-left:4px;letter-spacing:0}
+.stat span{display:block;margin-top:4px;font-size:12px;color:var(--faint);letter-spacing:.02em}
+
+/* ---------- 通用标题 ---------- */
+.sec{padding:76px 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.sec-title{display:flex;align-items:baseline;gap:14px}
+.sec-idx{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--faint)}
+.sec-title h2{font-size:clamp(24px,3vw,32px);font-weight:650;letter-spacing:-.03em;line-height:1.2}
+.sec-sub{font-size:13px;color:var(--faint);max-width:420px;text-align:right;line-height:1.6}
+
+/* 过滤条 */
+.toolbar{position:sticky;top:var(--nav-h);z-index:40;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:16px 0;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-2);
+}
+.chip{
+  height:34px;padding:0 14px;border-radius:999px;border:1px solid transparent;
+  background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:500;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s var(--ease);
+}
+.chip:hover{background:var(--surface-2);transform:translateY(-1px)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip .n{font-family:var(--mono);font-size:11px;opacity:.62;margin-left:6px}
+.toolbar-count{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.04em}
+
+/* ---------- 时间轴 ---------- */
+.tl-zone{position:relative}
+.timeline{padding:8px 0 0}
+.tl-group{display:grid;grid-template-columns:118px minmax(0,1fr);gap:36px;padding-top:34px}
+.tl-date{position:sticky;top:calc(var(--nav-h) + 74px);align-self:start;padding-top:6px}
+.tl-date .d{font-family:var(--mono);font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.tl-date .y{display:block;margin-top:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--faint)}
+.tl-date .w{display:block;margin-top:2px;font-size:11.5px;color:var(--muted)}
+.tl-rail{position:relative;display:grid;gap:0}
+.tl-rail::before{content:"";position:absolute;left:-19px;top:4px;bottom:4px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 26px}
+.tl-item::before{
+  content:"";position:absolute;left:-23px;top:8px;width:9px;height:9px;border-radius:50%;
+  background:#fff;border:1px solid #c8d3df;transition:border-color .3s ease,background .3s ease,box-shadow .3s ease;
+}
+.tl-item:hover::before{border-color:var(--navy);background:var(--navy)}
+.tl-item.latest::before{border-color:var(--blue);background:var(--blue);box-shadow:0 0 0 5px rgba(30,107,230,.12)}
+.tl-item:not(:last-child){border-bottom:1px solid var(--line-2)}
+
+.rel{padding-bottom:12px}
+.rel-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ver{
+  font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:.01em;
+  padding:3px 9px;border-radius:7px;border:1px solid var(--line);color:var(--ink-2);background:#fff;
+}
+.rel.latest-card .ver{background:var(--blue-soft);border-color:#cfe0ff;color:#1b52a8}
+.badge-latest{
+  display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;
+  background:var(--blue);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.08em;font-family:var(--mono);
+}
+.rel h3{margin-top:10px;font-size:20px;font-weight:650;letter-spacing:-.02em;line-height:1.4}
+.rel h3 a:hover{color:var(--blue)}
+.rel-sum{margin-top:8px;font-size:14px;line-height:1.75;color:var(--muted);max-width:720px}
+.rel-notes{margin-top:14px;display:grid;gap:8px;max-width:780px}
+.rel-notes li{
+  position:relative;padding-left:18px;font-size:14px;line-height:1.72;color:var(--ink-2);
+}
+.rel-notes li::before{content:"";position:absolute;left:1px;top:.62em;width:4px;height:4px;border-radius:50%;background:#c3cedb}
+.rel-more{margin-top:10px}
+.rel-more-btn{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--muted);
+  padding:5px 10px;border-radius:8px;background:var(--surface);
+}
+.rel-more-btn:hover{background:var(--surface-2);color:var(--ink)}
+.rel-more-btn svg{transition:transform .25s var(--ease)}
+.rel-more-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.rel-extra{display:grid;gap:8px;margin-top:8px}
+.rel-extra[hidden]{display:none}
+.rel-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tag{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted);
+  padding:3px 8px;border-radius:6px;background:var(--surface);border:1px solid var(--line-2);
+}
+.rel-actions{margin-left:auto;display:flex;align-items:center;gap:14px}
+.rel-actions a{font-size:12.5px;font-weight:500;color:var(--muted)}
+.rel-actions a:hover{color:var(--blue)}
+
+/* 最新版卡片 */
+.latest-card{
+  border:1px solid #d9e6fb;border-radius:18px;padding:26px 26px 20px;
+  background:
+    radial-gradient(400px 180px at 100% 0%,rgba(30,107,230,.07),transparent 70%),
+    linear-gradient(180deg,#fdfefe 0%,#fbfdff 100%);
+  box-shadow:0 26px 60px -46px rgba(23,54,79,.65);
+}
+.latest-card h3{font-size:23px}
+.latest-card .rel-notes li{color:var(--ink)}
+
+/* 更早 */
+.earlier{padding:56px 0 0}
+.earlier-in{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.early-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
+.early-head h3{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.early-head span{font-family:var(--mono);font-size:10.5px;color:var(--faint);letter-spacing:.12em}
+.early-row{display:grid;grid-template-columns:192px minmax(0,1fr);gap:24px;padding:16px 22px;border-bottom:1px solid var(--line-2)}
+.early-row:last-child{border-bottom:0}
+.early-row .v{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:0}
+.early-row .v em{display:block;margin-top:4px;font-style:normal;font-size:10.5px;font-weight:400;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+.early-row p{font-size:14px;line-height:1.72;color:var(--muted)}
+.early-row p strong{color:var(--ink-2);font-weight:500}
+
+/* ---------- 底部 CTA ---------- */
+.cta{padding:72px 0 84px}
+.cta-in{
+  position:relative;overflow:hidden;border-radius:24px;padding:44px 40px;
+  background:
+    radial-gradient(620px 280px at 88% 0%,rgba(30,107,230,.22),transparent 68%),
+    linear-gradient(160deg,#1a3d59 0%,#17364f 52%,#0d1f30 100%);
+  color:#fff;
+}
+.cta-in::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:72px 72px;opacity:.5;
+  -webkit-mask-image:radial-gradient(ellipse 70% 120% at 100% 0%,#000,transparent 72%);
+  mask-image:radial-gradient(ellipse 70% 120% at 100% 0%,#000,transparent 72%);
+}
+.cta-in > *{position:relative;z-index:1}
+.cta-eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.cta h2{margin-top:14px;font-size:clamp(26px,3.6vw,40px);font-weight:650;letter-spacing:-.035em;line-height:1.25;max-width:660px}
+.cta p{margin-top:12px;max-width:580px;font-size:14.5px;line-height:1.8;color:rgba(255,255,255,.72)}
+.cta-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.cta .pill-white{background:#fff;color:var(--navy);font-weight:600;box-shadow:0 10px 26px -14px rgba(0,0,0,.5)}
+.cta .pill-white:hover{background:var(--blue-soft);transform:translateY(-1.5px)}
+.cta .pill-ghost{border:1px solid rgba(255,255,255,.22);color:#fff;background:rgba(255,255,255,.06)}
+.cta .pill-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-1.5px)}
+.cta-meta{margin-top:18px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+
+/* ---------- 页脚 ---------- */
+.foot{border-top:1px solid var(--line);padding:40px 0 28px;background:#fbfcfd}
+.foot-in{display:flex;align-items:flex-start;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.foot-brand p{margin-top:10px;max-width:360px;font-size:13px;line-height:1.7;color:var(--muted)}
+.foot-links{display:flex;gap:40px;flex-wrap:wrap}
+.foot-links h4{font-size:12px;font-weight:600;color:var(--ink-2);letter-spacing:.02em;margin-bottom:10px}
+.foot-links a{display:block;font-size:12.5px;color:var(--muted);padding:3px 0;transition:color .2s}
+.foot-links a:hover{color:var(--ink)}
+.foot-bar{margin-top:32px;padding-top:18px;border-top:1px solid var(--line-2);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--faint)}
+.foot-bar .mono{letter-spacing:.06em}
+
+/* ---------- 入场动画 ---------- */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .pbar i{animation:none}
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1024px){
+  .hero-in{grid-template-columns:1fr;gap:36px;align-items:start}
+  .pulse{max-width:520px}
+  .stats-in{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .stat{padding:0 20px}
+  .stat:nth-child(3){padding-left:0;border-left:0}
+  .tl-group{grid-template-columns:96px minmax(0,1fr);gap:26px}
+}
+@media (max-width:820px){
+  :root{--pad:22px;--nav-h:62px}
+  .nav-links{display:none}
+  .nav-right .nav-spacer,.nav-right .pill-btn{display:none}
+  .menu-btn{display:inline-flex}
+  .hero{padding-top:44px}
+  .hero h1{font-size:clamp(34px,8vw,46px)}
+  .hero-lead{font-size:15px}
+  .sec{padding-top:56px}
+  .sec-sub{display:none}
+  .toolbar{top:var(--nav-h);gap:6px;padding:10px 0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
+  .toolbar::-webkit-scrollbar{display:none}
+  .chip{flex:none;height:31px;padding:0 11px;font-size:12.5px}
+  .toolbar-count{display:none}
+  .tl-group{grid-template-columns:1fr;gap:12px;padding-top:30px}
+  .tl-date{position:static;display:flex;align-items:baseline;gap:10px}
+  .tl-date .d{font-size:22px}
+  .tl-date .y,.tl-date .w{margin-top:0;display:inline}
+  .tl-rail::before{display:none}
+  .tl-item::before{display:none}
+  .rel h3{font-size:18px}
+  .rel-sum{font-size:13.5px}
+  .rel-actions{margin-left:0;width:100%;margin-top:4px}
+  .latest-card{padding:20px 18px 16px}
+  .early-row{grid-template-columns:1fr;gap:8px}
+  .cta-in{padding:32px 22px}
+  .cta{padding:56px 0 64px}
+  .stats-in{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="index.html">
+      <span class="mark">标</span>
+      <span>智能标书工作台</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html#gallery">真实界面</a>
+      <a href="index.html#bento">核心机制</a>
+      <a href="index.html#price">价格</a>
+      <a href="guide.html">使用教程</a>
+      <a href="updates.html" class="on">更新日志</a>
+    </nav>
+    <div class="nav-right">
+      <span class="nav-spacer" aria-hidden="true"></span>
+      <a class="pill-btn pill-navy pill-sm" href="index.html#download-exe">
+        下载最新版
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 18h14"/></svg>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+  <a href="index.html"><span>回到首页</span><span class="mono">HOME</span></a>
+  <a href="updates.html"><span>更新日志</span><span class="mono">LOG</span></a>
+  <a href="guide.html"><span>使用教程</span><span class="mono">GUIDE</span></a>
+  <a href="index.html#price"><span>价格与下载</span><span class="mono">PRICE</span></a>
+  <a href="index.html#contact"><span>微信购买与售后</span><span class="mono">CONTACT</span></a>
+</nav>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow"><i aria-hidden="true"></i>Changelog · 更新日志</span>
+        <h1>改了什么，<br>为什么改，<br><span class="dim">都写在这里。</span></h1>
+        <p class="hero-lead">每一条都来自真实的交标现场：读标漏了一项、导出少了一页、更新断在半路。我们把它修掉，然后按日期记在这里——<strong>不是版本号流水账，是问题清单。</strong></p>
+        <div class="hero-acts">
+          <a class="pill-btn pill-navy" href="index.html#download-exe">
+            下载 0.8.28
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 18h14"/></svg>
+          </a>
+          <a class="pill-btn pill-soft" href="#timeline">按日期看记录</a>
+        </div>
+        <p class="hero-note">稳定通道 stable · 客户端会自动检查更新，也可以在这里看每一版改了什么。</p>
+      </div>
+
+      <aside class="pulse reveal" aria-label="近期发版节奏">
+        <div class="pulse-head">
+          <span>Release pulse</span>
+          <b>12.10 — 12.13</b>
+        </div>
+        <div class="pulse-bars">
+          <div class="pbar"><i style="height:24px"></i><em>2</em><span>12.10</span></div>
+          <div class="pbar"><i style="height:24px;animation-delay:.08s"></i><em>2</em><span>12.11</span></div>
+          <div class="pbar hot"><i style="height:104px;animation-delay:.16s"></i><em>7</em><span>12.12</span></div>
+          <div class="pbar"><i style="height:24px;animation-delay:.24s"></i><em>2</em><span>12.13</span></div>
+        </div>
+        <p class="pulse-foot">四天 13 个对外版本。0.8.12–0.8.18 属内部迭代，未单独对外发版。</p>
+      </aside>
+    </div>
+
+    <div class="stats">
+      <div class="wrap stats-in">
+        <div class="stat"><b>0.8.28</b><span>当前最新版本</span></div>
+        <div class="stat"><b>13<small>个</small></b><span>四天对外版本</span></div>
+        <div class="stat"><b>66<small>项</small></b><span>全量单元测试</span></div>
+        <div class="stat"><b>45.7<small>MB</small></b><span>Windows 安装包</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 时间轴 ===== -->
+  <section class="sec" id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="sec-title"><span class="sec-idx">01</span><h2>更新记录</h2></div>
+        <p class="sec-sub">按对外发布时间倒序。每条都对应客户端里能点到的位置，不写“优化体验”这种空话。</p>
+      </div>
+
+      <div class="tl-zone">
+      <div class="toolbar" role="group" aria-label="按类别筛选更新">
+        <button class="chip on" type="button" data-filter="all" aria-pressed="true">全部<span class="n">13</span></button>
+        <button class="chip" type="button" data-filter="read" aria-pressed="false">读标解析<span class="n">8</span></button>
+        <button class="chip" type="button" data-filter="write" aria-pressed="false">编写与导出<span class="n">2</span></button>
+        <button class="chip" type="button" data-filter="data" aria-pressed="false">资料与任务<span class="n">3</span></button>
+        <button class="chip" type="button" data-filter="update" aria-pressed="false">安装与更新<span class="n">5</span></button>
+        <button class="chip" type="button" data-filter="ui" aria-pressed="false">界面与体验<span class="n">3</span></button>
+        <span class="toolbar-count" id="tlCount">13 / 13</span>
+      </div>
+
+      <div class="timeline" id="tlList">
+
+        <!-- 12.13 -->
+        <div class="tl-group">
+          <div class="tl-date"><span class="d">12.13</span><span class="y">2026</span><span class="w">周日</span></div>
+          <div class="tl-rail">
+
+            <article class="tl-item latest reveal" data-tags="write data ui">
+              <div class="rel latest-card">
+                <div class="rel-head">
+                  <span class="ver">v0.8.28</span>
+                  <span class="badge-latest">LATEST</span>
+                </div>
+                <h3>补遗之后，能重新走完整个流程</h3>
+                <p class="rel-sum">上一版把“补遗”接进来了，这一版保证补遗之后旧解析、旧稿都能被识别并重走一遍，直到导出正式文件。</p>
+                <ul class="rel-notes">
+                  <li>上传补遗后，旧解析与旧稿自动标记；重新解析、核对后可直接导出正式文件，不再担心拿旧数据交标。</li>
+                  <li>任务中心接管未保存正文：后台任务完成时不打断当前页面，换回原公司也能接着做。</li>
+                  <li>原文支持按文件分页、搜索与定位；项目首页的资料库详情改为按需读取，打开更快。</li>
+                </ul>
+                <div class="rel-foot">
+                  <span class="tag">编写与导出</span><span class="tag">资料与任务</span><span class="tag">界面与体验</span>
+                  <span class="rel-actions"><a href="index.html#download-exe">下载此版本</a></span>
+                </div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal" data-tags="read update">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.26</span></div>
+                <h3>扫描件默认走云端 OCR，安装包瘦回 45.7&nbsp;MB</h3>
+                <p class="rel-sum">把“读不出来的扫描页”这件事交给云端兜底，同时修掉打包时被顺带塞进去的模型资源。</p>
+                <ul class="rel-notes">
+                  <li>招标文件里的扫描页、文字过少页，在 AI 可用时默认走 DeepSeek 视觉识别，只上传缺字页，可在「AI 设置 → 更多可选配置」关掉。</li>
+                  <li>设置页写明默认开启与上传范围；识别失败按页提示，不静默跳过。</li>
+                  <li>生图与 OCR 通道相互独立，设置页新增提示，避免把对话模型误填成生图模型。</li>
+                  <li>剔除 PyMuPDF 顺带收集的 layout/ONNX 资源，安装包从 84 MB 回到 45.7 MB。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">读标解析</span><span class="tag">安装与更新</span></div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- 12.12 -->
+        <div class="tl-group">
+          <div class="tl-date"><span class="d">12.12</span><span class="y">2026</span><span class="w">周六</span></div>
+          <div class="tl-rail">
+
+            <article class="tl-item reveal" data-tags="read">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.25</span></div>
+                <h3>评分表去重，以总分对账为准</h3>
+                <p class="rel-sum">同名同分不一定该合并。这一版先算两种口径，再用招标总分判断该用哪一种。</p>
+                <ul class="rel-notes">
+                  <li>摘要表 + 明细表同时出现时，先分别给出“全部计入”和“合并后”的合计，哪种更贴近招标总分就用哪种；两种同样接近时才合并。</li>
+                  <li>PDF 扫描页判定升级为“文字密度 + 大图覆盖”：页眉再长、正文是整页图片也能抓出来，正常图表页不误判。</li>
+                  <li>评分审计新增原始合计、去重后合计、是否合并、候选重复项，方便回查为什么合并。</li>
+                  <li>单测增至 66 项。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">读标解析</span></div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal" data-tags="read">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.24</span></div>
+                <h3>PDF 单页坏了，不拖垮整份文件</h3>
+                <p class="rel-sum">一页对象损坏就整份读不了，是真实招标件里最常见的坑。改成逐页抽取。</p>
+                <ul class="rel-notes">
+                  <li>逐页抽取，坏页单独标记并继续读后面的页；质量结论里会把失败页列出来。</li>
+                  <li>只有页眉、页码的“假文字页”也会被判为待回读页。</li>
+                  <li>新增 2 项 PDF 回归：页眉型扫描页识别、单页损坏不影响后续页。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">读标解析</span></div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal" data-tags="read ui">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.23</span></div>
+                <h3>读标结果开始给质量结论</h3>
+                <p class="rel-sum">不再只显示一句“解析完成”，而是直接告诉你这份标读得好不好、哪里有问题。</p>
+                <ul class="rel-notes">
+                  <li>解析结果带高 / 中 / 低质量结论，列出缺页、OCR 失败页、总分未识别、评分合计不一致。</li>
+                  <li>同一份文件里多张评分表按物理表归集，重复评分项不再重复计分；总览页显示识别到几张评分表。</li>
+                  <li>重复项从展示列表隐藏，但保留在原始台账与证据里，方便回查。</li>
+                  <li>新增多表重复计分与质量门禁回归，单测增至 62 项。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">读标解析</span><span class="tag">界面与体验</span></div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal" data-tags="read">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.22</span></div>
+                <h3>扫描页可以交给云端 OCR</h3>
+                <p class="rel-sum">本地读不出字的页面，终于有了第二条路；但只上传缺字的那几页。</p>
+                <ul class="rel-notes">
+                  <li>只把缺字的扫描页上传 DeepSeek 视觉 OCR，识别后按页码回填正文与表格行。</li>
+                  <li>整份文件本地读不了时，可用 Files API 兜底，返回页边界与表格行，失败页明确提示。</li>
+                  <li>默认关闭，在「AI 设置 → 更多可选配置」开启。</li>
+                  <li>新增 6 项云 OCR 回归，覆盖默认关闭、配置持久化、页码保留、按页转写。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">读标解析</span></div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal" data-tags="read">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.21</span></div>
+                <h3>一行写全总分的评分办法也能读</h3>
+                <p class="rel-sum">“满分100分，其中技术60、商务40”——这种写法以前最容易漏识别。</p>
+                <ul class="rel-notes">
+                  <li>支持一行式总分成写法，同一行里的多个分组上限自动拆分。</li>
+                  <li>分组上限与评分项明细对账，技术组少识别仍会明确报差额，不用“明细小于总分”掩盖漏项。</li>
+                  <li>德邦证券真实评分表保持 6 项 / 技术 60 分 / 总分 100；DCMM 标书 11 项 / 100 分。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">读标解析</span></div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal" data-tags="read ui">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.20</span></div>
+                <h3>纵向合并的评分表不再漏读</h3>
+                <p class="rel-sum">一个评分项跨多行、单元格纵向合并，是评分表里最隐蔽的漏项来源。</p>
+                <ul class="rel-notes">
+                  <li>评分项跨多行、序号 / 评分项 / 满分纵向合并时，还原成完整一条，不再把评分标准与满分拆散。</li>
+                  <li>支持技术 60 + 商务 40 的分组计分；商务报价按公式计分时，也能用分组上限校验总分。</li>
+                  <li>13 处确认框、3 处输入框改为应用内弹窗，删除类统一危险红，支持回车确认与 Esc 返回。</li>
+                  <li>新增 tools/test_all.py 一键跑 50 项单测与主流程；tools/audit_scoring.py 可直接审计真实评分表。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">读标解析</span><span class="tag">界面与体验</span></div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal" data-tags="data read update">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.19</span></div>
+                <h3>资料库有了回收站，读标失败不再假装成功</h3>
+                <p class="rel-sum">这一版把“资料可信”与“失败要看得见”两件事补齐。</p>
+                <ul class="rel-notes">
+                  <li>三库支持回收站与还原，批量移入、单份还原；新上传材料先进待核验，核验后才参与检索、引用与资信核对。</li>
+                  <li>连续上传自动排队并按 SHA-256 去重；列表可按上传时间与待处理状态排序，长列表返回时恢复原位置。</li>
+                  <li>读标读不了的原件会暂停并列出文件与页码，任务旁显示实际耗时，失败停在真实阶段。</li>
+                  <li>AI 评分建议必须匹配唯一原文和分值，匹配不上只作为待核对项，不直接改评分表。</li>
+                  <li>安装包补齐 libexpat.dll，修复部分电脑打开 .doc / .docx 报错。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">资料与任务</span><span class="tag">读标解析</span><span class="tag">安装与更新</span></div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- 12.11 -->
+        <div class="tl-group">
+          <div class="tl-date"><span class="d">12.11</span><span class="y">2026</span><span class="w">周五</span></div>
+          <div class="tl-rail">
+
+            <article class="tl-item reveal" data-tags="update">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.11</span></div>
+                <h3>检查更新收敛成一条通道</h3>
+                <p class="rel-sum">不再让客户端在 GitHub Pages、EdgeOne、workers.dev 之间来回试，国内直连约 1 秒。</p>
+                <ul class="rel-notes">
+                  <li>客户端只保留腾讯云 SCF 单入口，检查更新国内直连约 1 秒。</li>
+                  <li>安装包只从阿里云 OSS 下载，断点续传与 SHA-256 校验不变。</li>
+                  <li>发版一条命令：上传 OSS → 写清单 → 双入口回验；安装包继续用同一张证书签名，旧版可直接在应用内升级。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">安装与更新</span></div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal" data-tags="update">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.10</span></div>
+                <h3>更新断了，能接着下</h3>
+                <p class="rel-sum">网络差的时候，最怕下载到一半前功尽弃。</p>
+                <ul class="rel-notes">
+                  <li>下载中断后保留已下载部分并显示大小，可从更新入口继续下载。</li>
+                  <li>更新期间禁用重复下载操作，安装包完整下载并通过校验后才允许安装。</li>
+                  <li>激活服务返回截断的错误响应时，客户端继续尝试备用激活入口。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">安装与更新</span></div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- 12.10 -->
+        <div class="tl-group">
+          <div class="tl-date"><span class="d">12.10</span><span class="y">2026</span><span class="w">周四</span></div>
+          <div class="tl-rail">
+
+            <article class="tl-item reveal" data-tags="write data">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.9</span></div>
+                <h3>原件核验、暗标技术册、目录页码</h3>
+                <p class="rel-sum">把“写得好”往前挪到“资料真”，再补上暗标与导出的细节开关。</p>
+                <ul class="rel-notes">
+                  <li>资料自动整理后可逐份修改分类与识别字段，资信原件核验后才计入投标资格。</li>
+                  <li>商务册与述标稿引用招标评分原文，无法核对的分值与服务时限会给出提示。</li>
+                  <li>暗标技术册单独生成；Word / PDF 支持清理文件属性，目录页码可选。</li>
+                  <li>修复 DOCX 原件预览、待确认回执及项目助手，事实核对只记录实际采纳的内容。</li>
+                  <li>国内激活与更新入口优先，保留备用线路和离线授权。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">编写与导出</span><span class="tag">资料与任务</span></div>
+              </div>
+            </article>
+
+            <article class="tl-item reveal" data-tags="update">
+              <div class="rel">
+                <div class="rel-head"><span class="ver">v0.8.8</span></div>
+                <h3>激活页也能检查更新</h3>
+                <p class="rel-sum">还没激活就先卡在“怎么升级”，是售后里最常见的一类问题。</p>
+                <ul class="rel-notes">
+                  <li>激活页支持检查软件更新；在线激活遇到网络故障时可导入管理员签发的离线授权文件。</li>
+                  <li>复制机器码改为完整 64 位，已有的 16 位展示码仍可用于签发离线授权。</li>
+                  <li>更新检查会报告连接失败，安装前再次核对安装包校验值；升级保留标书资料与现有 AI 配置。</li>
+                </ul>
+                <div class="rel-foot"><span class="tag">安装与更新</span></div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+
+      </div>
+
+      <p class="hero-note" style="margin-top:8px">记录取自各版本对外发布说明；最新版本与安装包校验值以客户端检查更新返回的清单为准。最后更新：2026.12.13。</p>
+    </div>
+  </section>
+
+  <!-- ===== 更早 ===== -->
+  <section class="earlier">
+    <div class="wrap">
+      <div class="earlier-in">
+        <div class="early-head">
+          <h3>更早的里程碑</h3>
+          <span>BEFORE 0.8.8</span>
+        </div>
+        <div class="early-row">
+          <div class="v">0.8.4 — 0.8.7<em>12.10 · 桌面壳</em></div>
+          <p><strong>应用内预览窗修好了。</strong>查看解析报告、整篇预览、述标预览不再点了没反应；同时补上多地址激活、离线授权与安装位置选择。</p>
+        </div>
+        <div class="early-row">
+          <div class="v">0.7.x<em>12.08 — 12.09 · 交付链路</em></div>
+          <p><strong>从“能跑”到“装得上”。</strong>云端发码与自动更新、代码签名、图标与安装排错，以及 sqlite3.dll 导致的启动崩溃修复。</p>
+        </div>
+        <div class="early-row">
+          <div class="v">0.6.x<em>12.06 — 12.08 · 全流程</em></div>
+          <p><strong>读标 → 目录 → 正文 → 配图 → 述标 → 导出跑通。</strong>多公司隔离、路径越界拦截、真实 DOCX 招标件端到端回归。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-in">
+        <span class="cta-eyebrow">Stay current</span>
+        <h2>先装上，下一版自动送到你面前。</h2>
+        <p>桌面端买断含 3 台设备激活，客户端启动后自动检查更新；更新说明就这一页，不用去群里翻聊天记录。</p>
+        <div class="cta-acts">
+          <a class="pill-btn pill-white" href="index.html#download-exe">
+            下载 0.8.28 · 45.7 MB
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10m0 0l-4-4m4 4l4-4M5 18h14"/></svg>
+          </a>
+          <a class="pill-btn pill-ghost" href="guide.html">看安装与激活教程</a>
+        </div>
+        <p class="cta-meta">WINDOWS X64 · SHA-256 校验 · STABLE CHANNEL</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <a class="brand" href="index.html"><span class="mark">标</span><span>智能标书工作台</span></a>
+        <p>给做标书的人用的本地工具。读标、理资料、写方案、查漏项、做述标，都在自己电脑上完成。</p>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h4>产品</h4>
+          <a href="index.html#gallery">真实界面</a>
+          <a href="index.html#bento">核心机制</a>
+          <a href="index.html#price">价格与下载</a>
+        </div>
+        <div>
+          <h4>使用</h4>
+          <a href="guide.html">使用教程</a>
+          <a href="updates.html">更新日志</a>
+          <a href="index.html#contact">购买与售后</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>© 2026 Nikola · 智能标书工作台</span>
+      <span class="mono">LOCAL FIRST · DATA STAYS HERE</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+(function () {
+  var nav = document.getElementById('nav');
+  var onScroll = function () {
+    if (window.scrollY > 6) nav.classList.add('stuck');
+    else nav.classList.remove('stuck');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var btn = document.getElementById('menuBtn');
+  var drawer = document.getElementById('mobileDrawer');
+  if (btn && drawer) {
+    btn.addEventListener('click', function () {
+      var open = drawer.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!drawer.contains(e.target) && !btn.contains(e.target)) {
+        drawer.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        drawer.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  // 展开其余条目
+  Array.prototype.forEach.call(document.querySelectorAll('.rel-notes'), function (list) {
+    var items = list.querySelectorAll('li');
+    if (items.length <= 5) return;
+    var extra = document.createElement('div');
+    extra.className = 'rel-extra';
+    extra.hidden = true;
+    for (var i = 5; i < items.length; i++) extra.appendChild(items[i]);
+    list.parentNode.insertBefore(extra, list.nextSibling);
+
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'rel-more-btn';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.innerHTML = '<span>展开其余 ' + (items.length - 5) + ' 项</span>' +
+      '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+    toggle.addEventListener('click', function () {
+      var open = extra.hidden;
+      extra.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.querySelector('span').textContent = open ? '收起' : '展开其余 ' + (items.length - 5) + ' 项';
+    });
+    var wrap = document.createElement('div');
+    wrap.className = 'rel-more';
+    wrap.appendChild(toggle);
+    extra.parentNode.insertBefore(wrap, extra.nextSibling);
+  });
+
+  // 筛选
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.tl-item'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.tl-group'));
+  var countEl = document.getElementById('tlCount');
+
+  function apply(filter) {
+    var shown = 0;
+    items.forEach(function (item) {
+      var tags = (item.getAttribute('data-tags') || '').split(/\s+/);
+      var hit = filter === 'all' || tags.indexOf(filter) !== -1;
+      item.hidden = !hit;
+      if (hit) shown++;
+    });
+    groups.forEach(function (g) {
+      var visible = 0;
+      Array.prototype.forEach.call(g.querySelectorAll('.tl-item'), function (it) {
+        if (!it.hidden) visible++;
+      });
+      g.hidden = visible === 0;
+    });
+    if (countEl) countEl.textContent = shown + ' / ' + items.length;
+  }
+
+  // 计数按 data-tags 实际统计，避免手写数字漂移
+  var counts = {};
+  items.forEach(function (item) {
+    (item.getAttribute('data-tags') || '').split(/\s+/).forEach(function (t) {
+      if (t) counts[t] = (counts[t] || 0) + 1;
+    });
+  });
+  chips.forEach(function (c) {
+    var f = c.getAttribute('data-filter');
+    var n = c.querySelector('.n');
+    if (n) n.textContent = f === 'all' ? items.length : (counts[f] || 0);
+  });
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      chips.forEach(function (x) {
+        x.classList.remove('on');
+        x.setAttribute('aria-pressed', 'false');
+      });
+      c.classList.add('on');
+      c.setAttribute('aria-pressed', 'true');
+      apply(c.getAttribute('data-filter'));
+    });
+  });
+
+  // 入场
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window)) {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  reveals.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
