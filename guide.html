@@ -1278,18 +1278,39 @@ section[id]{scroll-margin-top:84px}
 .g-roadmap b{font-family:var(--mono);font-size:11.5px;color:var(--blue)}
 .g-roadmap span{font-size:15px;font-weight:650}
 .g-roadmap i{font-style:normal;font-size:12.5px;color:var(--muted)}
-.g-entry{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g-entry{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
 .g-card{border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;background:#fff;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 44px -34px rgba(12,26,40,.3)}
+/* 三张卡同一套标签色，行动行同高同色，保证横向同基线 */
 .g-tag{align-self:flex-start;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:var(--r-pill);background:var(--blue-soft);color:var(--blue)}
 .g-tag.amber{background:var(--amber-soft);color:var(--amber)}
-.g-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.g-card .g-tag{background:var(--blue-soft);color:var(--blue)}
+.g-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-height:40px}
 .g-price .cur{font-family:var(--mono);font-size:16px;color:var(--muted)}
 .g-price b{font-size:40px;font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .g-price .unit{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .g-price .orig{font-family:var(--mono);font-size:13px;color:var(--faint);text-decoration:line-through}
 .g-card p{font-size:13.5px;line-height:1.7;color:var(--muted);flex:1}
-.g-btns{display:flex;flex-direction:column;gap:8px}
+.g-btns{display:flex;flex-direction:column;gap:8px;margin-top:auto}
 .g-btns .pill-btn{width:100%;justify-content:space-between}
+/* 月付双通道：与另两张卡的深蓝按钮同高同色 */
+.g-channel{
+  display:grid;grid-template-columns:1fr 1fr;height:38px;overflow:hidden;border-radius:var(--r-pill);
+  background:linear-gradient(180deg,#1d4261 0%,var(--navy) 60%,#122b40 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 12px 26px -12px rgba(23,54,79,.7);
+}
+.g-channel-item{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  min-width:0;padding:0 13px;color:#fff;transition:background .22s ease;
+}
+.g-channel-item + .g-channel-item::before{
+  content:"";position:absolute;left:0;top:9px;bottom:9px;width:1px;background:rgba(255,255,255,.18);
+}
+.g-channel-item:hover{background:rgba(255,255,255,.075)}
+.g-channel-txt{display:flex;flex-direction:column;gap:1px;min-width:0;line-height:1.1}
+.g-channel-txt b{font-size:12.5px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.g-channel-txt small{font-family:var(--mono);font-size:10px;font-weight:500;color:rgba(255,255,255,.62);white-space:nowrap}
+.g-channel-item svg{flex:none;opacity:.78;transition:transform .28s var(--ease),opacity .2s ease}
+.g-channel-item:hover svg{transform:translate(2px,-2px);opacity:1}
 .g-fine{margin-top:20px;font-size:12.5px;line-height:1.7;color:var(--faint)}
 
 .g-body{padding:clamp(40px,5vw,64px) 0 clamp(60px,7vw,96px)}
@@ -1435,12 +1456,20 @@ section[id]{scroll-margin-top:84px}
           <div class="g-price"><span class="cur">¥</span><b>29</b><span class="unit">/月</span></div>
           <p>SkillPay 与 WorkBuddy 两种方式任选，在线开通即用，不装到本机也能先跑起来。</p>
           <div class="g-btns">
-            <a class="pill-btn pill-navy pill-sm" href="https://skillpay.alipay.com/shelf/product?productId=P0806000216851643&merchantCode=nikola" target="_blank" rel="noopener noreferrer">前往 SkillPay 月付<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
-            <a class="pill-btn pill-frosted pill-sm" href="https://www.workbuddy.cn/share/asset?shareCode=HSPLdhJRukYLk9P3CiwPNW&sig=QFywr0BIHSs15iRY" target="_blank" rel="noopener noreferrer">前往 WorkBuddy 月付<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></a>
+            <div class="g-channel" role="group" aria-label="月付开通渠道">
+              <a class="g-channel-item" href="https://skillpay.alipay.com/shelf/product?productId=P0806000216851643&merchantCode=nikola" target="_blank" rel="noopener noreferrer">
+                <span class="g-channel-txt"><b>SkillPay</b><small>月付 ¥29/月</small></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+              <a class="g-channel-item" href="https://www.workbuddy.cn/share/asset?shareCode=HSPLdhJRukYLk9P3CiwPNW&sig=QFywr0BIHSs15iRY" target="_blank" rel="noopener noreferrer">
+                <span class="g-channel-txt"><b>WorkBuddy</b><small>月付 ¥29/月</small></span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
           </div>
         </div>
         <div class="g-card">
-          <span class="g-tag amber">买断 · 早鸟价</span>
+          <span class="g-tag">买断 · 早鸟价</span>
           <div class="g-price"><span class="cur">¥</span><b>89</b><span class="unit">一次买断</span><del class="orig">原价 ¥119</del></div>
           <p>技能包加这份教程，装进你自己在用的 AI 客户端。2026.12.31 后恢复原价 ¥119。</p>
           <div class="g-btns">
@@ -1448,7 +1477,7 @@ section[id]{scroll-margin-top:84px}
           </div>
         </div>
         <div class="g-card">
-          <span class="g-tag amber">桌面端 · 早鸟价</span>
+          <span class="g-tag">桌面端 · 早鸟价</span>
           <div class="g-price"><span class="cur">¥</span><b>419</b><span class="unit">一次买断</span><del class="orig">原价 ¥499</del></div>
           <p>独立可视化工作台，含同款招投标 Skill、3 台设备激活码、安装指导与这份教程。</p>
           <div class="g-btns">
@@ -1573,14 +1602,14 @@ section[id]{scroll-margin-top:84px}
 
           <h3>方式一：SkillPay</h3>
           <div class="g-steps">
-            <div class="g-step"><b>第 1 步</b><h4>打开商品页</h4><p><em>做什么：</em>点本页或首页价格卡上的「前往 SkillPay 月付」，用支付宝账号登录。</p><p><em>会看到：</em>商品页，标价 ¥29/月。</p></div>
+            <div class="g-step"><b>第 1 步</b><h4>打开商品页</h4><p><em>做什么：</em>点本页月付卡或首页价格卡上的「SkillPay」，用支付宝账号登录。</p><p><em>会看到：</em>商品页，标价 ¥29/月。</p></div>
             <div class="g-step"><b>第 2 步</b><h4>按页面提示完成订阅</h4><p><em>做什么：</em>确认是月付 ¥29 后下单，付款走支付宝。</p><p><em>会看到：</em>订单完成页，以及平台给出的使用入口。</p><p class="warn"><em>注意：</em>月付是长期价，不参与 12.31 早鸟；续订与取消以平台页面规则为准。</p></div>
             <div class="g-step"><b>第 3 步</b><h4>进入使用</h4><p><em>做什么：</em>按平台指引打开招投标 Skill，把招标文件拖进去，说一句“按这个技能把标读了”。</p><p><em>会看到：</em>它开始读标，几百页要几分钟，别催。</p></div>
           </div>
 
           <h3>方式二：WorkBuddy</h3>
           <div class="g-steps">
-            <div class="g-step"><b>第 1 步</b><h4>打开分享页</h4><p><em>做什么：</em>点「前往 WorkBuddy 月付」，打开技能分享链接。</p><p><em>会看到：</em>技能详情页，无需安装，直接在线使用。</p></div>
+            <div class="g-step"><b>第 1 步</b><h4>打开分享页</h4><p><em>做什么：</em>点月付卡上的「WorkBuddy」，打开技能分享链接。</p><p><em>会看到：</em>技能详情页，无需安装，直接在线使用。</p></div>
             <div class="g-step"><b>第 2 步</b><h4>订阅后开跑</h4><p><em>做什么：</em>按页面提示完成 ¥29/月 订阅，然后上传招标文件并说明你要做哪一步。</p><p><em>会看到：</em>和 Skill 一样的读标、目录、正文、核查流程。</p></div>
           </div>
 
