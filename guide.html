@@ -1376,6 +1376,83 @@ section[id]{scroll-margin-top:84px}
 .g-pick-card.skill ol li::before{color:var(--faint)}
 .g-pick-card ol li b{color:var(--navy);font-weight:650}
 
+/* ---------- 两条路线：公共区常驻，路线区可切换 ---------- */
+.g-part{display:flex;align-items:center;gap:12px;margin-top:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.g-part::after{content:"";flex:1;height:1px;background:var(--line-2)}
+.g-part b{font-family:var(--sans);font-size:12.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.g-part + .g-sec{border-top:0;padding-top:16px}
+
+.g-routes{position:relative}
+.g-switch{
+  position:sticky;top:62px;z-index:30;margin-top:30px;
+  display:flex;align-items:center;gap:12px;padding:7px 8px 7px 16px;
+  border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 20px 44px -32px rgba(12,26,40,.4);
+}
+.g-switch-lab{flex:none;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.g-seg{position:relative;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:var(--surface)}
+.g-seg-ind{
+  position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border-radius:11px;
+  background:linear-gradient(180deg,#1d4261 0%,var(--navy) 60%,#122b40 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 10px 22px -12px rgba(23,54,79,.7);
+  transition:transform .46s var(--ease);
+}
+.g-seg[data-track="desk"] .g-seg-ind{transform:translateX(calc(100% + 4px))}
+.g-seg button{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;
+  height:44px;padding:0 14px;border-radius:11px;
+  font-size:14px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;color:var(--ink-2);
+  transition:color .3s ease;
+}
+.g-seg button i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--faint);transition:color .3s ease}
+.g-seg button[aria-selected="true"]{color:#fff}
+.g-seg button[aria-selected="true"] i{color:rgba(255,255,255,.6)}
+.g-seg button:not([aria-selected="true"]):hover{color:var(--navy)}
+
+.g-track{display:none}
+.g-track.on{display:block;animation:trackIn .55s var(--ease)}
+@keyframes trackIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.g-track .g-sec{scroll-margin-top:170px}
+.g-track-head + .g-sec{border-top:0;padding-top:26px}
+
+.g-track-head{
+  margin-top:20px;padding:22px 24px 24px;border-radius:20px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#f8fafc 0%,#fff 100%);
+  box-shadow:0 20px 44px -34px rgba(12,26,40,.3);
+}
+.g-track-eyebrow{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.g-track-eyebrow i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.g-track-head h3{margin-top:12px;font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.025em;line-height:1.26}
+.g-track-head p{margin-top:8px;font-size:14.5px;line-height:1.72;color:var(--muted);max-width:660px}
+.g-track-chips{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.g-track-chips span{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--r-pill);background:var(--blue-soft);color:var(--navy);font-size:12.5px;font-weight:600}
+
+.g-rail{--n:3;position:relative;margin-top:22px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.g-rail[data-n="2"]{--n:2}
+.g-rail::before{content:"";position:absolute;left:10px;right:calc(100%/var(--n) - 10px);top:11px;height:2px;border-radius:2px;background:var(--line)}
+.g-rail-fill{position:absolute;left:10px;top:11px;height:2px;width:0;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--navy));transition:width .5s var(--ease)}
+.g-rail a{position:relative;display:flex;flex-direction:column;gap:9px;padding-right:12px;font-size:13px;line-height:1.5;color:var(--muted);transition:color .25s ease}
+.g-rail a::before{content:"";position:relative;z-index:1;flex:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--line);transition:border-color .3s ease,background .3s ease,transform .35s var(--spring)}
+.g-rail a b{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--faint);transition:color .25s ease}
+.g-rail a:hover{color:var(--navy)}
+.g-rail a.done::before{border-color:var(--blue);background:var(--blue)}
+.g-rail a.on{color:var(--navy);font-weight:600}
+.g-rail a.on b{color:var(--blue)}
+.g-rail a.on::before{border-color:var(--navy);background:var(--navy);transform:scale(1.14)}
+
+/* 目录分组：非当前路线折叠，标题可点即切换 */
+.g-toc-group{margin-top:12px}
+.g-toc-group:first-of-type{margin-top:2px}
+.g-toc-gh{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:5px 8px;border-radius:8px;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.13em;color:var(--faint);text-transform:uppercase;text-align:left}
+.g-toc-group[data-track] .g-toc-gh{cursor:pointer;transition:background .2s ease,color .2s ease}
+.g-toc-group[data-track] .g-toc-gh:hover{background:#fff;color:var(--navy)}
+.g-toc-gh em{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--blue);opacity:0;transition:opacity .2s ease}
+.g-toc-group[data-track]:not(.on) .g-toc-gh em{opacity:1}
+.g-toc-group[data-track]:not(.on) .g-toc-items{display:none}
+.g-toc-group.on .g-toc-gh{color:var(--navy)}
+.g-toc-items{display:grid;gap:2px;margin-top:4px}
+
 @media (max-width:980px){
   .g-grid{grid-template-columns:1fr;gap:24px}
   .g-toc{position:static}
@@ -1386,6 +1463,19 @@ section[id]{scroll-margin-top:84px}
   .g-table td:first-child{white-space:normal}
   .g-contact .pill-btn{width:100%}
   .g-pick{grid-template-columns:1fr}
+  .g-switch{top:62px;padding:6px;border-radius:16px}
+  .g-switch-lab{display:none}
+  .g-seg button{height:42px;font-size:13px;padding:0 8px;gap:6px}
+  .g-track-head{padding:18px 18px 20px}
+  .g-track .g-sec{scroll-margin-top:160px}
+  .g-rail a{font-size:12px;padding-right:8px}
+  .g-rail a b{font-size:10px}
+}
+@media (max-width:560px){
+  .g-seg button{height:40px;font-size:12.5px}
+  .g-seg button i{display:none}
+  .g-track-chips span{height:26px;font-size:12px;padding:0 10px}
+  .g-rail a{font-size:11.5px}
 }
 
 </style>
@@ -1497,20 +1587,46 @@ section[id]{scroll-margin-top:84px}
       <aside class="g-toc" aria-label="教程目录">
         <div class="g-toc-in">
           <span class="g-toc-h">目录</span>
-          <a href="#start"><span>00</span>先选一种方式</a>
-          <a href="#diff"><span>01</span>Skill 与工作台怎么选</a>
-          <a href="#monthly"><span>02</span>月付怎么开通使用</a>
-          <a href="#skill"><span>03</span>Skill 安装与使用</a>
-          <a href="#skill-run"><span>04</span>Skill 跑第一个标</a>
-          <a href="#desk"><span>05</span>工作台安装</a>
-          <a href="#desk-run"><span>06</span>工作台跑第一个标</a>
-          <a href="#glossary"><span>07</span>名词解释</a>
-          <a href="#trouble"><span>08</span>故障处理</a>
-          <a href="#boundary"><span>09</span>范围、边界与联系</a>
+
+          <div class="g-toc-group">
+            <span class="g-toc-gh">公共 · 先看</span>
+            <div class="g-toc-items">
+              <a href="#start"><span>00</span>先选一种方式</a>
+              <a href="#diff"><span>01</span>Skill 与工作台怎么选</a>
+            </div>
+          </div>
+
+          <div class="g-toc-group" data-track="skill">
+            <button class="g-toc-gh" type="button" data-track-switch="skill">Skill 路线<em>切换</em></button>
+            <div class="g-toc-items">
+              <a href="#monthly"><span>02</span>月付怎么开通使用</a>
+              <a href="#skill"><span>03</span>Skill 安装与使用</a>
+              <a href="#skill-run"><span>04</span>Skill 跑第一个标</a>
+            </div>
+          </div>
+
+          <div class="g-toc-group" data-track="desk">
+            <button class="g-toc-gh" type="button" data-track-switch="desk">工作台路线<em>切换</em></button>
+            <div class="g-toc-items">
+              <a href="#desk"><span>05</span>工作台安装</a>
+              <a href="#desk-run"><span>06</span>工作台跑第一个标</a>
+            </div>
+          </div>
+
+          <div class="g-toc-group">
+            <span class="g-toc-gh">公共 · 备查</span>
+            <div class="g-toc-items">
+              <a href="#glossary"><span>07</span>名词解释</a>
+              <a href="#trouble"><span>08</span>故障处理</a>
+              <a href="#boundary"><span>09</span>范围、边界与联系</a>
+            </div>
+          </div>
         </div>
       </aside>
 
       <div class="g-content">
+
+        <div class="g-part">公共 · 先看<b>两种方式都适用</b></div>
 
         <!-- 00 -->
         <article class="g-sec" id="start">
@@ -1593,6 +1709,31 @@ section[id]{scroll-margin-top:84px}
             </div>
           </div>
         </article>
+
+        <div class="g-routes" id="gRoutes">
+
+          <div class="g-switch">
+            <span class="g-switch-lab">路线</span>
+            <div class="g-seg" id="gSeg" data-track="skill" role="tablist" aria-label="选择教程路线">
+              <span class="g-seg-ind" aria-hidden="true"></span>
+              <button type="button" role="tab" data-track="skill" aria-selected="true"><i>02–04</i>招投标 Skill</button>
+              <button type="button" role="tab" data-track="desk" aria-selected="false"><i>05–06</i>智能标书工作台</button>
+            </div>
+          </div>
+
+          <div class="g-track on" data-track="skill" role="tabpanel" aria-label="招投标 Skill 路线">
+            <div class="g-track-head">
+              <span class="g-track-eyebrow"><i></i>ROUTE A · 招投标 SKILL</span>
+              <h3>已经在用 AI 客户端，想先用对话跑通一个标</h3>
+              <p>三章走完：先开通月付或买断，再把技能装进你在用的客户端，最后拿一份真标走一遍读标、理资料、出稿。</p>
+              <div class="g-track-chips"><span>3 章</span><span>约 1 小时</span><span>月付 ¥29/月 或 买断 ¥89</span></div>
+              <div class="g-rail" data-n="3">
+                <span class="g-rail-fill" aria-hidden="true"></span>
+                <a href="#monthly"><b>02</b><span>开通月付</span></a>
+                <a href="#skill"><b>03</b><span>安装 Skill</span></a>
+                <a href="#skill-run"><b>04</b><span>跑第一个标</span></a>
+              </div>
+            </div>
 
         <!-- 02 -->
         <article class="g-sec" id="monthly">
@@ -1696,6 +1837,21 @@ section[id]{scroll-margin-top:84px}
             <li><b>不做投不投的判断。</b>它把风险摆出来，投不投是你的事。</li>
           </ul>
         </article>
+
+          </div>
+
+          <div class="g-track" data-track="desk" role="tabpanel" aria-label="智能标书工作台路线">
+            <div class="g-track-head">
+              <span class="g-track-eyebrow"><i></i>ROUTE B · 智能标书工作台</span>
+              <h3>不想碰 AI 客户端，想要一个点着用的独立软件</h3>
+              <p>两章走完：先把底座 DSH 和工作台插件装好，再用一份中过的老标完整走一遍读标、对大纲、写正文、核查、导出。</p>
+              <div class="g-track-chips"><span>2 章</span><span>约 1.5 小时</span><span>买断 ¥419 · 3 台设备</span></div>
+              <div class="g-rail" data-n="2">
+                <span class="g-rail-fill" aria-hidden="true"></span>
+                <a href="#desk"><b>05</b><span>安装工作台</span></a>
+                <a href="#desk-run"><b>06</b><span>跑第一个标</span></a>
+              </div>
+            </div>
 
         <!-- 05 -->
         <article class="g-sec" id="desk">
@@ -1807,6 +1963,11 @@ section[id]{scroll-margin-top:84px}
             <li><b>一次只能跑一个实例。</b>同一台电脑装两份会冲突。</li>
           </ul>
         </article>
+
+          </div>
+        </div>
+
+        <div class="g-part">公共 · 备查<b>两条路线都用得上</b></div>
 
         <!-- 07 -->
         <article class="g-sec" id="glossary">
@@ -1990,17 +2151,101 @@ section[id]{scroll-margin-top:84px}
     });
   }
 
-  /* 目录高亮（按滚动位置判定，避免多节同时命中） */
+  /* 两条路线切换：公共区常驻，路线区按 data-track 显隐 */
+  var routes = document.getElementById('gRoutes');
+  var seg = document.getElementById('gSeg');
+  var tracks = Array.prototype.slice.call(document.querySelectorAll('.g-track'));
+  var tocGroups = Array.prototype.slice.call(document.querySelectorAll('.g-toc-group[data-track]'));
+  var storeKey = 'bid-guide-track';
+
+  function trackOf(el){
+    var t = el && el.closest ? el.closest('.g-track') : null;
+    return t ? t.getAttribute('data-track') : null;
+  }
+
+  function setTrack(t, opts){
+    opts = opts || {};
+    if (t !== 'skill' && t !== 'desk') t = 'skill';
+    tracks.forEach(function(el){ el.classList.toggle('on', el.getAttribute('data-track') === t); });
+    tocGroups.forEach(function(g){ g.classList.toggle('on', g.getAttribute('data-track') === t); });
+    if (seg){
+      seg.setAttribute('data-track', t);
+      Array.prototype.forEach.call(seg.querySelectorAll('button'), function(b){
+        b.setAttribute('aria-selected', b.getAttribute('data-track') === t ? 'true' : 'false');
+      });
+    }
+    try { localStorage.setItem(storeKey, t); } catch (e) {}
+    if (opts.scroll && routes){
+      var y = routes.getBoundingClientRect().top + window.scrollY - 92;
+      window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+    }
+    spy();
+  }
+
+  /* 目录高亮 + 路线进度条（只算当前可见的章节） */
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.g-toc a'));
   var secs = Array.prototype.slice.call(document.querySelectorAll('.g-sec'));
-  function spyToc(){
-    if (!tocLinks.length || !secs.length) return;
-    var cur = secs[0].id;
-    secs.forEach(function(s){ if (s.getBoundingClientRect().top <= 140) cur = s.id; });
-    tocLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
+  var rails = Array.prototype.slice.call(document.querySelectorAll('.g-rail'));
+  function spy(){
+    var vis = secs.filter(function(s){ return s.offsetParent !== null; });
+    if (!vis.length) return;
+    var cur = vis[0];
+    vis.forEach(function(s){ if (s.getBoundingClientRect().top <= 170) cur = s; });
+    tocLinks.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id); });
+    rails.forEach(function(rail){
+      if (rail.offsetParent === null) return;
+      var items = Array.prototype.slice.call(rail.querySelectorAll('a'));
+      var idx = -1;
+      items.forEach(function(a, i){ if (a.getAttribute('href') === '#' + cur.id) idx = i; });
+      if (idx === -1 && rail.getBoundingClientRect().top < window.innerHeight * 0.92) idx = 0;
+      items.forEach(function(a, i){
+        a.classList.toggle('on', i === idx);
+        a.classList.toggle('done', idx > -1 && i < idx);
+      });
+      var fill = rail.querySelector('.g-rail-fill');
+      if (fill) fill.style.width = (idx > 0 ? items[idx].offsetLeft : 0) + 'px';
+    });
   }
-  window.addEventListener('scroll', spyToc, {passive:true});
-  spyToc();
+  window.addEventListener('scroll', spy, {passive:true});
+  window.addEventListener('resize', spy);
+
+  /* 初始路线：地址锚点优先，其次 ?track=，再次上次选择 */
+  var hashId = (location.hash || '').replace(/^#/, '');
+  var initial = null;
+  if (hashId){
+    var target = document.getElementById(hashId);
+    if (target) initial = trackOf(target);
+  }
+  if (!initial){
+    var m = /[?&]track=(skill|desk)/.exec(location.search);
+    if (m) initial = m[1];
+  }
+  if (!initial){ try { initial = localStorage.getItem(storeKey); } catch (e) {} }
+  setTrack(initial || 'skill');
+
+  if (hashId){
+    var anchor = document.getElementById(hashId);
+    if (anchor && anchor.offsetParent !== null){
+      var top = anchor.getBoundingClientRect().top + window.scrollY - (trackOf(anchor) ? 168 : 96);
+      window.scrollTo({top: Math.max(0, top), behavior: 'instant'});
+    }
+  }
+
+  if (seg){
+    Array.prototype.forEach.call(seg.querySelectorAll('button'), function(b){
+      b.addEventListener('click', function(){ setTrack(b.getAttribute('data-track'), {scroll:true}); });
+      b.addEventListener('keydown', function(e){
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        var next = seg.querySelector('button[data-track="' + (b.getAttribute('data-track') === 'skill' ? 'desk' : 'skill') + '"]');
+        if (next){ next.focus(); setTrack(next.getAttribute('data-track'), {scroll:true}); }
+      });
+    });
+  }
+  tocGroups.forEach(function(g){
+    var btn = g.querySelector('.g-toc-gh');
+    if (btn) btn.addEventListener('click', function(){ setTrack(g.getAttribute('data-track'), {scroll:true}); });
+  });
 
   /* 复制微信号 */
   var toast = document.getElementById('toast');
