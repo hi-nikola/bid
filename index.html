@@ -2031,13 +2031,13 @@ section[id]{scroll-margin-top:84px}
           </span>
           <div class="dl-txt">
             <b>智能标书工作台 · 桌面客户端安装包（.exe）</b>
-            <span>适配 Windows 10 / 11 (64位) · 本地独立运行 · 下载安装后输入激活码即可启用</span>
+            <span>适配 Windows 10 / 11 (64位) · 本地独立运行 · 关注公众号 <strong>Nikola数说未来</strong> 回复 <strong>【智能标书工作台激活码】</strong> 可获取 1 天体验激活码</span>
           </div>
         </div>
         <div class="dl-right">
-          <span class="dl-ver" id="dlVerBadge">安装包校验上架中</span>
-          <a class="pill-btn pill-navy dl-btn" id="dlExeMainBtn" href="#download-exe" data-exe-download>
-            <span id="dlExeMainTxt">下载 .exe 安装包（即将开放）</span>
+          <span class="dl-ver" id="dlVerBadge">v0.8.36 · Windows 64位</span>
+          <a class="pill-btn pill-navy dl-btn" id="dlExeMainBtn" href="https://hi-nikola.oss-cn-hangzhou.aliyuncs.com/releases/0.8.36/BidSuite-Setup-0.8.36.exe" target="_blank" rel="noopener noreferrer" data-exe-download>
+            <span id="dlExeMainTxt">立即下载 .exe 安装包</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           </a>
         </div>
@@ -2087,7 +2087,7 @@ section[id]{scroll-margin-top:84px}
           </button>
         </div>
         <p class="wx-hint">
-          备注 <strong>「购买 Skill 买断」</strong>、<strong>「购买桌面端」</strong> 或 <strong>「售后支持」</strong> 优先对接；月付体验请直接通过 SkillPay / WorkBuddy。公众号：<strong>Nikola数说未来</strong>
+          备注 <strong>「购买 Skill 买断」</strong>、<strong>「购买桌面端」</strong> 或 <strong>「售后支持」</strong> 优先对接；月付体验请直接通过 SkillPay / WorkBuddy。关注公众号 <strong>Nikola数说未来</strong> 回复 <strong>【智能标书工作台激活码】</strong> 可免费获取 1 天桌面端体验激活码。
         </p>
       </div>
     </div>
@@ -2475,9 +2475,10 @@ section[id]{scroll-margin-top:84px}
   });
 
   /* 5. 早鸟截止倒计时 + 预留 .exe 下载地址配置 + 价格卡磨砂追光 */
-  /* ===== 预留下载配置：后续将 .exe 下载直链填入下方即可一键生效 ===== */
-  var WIN_EXE_DOWNLOAD_URL = '';
-  var WIN_EXE_VERSION = 'v0.6.x · Windows 64位';
+  /* ===== 桌面端 .exe 最新版本直链（每次发版同步更新，同时自动回拉线上清单兜底） ===== */
+  var WIN_EXE_DOWNLOAD_URL = 'https://hi-nikola.oss-cn-hangzhou.aliyuncs.com/releases/0.8.36/BidSuite-Setup-0.8.36.exe';
+  var WIN_EXE_VERSION = 'v0.8.36 · Windows 64位 (43.7 MB)';
+  var WIN_LATEST_MANIFEST_URL = 'https://1311613479-ltatnv7xf9.ap-guangzhou.tencentscf.com/releases/latest.json';
 
   var ebDaysEl = document.getElementById('ebDays');
   if (ebDaysEl){
@@ -2492,20 +2493,28 @@ section[id]{scroll-margin-top:84px}
 
   var dlVerBadge = document.getElementById('dlVerBadge');
   var dlMainTxt = document.getElementById('dlExeMainTxt');
-  document.querySelectorAll('[data-exe-download]').forEach(function(link){
-    if (WIN_EXE_DOWNLOAD_URL){
-      link.setAttribute('href', WIN_EXE_DOWNLOAD_URL);
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener noreferrer');
-      if (dlVerBadge) dlVerBadge.textContent = WIN_EXE_VERSION;
-      if (dlMainTxt) dlMainTxt.textContent = '立即下载 .exe 安装包';
-    } else {
-      link.addEventListener('click', function(e){
-        e.preventDefault();
-        showToast('安装包 (.exe) 正在校验上架，购买激活码后可先通过微信获取直链');
-      });
-    }
-  });
+  function applyExeLinks(url, verLabel){
+    document.querySelectorAll('[data-exe-download]').forEach(function(link){
+      if (url){
+        link.setAttribute('href', url);
+        link.setAttribute('target', '_blank');
+        link.setAttribute('rel', 'noopener noreferrer');
+      }
+    });
+    if (dlVerBadge && verLabel) dlVerBadge.textContent = verLabel;
+    if (dlMainTxt && url) dlMainTxt.textContent = '立即下载 .exe 安装包';
+  }
+  applyExeLinks(WIN_EXE_DOWNLOAD_URL, WIN_EXE_VERSION);
+  if (WIN_LATEST_MANIFEST_URL && window.fetch){
+    fetch(WIN_LATEST_MANIFEST_URL, { cache: 'no-cache' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(m){
+        if (!m || !m.url || !m.version) return;
+        var mb = m.size ? ' (' + (m.size / 1048576).toFixed(1) + ' MB)' : '';
+        applyExeLinks(m.url, 'v' + String(m.version).replace(/^v/i, '') + ' · Windows 64位' + mb);
+      })
+      .catch(function(){});
+  }
 
   var glowCards = Array.prototype.slice.call(document.querySelectorAll('[data-glow]'));
   if (glowCards.length && !reduce && hoverCapable){
