@@ -6,6 +6,22 @@
 - 发布方式：推送到 `main` 后由 GitHub Pages 自动构建，本地不需要打包
 - 自定义域名：`CNAME` 内为 `bid.hi-nikola.cn`
 
+## 这个仓库是什么（推送前先看）
+
+**本仓库只是产品官网的静态页面，不含任何产品源码。**
+
+| | 官网（本仓库） | 产品代码（别的仓库，不要在这里推） |
+| --- | --- | --- |
+| 本地目录 | `D:\BidSite` | `D:\A_项目文件管理\招投标\dsh-bid-workbench-dev`、`D:\codex\dsh-bid-workbench-1.61.3`、`D:\WorkBuddy\bid-workbench-video\repo` 等 |
+| 远端仓库 | `github.com/hi-nikola/bid` | `github.com/hi-nikola/dsh-bid-workbench`、`github.com/hi-nikola/bid-workbench` |
+| 内容 | `index.html` / `guide.html` / `updates.html` / `img/` / `releases/` / `README.md` | 桌面端与 Skill 的源码、构建脚本、发行包 |
+| 推送影响 | 只更新官网页面，GitHub Pages 自动发布 | 只影响产品代码 |
+
+- 在本仓库做的提交、推送，只会改变官网页面，**不会碰到产品代码**；反之也不要把产品代码的改动放进本仓库。
+- 本仓库里唯一和"产品"沾边的是 `releases/` 里的历史安装包和页面上的下载链接，都只是静态文件。
+- 本机还有第二个官网克隆：`D:\Doubao\scratch\bid`，指向同一个远端 `hi-nikola/bid`。两边都能推官网，推之前先 `git fetch` 看一下远端有没有新提交，避免推送被拒或覆盖别人的改动。
+- 提交信息统一带 `[豆包工作]` 标识，便于回查是哪个 Agent 推的。
+
 ## 页面
 
 | 文件 | 内容 |
