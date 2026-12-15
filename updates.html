@@ -205,6 +205,20 @@ ul,ol{list-style:none}
 .tags{margin-top:18px;font-size:11px;letter-spacing:.01em;color:var(--faint)}
 .tags i{font-style:normal;margin:0 7px;color:#c3cdd8}
 
+/* 条目配图（图片托管在对象存储，页面内不放大图） */
+.entry-media{
+  margin-top:20px;max-width:880px;border-radius:14px;overflow:hidden;
+  border:1px solid var(--line);background:#fff;
+  box-shadow:0 1px 2px rgba(12,26,40,.04),0 16px 32px -24px rgba(12,26,40,.28);
+}
+.entry-media a{display:block}
+.entry-media img{display:block;width:100%;height:auto;transition:transform .5s var(--ease)}
+.entry-media:hover img{transform:scale(1.006)}
+.entry-media figcaption{
+  padding:10px 15px;font-size:11.5px;line-height:1.6;color:var(--faint);
+  border-top:1px solid var(--line-2);background:#fbfcfd;
+}
+
 .log-foot{margin:10px 0 0;padding-top:18px;border-top:1px solid var(--line-2);font-size:12px;line-height:1.7;color:var(--faint)}
 .log-foot span{font-family:var(--mono);color:var(--muted);letter-spacing:.06em}
 
@@ -341,8 +355,8 @@ ul,ol{list-style:none}
           <p class="lede">智能标书工作台的产品更新日志。<br>只整理<strong>对使用有影响的变化</strong>。</p>
           <p class="lede-sub">改了什么，用起来有什么不同。</p>
           <div class="mast-meta">
-            <div class="meta-item"><span>最新版本</span><b>v0.8.28</b></div>
-            <div class="meta-item"><span>最近更新</span><b>2026.12.13</b></div>
+            <div class="meta-item"><span>最新版本</span><b>v0.8.34</b></div>
+            <div class="meta-item"><span>最近更新</span><b>2026.12.15</b></div>
           </div>
         </div>
       </div>
@@ -369,12 +383,68 @@ ul,ol{list-style:none}
       <div class="timeline" id="timelineList">
 
         <div class="day">
+          <div class="day-head"><span class="dn">12.15</span><span class="dsub">2026 · 周二</span></div>
+          <div class="day-body">
+
+            <article class="entry is-latest reveal" data-tags="read write">
+              <div class="entry-in">
+                <div class="kicker"><span class="ver">v0.8.34</span><span class="badge">最新版本</span></div>
+                <h3>原文看得清，改稿也知道差在哪</h3>
+                <p class="sum">阅读和编写这次一起重做：招标原文可以高清分页读、按关键词直接定位；重写完某一节，界面会列出这一节和上一稿的差别，让你逐节确认，不用整篇重看。</p>
+                <ul class="points">
+                  <li><span class="pt">原文改为高清分页阅读，可放大、可搜索定位，扫描页也能看清。</span></li>
+                  <li><span class="pt">按节提示本稿与上一稿的差异，改了什么一眼能看到。</span></li>
+                  <li><span class="pt">核查结果只对应当前稿件，上一版的旧结论不会混进来。</span></li>
+                  <li><span class="pt">长文档编辑更稳，Word 里的表格与图片分页不再错位。</span></li>
+                </ul>
+                <p class="tags">读标解析<i>·</i>编写与导出</p>
+              </div>
+            </article>
+
+            <article class="entry reveal" data-tags="update data">
+              <div class="entry-in">
+                <div class="kicker"><span class="ver">v0.8.33</span></div>
+                <h3>软件内一键更新，问题能直接反馈</h3>
+                <p class="sum">不用再重新下载安装包：客户端里检查到新版本后一键更新，重启就是新版本；用着不顺的地方，也能在软件里直接提交反馈。</p>
+                <ul class="points">
+                  <li><span class="pt">客户端内检查到新版本后一键完成更新，重启即生效。</span></li>
+                  <li><span class="pt">软件内提交反馈，问题描述与截图一起带上，不用另外找入口。</span></li>
+                </ul>
+                <p class="tags">安装与激活<i>·</i>资料与任务</p>
+              </div>
+            </article>
+
+            <article class="entry reveal" data-tags="write data">
+              <div class="entry-in">
+                <div class="kicker"><span class="ver">v0.8.30 – 0.8.32</span></div>
+                <h3>导出重做：整本合订，目录带页码</h3>
+                <p class="sum">导出换成独立工作台：可选格式模板、导出前能预览，整本标书默认合订成一份、目录自动带页码。编写区也换了新画布，选中一段正文就能让助手按你的要求改。</p>
+                <ul class="points">
+                  <li><span class="pt">导出工作台重做：格式模板可选，导出前先预览。</span></li>
+                  <li><span class="pt">完整标书默认合订一册，目录页码自动生成。</span></li>
+                  <li><span class="pt">选中正文即可提问或改写，改动只落在选中的段落。</span></li>
+                  <li><span class="pt">资料按类型归档，任务进度固定在右下角。</span></li>
+                </ul>
+                <figure class="entry-media">
+                  <a href="https://hi-nikola.oss-cn-hangzhou.aliyuncs.com/blog/bidsite/updates-0-8-31-directory.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="https://hi-nikola.oss-cn-hangzhou.aliyuncs.com/blog/bidsite/updates-0-8-31-directory.webp" width="1500" height="1000" loading="lazy" decoding="async" alt="编制目录界面：招标格式与原样表、结构化目录规划">
+                  </a>
+                  <figcaption>编制目录：先定格式与目录，再按评分要求开始写正文。</figcaption>
+                </figure>
+                <p class="tags">编写与导出<i>·</i>资料与任务</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="day">
           <div class="day-head"><span class="dn">12.13</span><span class="dsub">2026 · 周日</span></div>
           <div class="day-body">
 
-            <article class="entry is-latest reveal" data-tags="write data">
+            <article class="entry reveal" data-tags="write data">
               <div class="entry-in">
-                <div class="kicker"><span class="ver">v0.8.28</span><span class="badge">最新版本</span></div>
+                <div class="kicker"><span class="ver">v0.8.28</span></div>
                 <h3>补遗之后，可以接着把流程走完</h3>
                 <p class="sum">上传补遗文件后，系统会提示哪些解析和稿件需要重做；重新核对后可直接生成正式文件，避免拿旧内容交标。</p>
                 <ul class="points">

@@ -25,6 +25,23 @@
 - 只写用户能看到的界面变化、能感知的稳定性改善和使用方式的调整。
 - 不必每个内部版本都列；合并成一条清晰的用户更新即可。
 - 页面版心、字体和导航与首页保持同一套令牌（1220 / 68 / 74），不要单独缩一档。
+- 每条最多配 1 张界面图，放在 `.entry-media` 里；截图必须先脱敏：客户名、项目编号、采购人、内部模型名、文件路径都不能露。
+
+## 图片与视频
+
+站点图片走阿里云 OSS，仓库里只存 URL，不放大图。
+
+| 项 | 值 |
+| --- | --- |
+| 存储桶 | `hi-nikola` |
+| 区域 | `oss-cn-hangzhou` |
+| 目录 | `blog/bidsite/` |
+| 访问域名 | `https://hi-nikola.oss-cn-hangzhou.aliyuncs.com/blog/bidsite/<文件名>` |
+
+- 上传时显式设置 `Content-Type`（`image/webp`、`image/png`、`video/mp4`），否则浏览器会当二进制下载。
+- 页面里视频用 `<video controls preload="metadata" poster="封面图 URL">`，同样指向 OSS，不做自动播放。
+- 密钥只存在本机 PicGo 配置里（`%APPDATA%\picgo\data.json`），**不入库、不写进任何页面**；换机器时重新配置。
+- 图片命名带版本或用途，例如 `updates-0-8-31-directory.webp`，便于回查。
 
 ## 维护提醒
 
