@@ -27,8 +27,8 @@
 
 - **线上版本：v0.8.38**，发布清单接口返回的版本、首页 `WIN_EXE_DOWNLOAD_URL`、OSS 安装包三者一致；安装包 `BidSuite-Setup-0.8.38.exe` 在线（约 43.8 MB）。
 - 兜底清单接口：`https://1311613479-ltatnv7xf9.ap-guangzhou.tencentscf.com/releases/latest.json`，首页加载后回拉，校验通过则覆盖按钮版本与链接。
-- 分享缩略图：三页 `og:image` 均指向 `img/share-cover-logo.png`（1200×630，深蓝底 + 居中白色圆角方块「标」字 logo + 产品名 + 域名，主体全部居中安全区，小卡片裁切不切主体）；配套 `og:image:type=image/png` / `secure_url` / `width` / `height`，首页另带 `twitter:image`。
-- 换封面图时**换文件名**（如 share-cover-logo.png），不要复用旧文件名，否则微信等平台缓存旧图不刷新。
+- 分享缩略图：三页 `og:image` 均指向 `img/share-cover-mark.png`（1200×630，深蓝底 + 居中流线型「标」字主视觉，白到冰蓝渐变，无其他文字，主体居中安全区，小卡片裁切不切主体）；配套 `og:image:type=image/png` / `secure_url` / `width` / `height`，首页另带 `twitter:image`。
+- 换封面图时**换文件名**（如 share-cover-mark.png），不要复用旧文件名，否则微信等平台缓存旧图不刷新。
 - 注意：WebP 虽小，但部分分享爬虫（微信等）对 WebP 封面解析不稳，封面优先用 PNG；换封面时务必保证上传的是解码后的真实图片二进制，不能是 base64 文本。
 - 注意：微信等聊天平台会缓存旧封面，换图后短期可能仍显旧图，属平台侧缓存，不是页面没改到。
 
