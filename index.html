@@ -2014,7 +2014,7 @@ section[id]{scroll-margin-top:84px}
               <span>加微信购买激活码 · ¥419</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
             </a>
-            <a class="pill-btn pill-dark-ghost" id="dlExeCardBtn" href="https://hi-nikola.oss-cn-hangzhou.aliyuncs.com/releases/0.8.38/BidSuite-Setup-0.8.38.exe" data-exe-download>
+            <a class="pill-btn pill-dark-ghost" id="dlExeCardBtn" href="#download-exe" data-exe-download>
               <span>下载 Windows 客户端（.exe）</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
             </a>
@@ -2039,7 +2039,7 @@ section[id]{scroll-margin-top:84px}
         </div>
         <div class="dl-right">
           <span class="dl-ver" id="dlVerBadge">v0.8.38 · Windows 64位</span>
-          <a class="pill-btn pill-navy dl-btn" id="dlExeMainBtn" href="https://hi-nikola.oss-cn-hangzhou.aliyuncs.com/releases/0.8.38/BidSuite-Setup-0.8.38.exe" data-exe-download>
+          <a class="pill-btn pill-navy dl-btn" id="dlExeMainBtn" href="#download-exe" data-exe-download>
             <span id="dlExeMainTxt">立即下载 .exe 安装包</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           </a>
@@ -2499,17 +2499,33 @@ section[id]{scroll-margin-top:84px}
   var currentExeUrl = WIN_EXE_DOWNLOAD_URL;
   var currentExeVer = WIN_EXE_VERSION;
   function applyExeLinks(url, verLabel){
-    if (url) {
-      currentExeUrl = url;
-      document.querySelectorAll('[data-exe-download]').forEach(function(link){ link.href = url; });
-    }
+    if (url) currentExeUrl = url;
     if (verLabel) currentExeVer = verLabel;
     if (dlVerBadge && currentExeVer) dlVerBadge.textContent = currentExeVer;
     if (dlMainTxt && currentExeUrl) dlMainTxt.textContent = '立即下载 .exe 安装包';
   }
+  function triggerSilentDownload(url){
+    var frame = document.getElementById('bsSilentDlFrame');
+    if (!frame){
+      frame = document.createElement('iframe');
+      frame.id = 'bsSilentDlFrame';
+      frame.style.display = 'none';
+      frame.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(frame);
+    }
+    frame.src = url;
+  }
   document.querySelectorAll('[data-exe-download]').forEach(function(link){
-    link.addEventListener('click', function(){
-      showToast('正在请求下载智能标书工作台（' + currentExeVer + '），请查看浏览器下载栏');
+    link.setAttribute('href', '#download-exe');
+    link.removeAttribute('target');
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      if (!currentExeUrl){
+        showToast('安装包 (.exe) 正在校验上架，购买激活码后可先通过微信获取直链');
+        return;
+      }
+      triggerSilentDownload(currentExeUrl);
+      showToast('已开始下载 智能标书工作台（' + currentExeVer + '），请在浏览器下载栏查看进度');
     });
   });
   applyExeLinks(WIN_EXE_DOWNLOAD_URL, WIN_EXE_VERSION);
