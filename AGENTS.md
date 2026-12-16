@@ -27,7 +27,8 @@
 
 - **线上版本：v0.8.38**，发布清单接口返回的版本、首页 `WIN_EXE_DOWNLOAD_URL`、OSS 安装包三者一致；安装包 `BidSuite-Setup-0.8.38.exe` 在线（约 43.8 MB）。
 - 兜底清单接口：`https://1311613479-ltatnv7xf9.ap-guangzhou.tencentscf.com/releases/latest.json`，首页加载后回拉，校验通过则覆盖按钮版本与链接。
-- 分享缩略图：三页 `og:image` 均指向 `img/share-cover.webp`（1200×630，品牌封面：深蓝圆角「标」字标 + 产品名）；旧 `img/share-cover.png` 作为 `og:image:alternate` 兜底保留。
+- 分享缩略图：三页 `og:image` 均指向 `img/share-cover.png`（1200×630，品牌封面：深蓝底、产品名、四步功能、官网与公众号署名）；配套 `og:image:type=image/png` / `secure_url` / `width` / `height`。
+- 注意：WebP 虽小，但部分分享爬虫（微信等）对 WebP 封面解析不稳，封面优先用 PNG；换封面时务必保证上传的是解码后的真实图片二进制，不能是 base64 文本。
 - 注意：微信等聊天平台会缓存旧封面，换图后短期可能仍显旧图，属平台侧缓存，不是页面没改到。
 
 ## 4. 发版 / 更新下载链接怎么做
