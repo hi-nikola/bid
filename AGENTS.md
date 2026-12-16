@@ -49,10 +49,9 @@
 
 ## 6. 已知未决项（接手先确认要不要动）
 
-- **下载按钮是否外露原始 OSS 直链**：当前首页两个 `[data-exe-download]` 按钮的 `href` 直接写 OSS 直链，右键复制链接/悬停状态栏可见原始地址。早先提交 `00f6d3c` 曾改为按钮只留 `#download-exe` 锚点、点击由隐藏 iframe 静默触发下载，原始链接不外露；该交互在后续 0.8.37 / 0.8.38 迭代中被覆盖。
-  - 若要恢复隐藏直链：在当前 0.8.38 正文上参考 `git show 00f6d3c:index.html` 的 `triggerSilentDownload` / `bsSilentDlFrame` 段合并，**保留 0.8.38 的版本号、清单回拉逻辑与更新日志**，不要把 0.8.36 的旧版本号带回来。
-  - 若维持现状：按钮直接挂 OSS 直链即可，不必额外处理。
-- 接手前先和用户确认此项取向，不要替他拍板。
+- **下载按钮隐藏原始直链（已落实）**：首页两个 `[data-exe-download]` 按钮的 `href` 只留页内锚点 `#download-exe`，原始 OSS 直链只留在脚本 `WIN_EXE_DOWNLOAD_URL` / `currentExeUrl`；点击由隐藏 iframe（`bsSilentDlFrame`）经 `triggerSilentDownload` 静默触发下载，右键复制链接、悬停状态栏都看不到原始地址。
+  - 后续发版：只更新脚本里的 `WIN_EXE_DOWNLOAD_URL` / `WIN_EXE_VERSION` 与清单回拉结果，**不要**把 OSS 直链写回按钮 `href`。
+  - 参考实现：当前 `main` 的 `index.html`；旧提交 `00f6d3c` 为同套思路的历史版本。
 
 ## 7. 回查与排障
 
