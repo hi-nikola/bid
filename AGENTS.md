@@ -25,7 +25,7 @@
 
 ## 3. 当前线上状态（最近一次交接核验）
 
-- **线上版本：v0.8.38**，发布清单接口返回的版本、首页 `WIN_EXE_DOWNLOAD_URL`、OSS 安装包三者一致；安装包 `BidSuite-Setup-0.8.38.exe` 在线（约 43.8 MB）。
+- 线上为 **v0.8.40**，发布清单、首页 `WIN_EXE_DOWNLOAD_URL` 和 OSS 安装包一致。`BidSuite-Setup-0.8.40.exe` 在线（49.8 MB），详见 [HANDOFF.md](HANDOFF.md)。
 - 兜底清单接口：`https://1311613479-ltatnv7xf9.ap-guangzhou.tencentscf.com/releases/latest.json`，首页加载后回拉，校验通过则覆盖按钮版本与链接。
 - 分享缩略图：三页 `og:image` 均指向 `img/share-cover-mark.png`（1200×630，深蓝底 + 居中流线型「标」字主视觉，白到冰蓝渐变，无其他文字，主体居中安全区，小卡片裁切不切主体）；配套 `og:image:type=image/png` / `secure_url` / `width` / `height`，首页另带 `twitter:image`。
 - 换封面图时**换文件名**（如 share-cover-mark.png），不要复用旧文件名，否则微信等平台缓存旧图不刷新。
